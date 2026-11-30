@@ -1,198 +1,181 @@
 package com.jyotirmoyb.loan.domain
 
-import java.math.BigDecimal
-import java.math.RoundingMode
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.math.pow
 
 /**
- * Pure Kotlin domain calculators for loan comparison insights, effective annual rate (IRR),
- * rate sensitivity tables, balance transfer, top-up, and Indian tax benefit estimation.
+ * Pure Kotlin helper for loan analytical insights extracted from [LoanCalculationEngine]:
+ * - Floating rate sensitivity (±1% / ±2% shifts)
+ * - Flat vs reducing rate comparison & effective annual rate (EAR)
+ * - Balance transfer savings & break-even calculation
+ * - Top-up blended EMI calculation
+ * - India Old Regime tax benefit estimate (Home Sec 24(b)+80C, Education Sec 80E)
  */
-object LoanInsightsCalculator {
+internal object LoanInsightsCalculator {
+
+    private val SENSITIVITY_DELTAS = listOf(-2.0, -1.0, 0.0, 1.0, 2.0)
 
     fun buildSensitivityTable(principal: Double, baseRate: Double, tenureMonths: Int): List<RateSensitivityRow> {
-        val pBd = MoneyMath.bd(principal)
-        val baseEmi = MoneyMath.standardEmiBd(pBd, MoneyMath.bd(baseRate), tenureMonths)
-        val baseTotalInt = MoneyMath.roundPaiseBd(
-            baseEmi.multiply(BigDecimal(tenureMonths)).subtract(pBd)
-        ).max(MoneyMath.ZERO)
+        val months = max(1, tenureMonths)
+        val baseEmi = LoanCalculationEngine.standardEmi(principal, max(0.0, baseRate), months)
+        val baseInterest = MoneyMath.roundPaise(max(0.0, baseEmi * months - principal))
 
-        val deltas = listOf(-2.0, -1.0, 0.0, 1.0, 2.0)
-        return deltas.map { delta ->
-            val rate = (baseRate + delta).coerceIn(0.1, 40.0)
-            val emi = MoneyMath.standardEmiBd(pBd, MoneyMath.bd(rate), tenureMonths)
-            val totalInt = MoneyMath.roundPaiseBd(
-                emi.multiply(BigDecimal(tenureMonths)).subtract(pBd)
-            ).max(MoneyMath.ZERO)
+        return SENSITIVITY_DELTAS.map { delta ->
+            val effectiveRate = MoneyMath.roundPaise(max(0.0, baseRate + delta))
+            val emi = LoanCalculationEngine.standardEmi(principal, effectiveRate, months)
+            val totalInterest = MoneyMath.roundPaise(max(0.0, emi * months - principal))
+            val interestDiff = MoneyMath.roundPaise(totalInterest - baseInterest)
             RateSensitivityRow(
                 deltaPercent = delta,
-                effectiveRate = MoneyMath.roundPaise(rate),
-                monthlyEmi = emi.toDouble(),
-                totalInterest = totalInt.toDouble(),
-                interestDiff = MoneyMath.roundPaiseBd(totalInt.subtract(baseTotalInt)).toDouble()
+                effectiveRate = effectiveRate,
+                monthlyEmi = emi,
+                totalInterest = totalInterest,
+                interestDiff = interestDiff
             )
         }
     }
 
-    /**
-     * Computes Flat Rate vs Reducing Balance Rate comparison + true Effective Annual Rate (IRR) of Flat loan.
-     */
     fun calculateFlatVsReducing(principal: Double, quotedAnnualRate: Double, tenureMonths: Int): FlatVsReducingComparison {
-        val pBd = MoneyMath.bd(principal)
-        val rateBd = MoneyMath.bd(quotedAnnualRate)
-        val yearsBd = BigDecimal(tenureMonths).divide(BigDecimal("12"), MoneyMath.MC)
-        val flatTotalInterestBd = MoneyMath.roundPaiseBd(
-            pBd.multiply(rateBd, MoneyMath.MC).divide(MoneyMath.HUNDRED, MoneyMath.MC).multiply(yearsBd, MoneyMath.MC)
-        )
-        val flatMonthlyEmiBd = if (tenureMonths > 0) {
-            pBd.add(flatTotalInterestBd).divide(BigDecimal(tenureMonths), 2, RoundingMode.HALF_UP)
-        } else {
-            MoneyMath.ZERO
-        }
+        val months = max(1, tenureMonths)
+        val safePrincipal = max(0.0, principal)
+        val safeRate = max(0.0, quotedAnnualRate)
+        val years = months / 12.0
 
-        val reducingMonthlyEmiBd = MoneyMath.standardEmiBd(pBd, rateBd, tenureMonths)
-        val reducingTotalInterestBd = MoneyMath.roundPaiseBd(
-            reducingMonthlyEmiBd.multiply(BigDecimal(tenureMonths)).subtract(pBd)
-        ).max(MoneyMath.ZERO)
-        val extraCostBd = MoneyMath.roundPaiseBd(
-            flatTotalInterestBd.subtract(reducingTotalInterestBd)
-        ).max(MoneyMath.ZERO)
+        val flatTotalInterest = MoneyMath.roundPaise(safePrincipal * (safeRate / 100.0) * years)
+        val flatMonthlyEmi = MoneyMath.roundPaise((safePrincipal + flatTotalInterest) / months)
 
-        val earPercent = solveEffectiveAnnualRate(principal, flatMonthlyEmiBd.toDouble(), tenureMonths)
+        val reducingMonthlyEmi = LoanCalculationEngine.standardEmi(safePrincipal, safeRate, months)
+        val reducingTotalInterest = MoneyMath.roundPaise(max(0.0, reducingMonthlyEmi * months - safePrincipal))
+        val extraInterestCost = MoneyMath.roundPaise(max(0.0, flatTotalInterest - reducingTotalInterest))
+        val ear = solveReducingAnnualRate(safePrincipal, flatMonthlyEmi, months)
 
         return FlatVsReducingComparison(
-            quotedRate = quotedAnnualRate,
-            flatMonthlyEmi = flatMonthlyEmiBd.toDouble(),
-            reducingMonthlyEmi = reducingMonthlyEmiBd.toDouble(),
-            flatTotalInterest = flatTotalInterestBd.toDouble(),
-            reducingTotalInterest = reducingTotalInterestBd.toDouble(),
-            extraInterestCost = extraCostBd.toDouble(),
-            effectiveAnnualRatePercent = MoneyMath.roundPaise(earPercent)
+            quotedRate = safeRate,
+            flatMonthlyEmi = flatMonthlyEmi,
+            reducingMonthlyEmi = reducingMonthlyEmi,
+            flatTotalInterest = flatTotalInterest,
+            reducingTotalInterest = reducingTotalInterest,
+            extraInterestCost = extraInterestCost,
+            effectiveAnnualRatePercent = ear
         )
     }
 
-    fun solveEffectiveAnnualRate(principal: Double, monthlyPayment: Double, months: Int): Double {
-        if (principal <= 0.0 || months <= 0 || monthlyPayment * months <= principal) return 0.0
+    private fun solveReducingAnnualRate(principal: Double, targetEmi: Double, tenureMonths: Int): Double {
+        if (principal <= 0.0 || tenureMonths <= 0) return 0.0
+        val zeroRateEmi = principal / tenureMonths
+        if (targetEmi <= zeroRateEmi + 0.005) return 0.0
+
         var low = 0.0
-        var high = 1.0
+        var high = 200.0
         repeat(60) {
             val mid = (low + high) / 2.0
-            val pv = if (mid < 1e-9) {
-                monthlyPayment * months
+            val emi = LoanCalculationEngine.standardEmi(principal, mid, tenureMonths)
+            if (emi < targetEmi) {
+                low = mid
             } else {
-                monthlyPayment * (1.0 - (1.0 + mid).pow(-months)) / mid
+                high = mid
             }
-            if (pv > principal) low = mid else high = mid
         }
-        val monthlyIrr = (low + high) / 2.0
-        return monthlyIrr * 12.0 * 100.0
+        return MoneyMath.roundPaise((low + high) / 2.0)
     }
 
     fun calculateBalanceTransfer(bt: BalanceTransferInput): BalanceTransferResult {
-        val pBd = MoneyMath.bd(bt.currentOutstanding)
-        val currentEmi = MoneyMath.standardEmiBd(pBd, MoneyMath.bd(bt.currentAnnualRate), bt.remainingMonths)
-        val newEmi = MoneyMath.standardEmiBd(pBd, MoneyMath.bd(bt.newAnnualRate), bt.remainingMonths)
-        val currentInt = MoneyMath.roundPaiseBd(
-            currentEmi.multiply(BigDecimal(bt.remainingMonths)).subtract(pBd)
-        ).max(MoneyMath.ZERO)
-        val newInt = MoneyMath.roundPaiseBd(
-            newEmi.multiply(BigDecimal(bt.remainingMonths)).subtract(pBd)
-        ).max(MoneyMath.ZERO)
-        val monthlySavings = MoneyMath.roundPaiseBd(currentEmi.subtract(newEmi))
-        val feesBd = MoneyMath.roundPaiseBd(MoneyMath.bd(bt.transferFees))
-        val netSavings = MoneyMath.roundPaiseBd(currentInt.subtract(newInt).subtract(feesBd))
-        val breakEven = if (monthlySavings > BigDecimal.ZERO && feesBd > BigDecimal.ZERO) {
-            ceil(feesBd.toDouble() / monthlySavings.toDouble()).toInt()
-        } else if (monthlySavings > BigDecimal.ZERO) {
-            1
+        val months = max(1, bt.remainingMonths)
+        val principal = max(0.0, bt.currentOutstanding)
+        val currentEmi = LoanCalculationEngine.standardEmi(principal, max(0.0, bt.currentAnnualRate), months)
+        val newEmi = LoanCalculationEngine.standardEmi(principal, max(0.0, bt.newAnnualRate), months)
+        val monthlySavings = MoneyMath.roundPaise(currentEmi - newEmi)
+
+        val currentRemainingInterest = MoneyMath.roundPaise(max(0.0, currentEmi * months - principal))
+        val newTotalInterest = MoneyMath.roundPaise(max(0.0, newEmi * months - principal))
+        val fees = MoneyMath.roundPaise(max(0.0, bt.transferFees))
+        val netSavings = MoneyMath.roundPaise((currentRemainingInterest - newTotalInterest) - fees)
+
+        val breakEvenMonth = if (monthlySavings > 0.0 && netSavings > 0.0) {
+            val computed = if (fees <= 0.0) 1 else ceil(fees / monthlySavings).toInt().coerceAtLeast(1)
+            if (computed <= months) computed else null
         } else {
             null
         }
 
         return BalanceTransferResult(
-            currentEmi = currentEmi.toDouble(),
-            newEmi = newEmi.toDouble(),
-            monthlySavings = monthlySavings.toDouble(),
-            currentRemainingInterest = currentInt.toDouble(),
-            newTotalInterest = newInt.toDouble(),
-            transferFees = feesBd.toDouble(),
-            netSavings = netSavings.toDouble(),
-            breakEvenMonth = breakEven
+            currentEmi = currentEmi,
+            newEmi = newEmi,
+            monthlySavings = monthlySavings,
+            currentRemainingInterest = currentRemainingInterest,
+            newTotalInterest = newTotalInterest,
+            transferFees = fees,
+            netSavings = netSavings,
+            breakEvenMonth = breakEvenMonth
         )
     }
 
     fun calculateTopUp(tu: TopUpInput): TopUpResult {
-        val existPBd = MoneyMath.bd(tu.existingOutstanding)
-        val topUpPBd = MoneyMath.bd(tu.topUpAmount)
-        val existingEmi = MoneyMath.standardEmiBd(existPBd, MoneyMath.bd(tu.existingAnnualRate), tu.existingRemainingMonths)
-        val topUpEmi = MoneyMath.standardEmiBd(topUpPBd, MoneyMath.bd(tu.topUpAnnualRate), tu.topUpTenureMonths)
-        val blendedEmi = MoneyMath.roundPaiseBd(existingEmi.add(topUpEmi))
-        val existingInt = MoneyMath.roundPaiseBd(
-            existingEmi.multiply(BigDecimal(tu.existingRemainingMonths)).subtract(existPBd)
-        ).max(MoneyMath.ZERO)
-        val topUpInt = MoneyMath.roundPaiseBd(
-            topUpEmi.multiply(BigDecimal(tu.topUpTenureMonths)).subtract(topUpPBd)
-        ).max(MoneyMath.ZERO)
+        val existingMonths = max(1, tu.existingRemainingMonths)
+        val topUpMonths = max(1, tu.topUpTenureMonths)
+        val existingPrincipal = max(0.0, tu.existingOutstanding)
+        val topUpPrincipal = max(0.0, tu.topUpAmount)
+
+        val existingEmi = LoanCalculationEngine.standardEmi(existingPrincipal, max(0.0, tu.existingAnnualRate), existingMonths)
+        val topUpEmi = LoanCalculationEngine.standardEmi(topUpPrincipal, max(0.0, tu.topUpAnnualRate), topUpMonths)
+        val blendedEmi = MoneyMath.roundPaise(existingEmi + topUpEmi)
+
+        val existingInterest = max(0.0, existingEmi * existingMonths - existingPrincipal)
+        val topUpInterest = max(0.0, topUpEmi * topUpMonths - topUpPrincipal)
 
         return TopUpResult(
-            existingEmi = existingEmi.toDouble(),
-            topUpEmi = topUpEmi.toDouble(),
-            blendedEmi = blendedEmi.toDouble(),
-            combinedPrincipal = MoneyMath.roundPaiseBd(existPBd.add(topUpPBd)).toDouble(),
-            combinedTotalInterest = MoneyMath.roundPaiseBd(existingInt.add(topUpInt)).toDouble()
+            existingEmi = existingEmi,
+            topUpEmi = topUpEmi,
+            blendedEmi = blendedEmi,
+            combinedPrincipal = MoneyMath.roundPaise(existingPrincipal + topUpPrincipal),
+            combinedTotalInterest = MoneyMath.roundPaise(existingInterest + topUpInterest)
         )
     }
 
-    fun calculateTaxBenefit(input: CalculationInput, yearlySummaries: List<YearlySummary>): TaxBenefitSummary? {
-        if (yearlySummaries.isEmpty()) return null
-        val bracket = (input.taxBracketPercent / 100.0).coerceIn(0.0, 0.45)
+    fun calculateTaxBenefit(input: CalculationInput, yearly: List<YearlySummary>): TaxBenefitSummary? {
+        if (yearly.isEmpty()) return null
+        val bracketRate = input.taxBracketPercent.coerceIn(0.0, 50.0) / 100.0
+        if (bracketRate <= 0.0) return null
 
         return when (input.categoryId) {
             "home" -> {
-                val cap24b = input.section24bCap.coerceAtLeast(0.0)
-                val cap80c = input.section80cCap.coerceAtLeast(0.0)
-                val firstYr = yearlySummaries.first()
-                val yr1IntEligible = min(firstYr.interestPaid, cap24b)
-                val yr1PrinEligible = min(firstYr.principalPaid, cap80c)
-                val yr1Saved = MoneyMath.roundPaise((yr1IntEligible + yr1PrinEligible) * bracket)
-
-                val totalSaved = MoneyMath.roundPaise(
-                    yearlySummaries.sumOf { yr ->
-                        (min(yr.interestPaid, cap24b) + min(yr.principalPaid, cap80c)) * bracket
-                    }
-                )
+                val cap24b = max(0.0, input.section24bCap)
+                val cap80c = max(0.0, input.section80cCap)
+                val firstYear = yearly.first()
+                val firstYearInt = MoneyMath.roundPaise(min(firstYear.interestPaid, cap24b))
+                val firstYearPrin = MoneyMath.roundPaise(min(firstYear.principalPaid, cap80c))
+                val annualSaved = MoneyMath.roundPaise((firstYearInt + firstYearPrin) * bracketRate)
+                val totalEligible = yearly.sumOf { y ->
+                    min(y.interestPaid, cap24b) + min(y.principalPaid, cap80c)
+                }
+                val totalSaved = MoneyMath.roundPaise(totalEligible * bracketRate)
                 TaxBenefitSummary(
-                    sectionTitle = "Sec 24(b) & 80C (Old Tax Regime)",
-                    firstYearInterestEligible = MoneyMath.roundPaise(yr1IntEligible),
-                    firstYearPrincipalEligible = MoneyMath.roundPaise(yr1PrinEligible),
-                    estimatedAnnualTaxSaved = yr1Saved,
+                    sectionTitle = "Home Loan Tax Benefit (Sec 24(b) & 80C)",
+                    firstYearInterestEligible = firstYearInt,
+                    firstYearPrincipalEligible = firstYearPrin,
+                    estimatedAnnualTaxSaved = annualSaved,
                     estimatedTotalTaxSaved = totalSaved,
-                    notes = "Old Regime self-occupied caps: Interest up to ${CurrencyFormatter.format(
-                        cap24b
-                    )} (24b) + Principal up to ${CurrencyFormatter.format(
-                        cap80c
-                    )} (80C). Not available under New Regime for self-occupied property."
+                    notes = "Old Tax Regime estimate using Sec 24(b) interest cap and Sec 80C principal cap."
                 )
             }
+
             "education" -> {
                 val maxYears = max(1, input.section80eMaxYears)
-                val eligibleYears = yearlySummaries.take(maxYears)
-                val yr1Int = eligibleYears.firstOrNull()?.interestPaid ?: 0.0
-                val yr1Saved = MoneyMath.roundPaise(yr1Int * bracket)
-                val totalSaved = MoneyMath.roundPaise(eligibleYears.sumOf { it.interestPaid * bracket })
+                val eligibleYears = yearly.filter { it.interestPaid > 0.0 }.take(maxYears)
+                val firstYearInt = MoneyMath.roundPaise(eligibleYears.firstOrNull()?.interestPaid ?: 0.0)
+                val annualSaved = MoneyMath.roundPaise(firstYearInt * bracketRate)
+                val totalSaved = MoneyMath.roundPaise(eligibleYears.sumOf { it.interestPaid } * bracketRate)
                 TaxBenefitSummary(
-                    sectionTitle = "Sec 80E Interest Deduction (Old Regime)",
-                    firstYearInterestEligible = MoneyMath.roundPaise(yr1Int),
+                    sectionTitle = "Education Loan Tax Benefit (Sec 80E)",
+                    firstYearInterestEligible = firstYearInt,
                     firstYearPrincipalEligible = 0.0,
-                    estimatedAnnualTaxSaved = yr1Saved,
+                    estimatedAnnualTaxSaved = annualSaved,
                     estimatedTotalTaxSaved = totalSaved,
-                    notes = "100% of education loan interest paid is deductible with no upper monetary cap for up to " +
-                        "$maxYears consecutive assessment years under the Old Tax Regime."
+                    notes = "Old Tax Regime estimate: 100% interest deductible under Sec 80E for up to $maxYears years."
                 )
             }
+
             else -> null
         }
     }
