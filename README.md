@@ -113,20 +113,25 @@ All financial rates and tax laws live in versioned JSON files under **`remote-co
 
 ---
 
-## 4. Updating Data with an AI Tool
+## 4. Monthly Data-Refresh Routine (`Brief Generator → AI Tool → Import → Preview → Apply → Commit remote-config`)
 
-You can keep LoanJB's RBI policy rates, bank FD bands, small-savings schemes, and income-tax slabs up to date without waiting for an app release by importing a validated JSON update bundle on-device.
+You can keep LoanJB's RBI policy rates, bank FD bands, small-savings schemes, state stamp-duty rates, and income-tax slabs fresh every month using the built-in AI update brief workflow:
 
-### Step-by-Step Workflow
-1. **Upload the brief to your AI tool:** Open your preferred AI assistant with web browsing enabled and upload **[`docs/LoanJB_Data_Update_Brief.md`](docs/LoanJB_Data_Update_Brief.md)** (which lists every tracked config key, expected unit, and official RBI / CBDT / India Post / DEA / PFRDA sources). Ask it to verify current official values and output a JSON file matching the LoanJB update-bundle format below (see sample in [`docs/loanjb-update-bundle.json`](docs/loanjb-update-bundle.json)).
-2. **Import the JSON file on your phone:** Save the generated `.json` file (max **1 MB**) to your device, open LoanJB, and navigate to **Profile → Data & Rates → Import update file**.
-3. **Preview every change before saving:** LoanJB validates every key, numeric type, unit, HTTPS `sourceUrl`, `effectiveFrom`, `lastVerified` (`YYYY-MM-DD`, rejecting `"UNVERIFIED"`), and tax-slab ordering before showing the **Preview Data Update** dialog:
-   - Each rate change is shown as **`Label: old → new`**, along with its effective date and source name.
-   - Untick any individual change or table you do not want to apply.
-   - Inspect **Unresolved keys**, **Suggested new keys** (review-only), and **Update notes**.
-4. **Apply (or Undo):** Tap **Apply all** (or **Apply selected**) to merge the updates into the local cache with source **`Imported`** (precedence: `Manual override` > `Imported / Online with newest dataVersion` > `Built-in`).
-   - **Multi-part updates:** Large updates split into files named `PART 1/2`, `PART 2/2`, etc. (or marked in `notes` / `dataVersion`) can be imported one after another; each part merges cleanly on top of the previous part.
-   - **Undo:** LoanJB retains the last **5** imports so you can revert with **Undo last import** at any time.
+1. **Brief Generator (`Profile → Data & Rates → Create AI update brief`):**
+   - Open **Profile → Data & Rates** and tap **Create AI update brief** to generate a Markdown brief from your **current** on-device keys, values, units, and `reviewBy` dates (or use [`docs/LoanJB_Data_Update_Brief.md`](docs/LoanJB_Data_Update_Brief.md)).
+   - Tap **Copy short prompt** to copy the one-line verification instruction to your clipboard.
+2. **AI Tool Verification:**
+   - Share or upload the generated Markdown brief into any web-enabled AI assistant and paste the short prompt.
+   - The AI verifies each key against official **RBI**, **DEA / India Post**, **CBDT**, **GST Council**, and **PFRDA** deep URLs (bare homepages with path `"/"` only are rejected) and produces a JSON update bundle with fresh `"reviewBy"` dates.
+3. **Import (`Import update file`):**
+   - Save the JSON bundle to your device and tap **Profile → Data & Rates → Import update file**.
+4. **Preview & Plausibility Guard Confirmation:**
+   - LoanJB checks hard bounds (rates `0–40%`, percentages `0–100%`, prices `> 0`) and flags any value that moved beyond its per-key tolerance (e.g., repo rate `> 1.0 pt`, gold `> 15%`, or any tax-slab limit change) with an amber **`Large change — please confirm`** chip.
+   - Explicitly tick the confirmation checkbox for any large change you have verified, and untick any item you wish to skip.
+5. **Apply & Share Change Report:**
+   - Tap **Apply selected** (or **Apply all**). LoanJB immediately displays an **Import Change Report** (`X changed, Y confirmed unchanged, Z unresolved`) with a **Share report** button.
+6. **Commit `remote-config/` for the Next Release:**
+   - Copy the verified changes into canonical `remote-config/{rates,schemes,taxslabs}.json`, run `./gradlew :app:syncRemoteConfigAssets` so `app/src/main/assets/remote-config/` stays byte-identical, and commit both directories. Monthly scheduled CI (`validate-config.yml`) opens a `"Time to refresh data"` reminder issue on the 1st of each month, verifies HTTP 200 on every `sourceUrl`, and fails PRs with `UNVERIFIED` or overdue `reviewBy` items.
 
 ### Update-Bundle JSON Format
 All top-level sections (`rates`, `taxslabs`, `schemes`, `confirmedUnchanged`, `unresolved`, `suggestedNewKeys`, `notes`) are optional; include only what changed or was verified:

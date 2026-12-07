@@ -11,9 +11,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "CBIC GST Council (Seed)",
-      "sourceUrl": "https://cbic-gst.gov.in",
+      "sourceUrl": "https://cbic-gst.gov.in/gst-goods-services-rates.html",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.sec24b.self_occupied_cap",
@@ -23,9 +24,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.sec80c.cap",
@@ -35,9 +37,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.sec80e.max_years",
@@ -47,9 +50,10 @@
       "unit": "years",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.sec80ccd1b.nps_cap",
@@ -59,9 +63,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.new_regime.std_deduction",
@@ -71,9 +76,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Union Budget India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.old_regime.std_deduction",
@@ -83,9 +89,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.new_regime.rebate_limit",
@@ -95,9 +102,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.hra.metro_percent",
@@ -107,9 +115,10 @@
       "unit": "% of Basic",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Rules 2A (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.hra.non_metro_percent",
@@ -119,9 +128,10 @@
       "unit": "% of Basic",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Rules 2A (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.cess_percent",
@@ -131,9 +141,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.sec24b.let_out_loss_setoff_cap",
@@ -143,9 +154,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.old_regime.rebate_limit",
@@ -155,9 +167,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.old_regime.slab1_limit",
@@ -167,9 +180,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.old_regime.slab2_limit",
@@ -179,9 +193,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.old_regime.slab3_limit",
@@ -191,9 +206,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.new_regime.slab1_limit",
@@ -203,9 +219,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.new_regime.slab2_limit",
@@ -215,9 +232,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.new_regime.slab3_limit",
@@ -227,9 +245,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.new_regime.slab4_limit",
@@ -239,9 +258,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.new_regime.slab5_limit",
@@ -251,9 +271,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.new_regime.slab6_limit",
@@ -263,9 +284,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.new_regime.sec24b_self_occupied_allowed",
@@ -275,9 +297,10 @@
       "unit": "flag",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.new_regime.sec80c_allowed",
@@ -287,9 +310,10 @@
       "unit": "flag",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.new_regime.sec80e_allowed",
@@ -299,9 +323,10 @@
       "unit": "flag",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.tds.fd_general_threshold",
@@ -311,9 +336,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act Sec 194A (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.tds.fd_senior_threshold",
@@ -323,9 +349,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act Sec 194A (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.tds.rate_with_pan",
@@ -335,9 +362,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act Sec 194A (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.tds.rate_without_pan",
@@ -347,9 +375,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act Sec 206AA (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.mf.equity_ltcg_holding_months",
@@ -359,9 +388,10 @@
       "unit": "months",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act Sec 112A (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.mf.equity_ltcg_exemption",
@@ -371,9 +401,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act Sec 112A (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.mf.equity_ltcg_rate",
@@ -383,9 +414,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act Sec 112A (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.mf.equity_stcg_rate",
@@ -395,9 +427,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act Sec 111A (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.mf.hybrid_ltcg_holding_months",
@@ -407,9 +440,10 @@
       "unit": "months",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act Sec 112 (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.mf.hybrid_ltcg_rate",
@@ -419,9 +453,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act Sec 112 (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.sec80d.self_cap",
@@ -431,9 +466,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act Sec 80D (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.sec80d.senior_cap",
@@ -443,9 +479,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act Sec 80D (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "tax.advance_tax.threshold",
@@ -455,12 +492,20 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act Sec 208 (Seed)",
-      "sourceUrl": "https://www.incometax.gov.in",
+      "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     }
   ],
-  "gstSlabs": [0.0, 3.0, 5.0, 12.0, 18.0, 28.0],
+  "gstSlabs": [
+    0.0,
+    3.0,
+    5.0,
+    12.0,
+    18.0,
+    28.0
+  ],
   "advanceTaxThreshold": 10000,
   "advanceTaxSchedule": [
     {
@@ -507,18 +552,48 @@
         "maxRebateAmount": 60000,
         "rebateMarginalRelief": true,
         "slabsGeneral": [
-          { "upTo": 400000, "ratePercent": 0.0 },
-          { "upTo": 800000, "ratePercent": 5.0 },
-          { "upTo": 1200000, "ratePercent": 10.0 },
-          { "upTo": 1600000, "ratePercent": 15.0 },
-          { "upTo": 2000000, "ratePercent": 20.0 },
-          { "upTo": 2400000, "ratePercent": 25.0 },
-          { "upTo": null, "ratePercent": 30.0 }
+          {
+            "upTo": 400000,
+            "ratePercent": 0.0
+          },
+          {
+            "upTo": 800000,
+            "ratePercent": 5.0
+          },
+          {
+            "upTo": 1200000,
+            "ratePercent": 10.0
+          },
+          {
+            "upTo": 1600000,
+            "ratePercent": 15.0
+          },
+          {
+            "upTo": 2000000,
+            "ratePercent": 20.0
+          },
+          {
+            "upTo": 2400000,
+            "ratePercent": 25.0
+          },
+          {
+            "upTo": null,
+            "ratePercent": 30.0
+          }
         ],
         "surchargeBands": [
-          { "aboveIncome": 5000000, "ratePercent": 10.0 },
-          { "aboveIncome": 10000000, "ratePercent": 15.0 },
-          { "aboveIncome": 20000000, "ratePercent": 25.0 }
+          {
+            "aboveIncome": 5000000,
+            "ratePercent": 10.0
+          },
+          {
+            "aboveIncome": 10000000,
+            "ratePercent": 15.0
+          },
+          {
+            "aboveIncome": 20000000,
+            "ratePercent": 25.0
+          }
         ],
         "surchargeMarginalRelief": true
       },
@@ -530,27 +605,72 @@
         "maxRebateAmount": 12500,
         "rebateMarginalRelief": false,
         "slabsGeneral": [
-          { "upTo": 250000, "ratePercent": 0.0 },
-          { "upTo": 500000, "ratePercent": 5.0 },
-          { "upTo": 1000000, "ratePercent": 20.0 },
-          { "upTo": null, "ratePercent": 30.0 }
+          {
+            "upTo": 250000,
+            "ratePercent": 0.0
+          },
+          {
+            "upTo": 500000,
+            "ratePercent": 5.0
+          },
+          {
+            "upTo": 1000000,
+            "ratePercent": 20.0
+          },
+          {
+            "upTo": null,
+            "ratePercent": 30.0
+          }
         ],
         "slabsSenior": [
-          { "upTo": 300000, "ratePercent": 0.0 },
-          { "upTo": 500000, "ratePercent": 5.0 },
-          { "upTo": 1000000, "ratePercent": 20.0 },
-          { "upTo": null, "ratePercent": 30.0 }
+          {
+            "upTo": 300000,
+            "ratePercent": 0.0
+          },
+          {
+            "upTo": 500000,
+            "ratePercent": 5.0
+          },
+          {
+            "upTo": 1000000,
+            "ratePercent": 20.0
+          },
+          {
+            "upTo": null,
+            "ratePercent": 30.0
+          }
         ],
         "slabsSuperSenior": [
-          { "upTo": 500000, "ratePercent": 0.0 },
-          { "upTo": 1000000, "ratePercent": 20.0 },
-          { "upTo": null, "ratePercent": 30.0 }
+          {
+            "upTo": 500000,
+            "ratePercent": 0.0
+          },
+          {
+            "upTo": 1000000,
+            "ratePercent": 20.0
+          },
+          {
+            "upTo": null,
+            "ratePercent": 30.0
+          }
         ],
         "surchargeBands": [
-          { "aboveIncome": 5000000, "ratePercent": 10.0 },
-          { "aboveIncome": 10000000, "ratePercent": 15.0 },
-          { "aboveIncome": 20000000, "ratePercent": 25.0 },
-          { "aboveIncome": 50000000, "ratePercent": 37.0 }
+          {
+            "aboveIncome": 5000000,
+            "ratePercent": 10.0
+          },
+          {
+            "aboveIncome": 10000000,
+            "ratePercent": 15.0
+          },
+          {
+            "aboveIncome": 20000000,
+            "ratePercent": 25.0
+          },
+          {
+            "aboveIncome": 50000000,
+            "ratePercent": 37.0
+          }
         ],
         "surchargeMarginalRelief": true
       },
@@ -655,18 +775,48 @@
         "maxRebateAmount": 60000,
         "rebateMarginalRelief": true,
         "slabsGeneral": [
-          { "upTo": 400000, "ratePercent": 0.0 },
-          { "upTo": 800000, "ratePercent": 5.0 },
-          { "upTo": 1200000, "ratePercent": 10.0 },
-          { "upTo": 1600000, "ratePercent": 15.0 },
-          { "upTo": 2000000, "ratePercent": 20.0 },
-          { "upTo": 2400000, "ratePercent": 25.0 },
-          { "upTo": null, "ratePercent": 30.0 }
+          {
+            "upTo": 400000,
+            "ratePercent": 0.0
+          },
+          {
+            "upTo": 800000,
+            "ratePercent": 5.0
+          },
+          {
+            "upTo": 1200000,
+            "ratePercent": 10.0
+          },
+          {
+            "upTo": 1600000,
+            "ratePercent": 15.0
+          },
+          {
+            "upTo": 2000000,
+            "ratePercent": 20.0
+          },
+          {
+            "upTo": 2400000,
+            "ratePercent": 25.0
+          },
+          {
+            "upTo": null,
+            "ratePercent": 30.0
+          }
         ],
         "surchargeBands": [
-          { "aboveIncome": 5000000, "ratePercent": 10.0 },
-          { "aboveIncome": 10000000, "ratePercent": 15.0 },
-          { "aboveIncome": 20000000, "ratePercent": 25.0 }
+          {
+            "aboveIncome": 5000000,
+            "ratePercent": 10.0
+          },
+          {
+            "aboveIncome": 10000000,
+            "ratePercent": 15.0
+          },
+          {
+            "aboveIncome": 20000000,
+            "ratePercent": 25.0
+          }
         ],
         "surchargeMarginalRelief": true
       },
@@ -678,27 +828,72 @@
         "maxRebateAmount": 12500,
         "rebateMarginalRelief": false,
         "slabsGeneral": [
-          { "upTo": 250000, "ratePercent": 0.0 },
-          { "upTo": 500000, "ratePercent": 5.0 },
-          { "upTo": 1000000, "ratePercent": 20.0 },
-          { "upTo": null, "ratePercent": 30.0 }
+          {
+            "upTo": 250000,
+            "ratePercent": 0.0
+          },
+          {
+            "upTo": 500000,
+            "ratePercent": 5.0
+          },
+          {
+            "upTo": 1000000,
+            "ratePercent": 20.0
+          },
+          {
+            "upTo": null,
+            "ratePercent": 30.0
+          }
         ],
         "slabsSenior": [
-          { "upTo": 300000, "ratePercent": 0.0 },
-          { "upTo": 500000, "ratePercent": 5.0 },
-          { "upTo": 1000000, "ratePercent": 20.0 },
-          { "upTo": null, "ratePercent": 30.0 }
+          {
+            "upTo": 300000,
+            "ratePercent": 0.0
+          },
+          {
+            "upTo": 500000,
+            "ratePercent": 5.0
+          },
+          {
+            "upTo": 1000000,
+            "ratePercent": 20.0
+          },
+          {
+            "upTo": null,
+            "ratePercent": 30.0
+          }
         ],
         "slabsSuperSenior": [
-          { "upTo": 500000, "ratePercent": 0.0 },
-          { "upTo": 1000000, "ratePercent": 20.0 },
-          { "upTo": null, "ratePercent": 30.0 }
+          {
+            "upTo": 500000,
+            "ratePercent": 0.0
+          },
+          {
+            "upTo": 1000000,
+            "ratePercent": 20.0
+          },
+          {
+            "upTo": null,
+            "ratePercent": 30.0
+          }
         ],
         "surchargeBands": [
-          { "aboveIncome": 5000000, "ratePercent": 10.0 },
-          { "aboveIncome": 10000000, "ratePercent": 15.0 },
-          { "aboveIncome": 20000000, "ratePercent": 25.0 },
-          { "aboveIncome": 50000000, "ratePercent": 37.0 }
+          {
+            "aboveIncome": 5000000,
+            "ratePercent": 10.0
+          },
+          {
+            "aboveIncome": 10000000,
+            "ratePercent": 15.0
+          },
+          {
+            "aboveIncome": 20000000,
+            "ratePercent": 25.0
+          },
+          {
+            "aboveIncome": 50000000,
+            "ratePercent": 37.0
+          }
         ],
         "surchargeMarginalRelief": true
       },
@@ -803,17 +998,44 @@
         "maxRebateAmount": 25000,
         "rebateMarginalRelief": true,
         "slabsGeneral": [
-          { "upTo": 300000, "ratePercent": 0.0 },
-          { "upTo": 700000, "ratePercent": 5.0 },
-          { "upTo": 1000000, "ratePercent": 10.0 },
-          { "upTo": 1200000, "ratePercent": 15.0 },
-          { "upTo": 1500000, "ratePercent": 20.0 },
-          { "upTo": null, "ratePercent": 30.0 }
+          {
+            "upTo": 300000,
+            "ratePercent": 0.0
+          },
+          {
+            "upTo": 700000,
+            "ratePercent": 5.0
+          },
+          {
+            "upTo": 1000000,
+            "ratePercent": 10.0
+          },
+          {
+            "upTo": 1200000,
+            "ratePercent": 15.0
+          },
+          {
+            "upTo": 1500000,
+            "ratePercent": 20.0
+          },
+          {
+            "upTo": null,
+            "ratePercent": 30.0
+          }
         ],
         "surchargeBands": [
-          { "aboveIncome": 5000000, "ratePercent": 10.0 },
-          { "aboveIncome": 10000000, "ratePercent": 15.0 },
-          { "aboveIncome": 20000000, "ratePercent": 25.0 }
+          {
+            "aboveIncome": 5000000,
+            "ratePercent": 10.0
+          },
+          {
+            "aboveIncome": 10000000,
+            "ratePercent": 15.0
+          },
+          {
+            "aboveIncome": 20000000,
+            "ratePercent": 25.0
+          }
         ],
         "surchargeMarginalRelief": true
       },
@@ -825,27 +1047,72 @@
         "maxRebateAmount": 12500,
         "rebateMarginalRelief": false,
         "slabsGeneral": [
-          { "upTo": 250000, "ratePercent": 0.0 },
-          { "upTo": 500000, "ratePercent": 5.0 },
-          { "upTo": 1000000, "ratePercent": 20.0 },
-          { "upTo": null, "ratePercent": 30.0 }
+          {
+            "upTo": 250000,
+            "ratePercent": 0.0
+          },
+          {
+            "upTo": 500000,
+            "ratePercent": 5.0
+          },
+          {
+            "upTo": 1000000,
+            "ratePercent": 20.0
+          },
+          {
+            "upTo": null,
+            "ratePercent": 30.0
+          }
         ],
         "slabsSenior": [
-          { "upTo": 300000, "ratePercent": 0.0 },
-          { "upTo": 500000, "ratePercent": 5.0 },
-          { "upTo": 1000000, "ratePercent": 20.0 },
-          { "upTo": null, "ratePercent": 30.0 }
+          {
+            "upTo": 300000,
+            "ratePercent": 0.0
+          },
+          {
+            "upTo": 500000,
+            "ratePercent": 5.0
+          },
+          {
+            "upTo": 1000000,
+            "ratePercent": 20.0
+          },
+          {
+            "upTo": null,
+            "ratePercent": 30.0
+          }
         ],
         "slabsSuperSenior": [
-          { "upTo": 500000, "ratePercent": 0.0 },
-          { "upTo": 1000000, "ratePercent": 20.0 },
-          { "upTo": null, "ratePercent": 30.0 }
+          {
+            "upTo": 500000,
+            "ratePercent": 0.0
+          },
+          {
+            "upTo": 1000000,
+            "ratePercent": 20.0
+          },
+          {
+            "upTo": null,
+            "ratePercent": 30.0
+          }
         ],
         "surchargeBands": [
-          { "aboveIncome": 5000000, "ratePercent": 10.0 },
-          { "aboveIncome": 10000000, "ratePercent": 15.0 },
-          { "aboveIncome": 20000000, "ratePercent": 25.0 },
-          { "aboveIncome": 50000000, "ratePercent": 37.0 }
+          {
+            "aboveIncome": 5000000,
+            "ratePercent": 10.0
+          },
+          {
+            "aboveIncome": 10000000,
+            "ratePercent": 15.0
+          },
+          {
+            "aboveIncome": 20000000,
+            "ratePercent": 25.0
+          },
+          {
+            "aboveIncome": 50000000,
+            "ratePercent": 37.0
+          }
         ],
         "surchargeMarginalRelief": true
       },

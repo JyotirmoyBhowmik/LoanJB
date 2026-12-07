@@ -7,7 +7,11 @@ import com.squareup.moshi.JsonReader
 import com.squareup.moshi.JsonWriter
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
-import java.math.BigDecimal
+import java.util.Locale
+
+const val REMOTE_CONFIG_BASE_URL = "https://jyotirmoybhowmik.github.io/LoanJB/"
+const val REMOTE_CONFIG_SIGNATURE_HEADER = "X-LoanJB-Signature-Ed25519"
+const val UNVERIFIED_MARKER = "UNVERIFIED"
 
 val REMOTE_CONFIG_FILES: List<String> = listOf(
     "rates.json",
@@ -15,17 +19,6 @@ val REMOTE_CONFIG_FILES: List<String> = listOf(
     "schemes.json",
     "articles.json"
 )
-
-/**
- * Reviewed GitHub Pages release channel (deployed only from validated release tags/workflows,
- * never directly from unreviewed commits to `main`).
- */
-const val REMOTE_CONFIG_BASE_URL =
-    "https://jyotirmoybhowmik.github.io/LoanJB/"
-
-const val REMOTE_CONFIG_SIGNATURE_HEADER = "X-LoanJB-Signature-Ed25519"
-
-const val UNVERIFIED_MARKER = "UNVERIFIED"
 
 enum class ConfigValueSource {
     MANUAL,
@@ -35,329 +28,26 @@ enum class ConfigValueSource {
 }
 
 enum class ConfigCategory(val displayTitle: String) {
-    LOAN_RATES("Loan Rates"),
-    DEPOSIT_RATES("Deposit Rates"),
-    TAX_SLABS("Tax Slabs"),
-    SCHEME_RATES("Scheme Rates"),
-    MARKET_DATA("Market Data");
+    LOAN_RATES("Loan & RBI Benchmark Rates"),
+    DEPOSIT_RATES("Fixed & Recurring Deposit Rates"),
+    TAX_SLABS("Income Tax & GST Rules"),
+    SCHEME_RATES("Govt. & Retirement Scheme Rates"),
+    MARKET_DATA("Gold, Silver, FX & Market Benchmarks");
 
     companion object {
-        fun fromWireName(raw: String?, fileName: String): ConfigCategory {
-            if (!raw.isNullOrBlank()) {
-                entries.firstOrNull { it.name.equals(raw.trim(), ignoreCase = true) }?.let { return it }
+        fun fromWireName(wireName: String?, key: String = ""): ConfigCategory {
+            val cleaned = wireName?.trim()?.uppercase(Locale.US)
+            if (cleaned != null) {
+                entries.firstOrNull { it.name == cleaned }?.let { return it }
             }
-            return when (fileName) {
-                "taxslabs.json" -> TAX_SLABS
-                "schemes.json" -> SCHEME_RATES
-                "articles.json" -> MARKET_DATA
+            return when {
+                key.startsWith("market.") -> MARKET_DATA
+                key.startsWith("tax.") -> TAX_SLABS
+                key.startsWith("scheme.") || key.startsWith("planner.") -> SCHEME_RATES
+                key.startsWith("deposit.") -> DEPOSIT_RATES
                 else -> LOAN_RATES
             }
         }
-    }
-}
-
-/**
- * Type-safe scalar wrapper supporting both numeric rates/caps and string article values
- * without resorting to `Any`.
- */
-data class ConfigScalar(val textValue: String, val numericValue: Double? = textValue.toDoubleOrNull()) {
-    val isNumeric: Boolean get() = numericValue != null
-
-    fun formattedNumber(): String {
-        val num = numericValue ?: return textValue
-        val bd = BigDecimal.valueOf(num).stripTrailingZeros()
-        return bd.toPlainString()
-    }
-}
-
-class ConfigScalarJsonAdapter : JsonAdapter<ConfigScalar>() {
-    override fun fromJson(reader: JsonReader): ConfigScalar? = when (reader.peek()) {
-        JsonReader.Token.NUMBER -> {
-            val raw = reader.nextString()
-            val num = raw.toDoubleOrNull()
-                ?: throw JsonDataException("Invalid numeric value: $raw")
-            ConfigScalar(textValue = raw, numericValue = num)
-        }
-        JsonReader.Token.STRING -> {
-            val text = reader.nextString()
-            ConfigScalar(textValue = text, numericValue = null)
-        }
-        JsonReader.Token.NULL -> {
-            reader.nextNull<Unit>()
-            null
-        }
-        else -> throw JsonDataException("Expected number or string for config value at ${reader.path}")
-    }
-
-    override fun toJson(writer: JsonWriter, value: ConfigScalar?) {
-        if (value == null) {
-            writer.nullValue()
-            return
-        }
-        val num = value.numericValue
-        if (num != null) {
-            writer.value(num)
-        } else {
-            writer.value(value.textValue)
-        }
-    }
-}
-
-@JsonClass(generateAdapter = true)
-data class TaxSlabBand(
-    val upTo: Double?, // null represents infinity (top slab)
-    val ratePercent: Double
-)
-
-@JsonClass(generateAdapter = true)
-data class SurchargeBand(val aboveIncome: Double, val ratePercent: Double)
-
-@JsonClass(generateAdapter = true)
-data class TaxDeductionRule(
-    val id: String,
-    val label: String,
-    val section: String,
-    val capGeneral: Double?, // null = uncapped
-    val capSenior: Double? = null,
-    val allowedInOld: Boolean,
-    val allowedInNew: Boolean,
-    val hint: String = ""
-)
-
-@JsonClass(generateAdapter = true)
-data class TaxRegimeRules(
-    val regimeId: String, // "OLD" or "NEW"
-    val displayName: String,
-    val standardDeductionSalaried: Double,
-    val rebateIncomeLimit: Double,
-    val maxRebateAmount: Double,
-    val rebateMarginalRelief: Boolean,
-    val slabsGeneral: List<TaxSlabBand>,
-    val slabsSenior: List<TaxSlabBand>? = null,
-    val slabsSuperSenior: List<TaxSlabBand>? = null,
-    val surchargeBands: List<SurchargeBand> = emptyList(),
-    val surchargeMarginalRelief: Boolean = true
-)
-
-@JsonClass(generateAdapter = true)
-data class TaxYearRules(
-    val fyCode: String, // e.g. "FY 2026-27"
-    val ayCode: String, // e.g. "AY 2027-28"
-    val lawReference: String,
-    val effectiveFrom: String,
-    val cessPercent: Double,
-    val newRegime: TaxRegimeRules,
-    val oldRegime: TaxRegimeRules,
-    val deductions: List<TaxDeductionRule>
-)
-
-@JsonClass(generateAdapter = true)
-data class AdvanceTaxInstallmentRule(
-    val dueDateLabel: String, // e.g. "15 Jun"
-    val calendarMonth: Int, // 6, 9, 12, 3
-    val calendarDay: Int, // 15
-    val cumulativePercent: Double,
-    val label: String
-)
-
-data class TaxRulesCatalog(
-    val taxYears: List<TaxYearRules>,
-    val gstSlabs: List<Double>,
-    val advanceTaxThreshold: Double,
-    val advanceTaxSchedule: List<AdvanceTaxInstallmentRule>,
-    val hraMetroPercent: Double,
-    val hraNonMetroPercent: Double,
-    val fdTdsGeneralThreshold: Double,
-    val fdTdsSeniorThreshold: Double,
-    val tdsRateWithPan: Double,
-    val tdsRateWithoutPan: Double,
-    val dataVersion: String,
-    val publishedOn: String,
-    val asOfDateFormatted: String,
-    val sourceName: String,
-    val sourceUrl: String,
-    val lastVerified: String,
-    val source: ConfigValueSource
-)
-
-@JsonClass(generateAdapter = true)
-data class ApyContributionRow(
-    val entryAge: Int,
-    val pension1000: Double,
-    val pension2000: Double,
-    val pension3000: Double,
-    val pension4000: Double,
-    val pension5000: Double
-) {
-    fun contributionForSlab(pensionSlab: Int): Double = when (pensionSlab) {
-        1000 -> pension1000
-        2000 -> pension2000
-        3000 -> pension3000
-        4000 -> pension4000
-        else -> pension5000
-    }
-}
-
-@JsonClass(generateAdapter = true)
-data class PmsymContributionRow(val entryAge: Int, val monthlyContribution: Double)
-
-@JsonClass(generateAdapter = true)
-data class SeniorSchemeStatusRule(
-    val id: String,
-    val name: String,
-    val shortName: String,
-    val status: String, // "OPEN" or "CLOSED"
-    val statusLabel: String,
-    val statusNote: String,
-    val closedOn: String? = null,
-    val ratePercent: Double,
-    val payoutFrequency: String, // "MONTHLY", "QUARTERLY", "HALF_YEARLY"
-    val tenureYears: Int,
-    val maxInvestmentCap: Double?,
-    val minAge: Int,
-    val sovereignIssuer: String,
-    val existingHoldersNote: String = ""
-) {
-    val isClosed: Boolean get() = status.equals("CLOSED", ignoreCase = true)
-}
-
-@JsonClass(generateAdapter = true)
-data class AssetAllocationRow(
-    val ageMin: Int,
-    val ageMax: Int,
-    val ageBandLabel: String,
-    val riskProfile: String, // "CONSERVATIVE", "MODERATE", "AGGRESSIVE"
-    val equityPercent: Double,
-    val debtPercent: Double,
-    val goldPercent: Double,
-    val cashLiquidPercent: Double,
-    val horizonHint: String,
-    val rebalanceNote: String
-)
-
-data class RetirementSchemesCatalog(
-    val apyTable: List<ApyContributionRow>,
-    val apyCorpusMultipliers: Map<Int, Double>, // pensionSlab -> indicative nominee corpus at 60
-    val pmsymTable: List<PmsymContributionRow>,
-    val pmsymAssuredPension: Double,
-    val pmsymIncomeCeiling: Double,
-    val seniorPensionSchemes: List<SeniorSchemeStatusRule>,
-    val assetAllocationMatrix: List<AssetAllocationRow>,
-    val dataVersion: String,
-    val publishedOn: String,
-    val asOfDateFormatted: String,
-    val sourceName: String,
-    val lastVerified: String,
-    val source: ConfigValueSource
-)
-
-@JsonClass(generateAdapter = true)
-data class BankFdRateSeed(
-    val bankId: String,
-    val bankName: String,
-    val generalRate: Double,
-    val seniorRate: Double,
-    val tenureLabel: String
-)
-
-@JsonClass(generateAdapter = true)
-data class RemoteArticleRecord(
-    val id: String,
-    val title: String,
-    val summary: String,
-    val category: String,
-    val lastReviewed: String,
-    val tags: List<String> = emptyList(),
-    val assetPath: String? = null,
-    val markdownBody: String? = null,
-    val sourceName: String = "LoanJB Editorial"
-)
-
-@JsonClass(generateAdapter = true)
-data class RemoteConfigDocument(
-    val schemaVersion: Int,
-    val dataVersion: String,
-    val publishedOn: String,
-    val items: List<RemoteConfigItem>,
-    val taxYears: List<TaxYearRules>? = null,
-    val gstSlabs: List<Double>? = null,
-    val advanceTaxThreshold: Double? = null,
-    val advanceTaxSchedule: List<AdvanceTaxInstallmentRule>? = null,
-    val apyTable: List<ApyContributionRow>? = null,
-    val pmsymTable: List<PmsymContributionRow>? = null,
-    val seniorPensionSchemes: List<SeniorSchemeStatusRule>? = null,
-    val assetAllocationMatrix: List<AssetAllocationRow>? = null,
-    val bankFdRates: List<BankFdRateSeed>? = null,
-    val articles: List<RemoteArticleRecord>? = null
-)
-
-@JsonClass(generateAdapter = true)
-data class RemoteConfigItem(
-    val key: String,
-    val value: ConfigScalar,
-    val unit: String,
-    val effectiveFrom: String,
-    val sourceName: String,
-    val sourceUrl: String = "",
-    val lastVerified: String = UNVERIFIED_MARKER,
-    val asOf: String? = null,
-    val label: String? = null,
-    val category: String? = null,
-    val previousValue: Double? = null
-)
-
-data class ResolvedConfigItem(
-    val key: String,
-    val label: String,
-    val category: ConfigCategory,
-    val fileName: String,
-    val valueText: String,
-    val numericValue: Double?,
-    val unit: String,
-    val effectiveFrom: String,
-    val asOfDate: String,
-    val sourceName: String,
-    val sourceUrl: String,
-    val lastVerified: String,
-    val source: ConfigValueSource,
-    val defaultValueText: String,
-    val defaultNumericValue: Double?
-) {
-    val isUnverified: Boolean
-        get() = source != ConfigValueSource.MANUAL &&
-            lastVerified.equals(UNVERIFIED_MARKER, ignoreCase = true)
-
-    val isOverridden: Boolean
-        get() = source == ConfigValueSource.MANUAL
-
-    val isEditableNumeric: Boolean
-        get() = defaultNumericValue != null || numericValue != null
-}
-
-@JsonClass(generateAdapter = true)
-data class ManualOverrideRecord(val key: String, val value: String, val updatedOnDate: String)
-
-@JsonClass(generateAdapter = true)
-data class ManualOverridesExport(
-    val schemaVersion: Int = 1,
-    val exportedOn: String,
-    val overrides: List<ManualOverrideRecord> = emptyList()
-)
-
-data class SyncStatus(
-    val lastSyncAttemptMillis: Long = 0L,
-    val lastSyncSuccessMillis: Long = 0L,
-    val lastResultMessage: String = "Using built-in seed data",
-    val lastResultSuccess: Boolean = true,
-    val isSyncing: Boolean = false
-)
-
-object RemoteConfigMoshi {
-    val instance: Moshi by lazy {
-        Moshi.Builder()
-            .add(ConfigScalar::class.java, ConfigScalarJsonAdapter())
-            .addLast(KotlinJsonAdapterFactory())
-            .build()
     }
 }
 
@@ -374,12 +64,14 @@ object ConfigKeys {
     const val MARKET_USD_INR = "market.usd_inr"
     const val MARKET_SENSEX = "market.sensex"
     const val MARKET_NIFTY_50 = "market.nifty_50"
+
     const val HOME_EBLR_SPREAD = "loan.home.eblr_spread"
     const val HOME_RATE_MIN = "loan.home.rate_min"
     const val HOME_RATE_MAX = "loan.home.rate_max"
     const val HOME_FIXED_MIN = "loan.home.fixed_min"
     const val HOME_FIXED_MAX = "loan.home.fixed_max"
     const val HOME_LTV_CAP = "loan.home.ltv_cap"
+
     const val PERSONAL_RATE_MIN = "loan.personal.rate_min"
     const val PERSONAL_RATE_MAX = "loan.personal.rate_max"
     const val VEHICLE_CAR_MIN = "loan.vehicle.car_min"
@@ -403,6 +95,7 @@ object ConfigKeys {
     const val BUSINESS_RATE_MAX = "loan.business.rate_max"
     const val CC_EMI_RATE_MIN = "loan.cc_emi.rate_min"
     const val CC_EMI_RATE_MAX = "loan.cc_emi.rate_max"
+
     const val BANK_STAFF_HOUSING = "loan.bank_staff.housing"
     const val BANK_STAFF_VEHICLE = "loan.bank_staff.vehicle"
     const val BANK_STAFF_PERSONAL = "loan.bank_staff.personal"
@@ -481,14 +174,12 @@ object ConfigKeys {
     const val SCHEME_PORD_TENURE_MONTHS = "scheme.pord.tenure_months"
     const val SCHEME_KVP_RATE = "scheme.kvp.rate"
     const val SCHEME_KVP_DOUBLING_MONTHS = "scheme.kvp.doubling_months"
-
     const val PMAY_MAX_SUBSIDY = "scheme.pmay.max_subsidy"
     const val MUDRA_SHISHU_CAP = "scheme.mudra.shishu_cap"
     const val MUDRA_KISHORE_CAP = "scheme.mudra.kishore_cap"
     const val MUDRA_TARUN_CAP = "scheme.mudra.tarun_cap"
     const val MUDRA_TARUN_PLUS_CAP = "scheme.mudra.tarun_plus_cap"
 
-    // Mutual Fund Defaults & Capital Gains Tax Keys
     const val MF_EQUITY_EXPECTED_RETURN = "mf.equity.expected_return"
     const val MF_DEFAULT_INFLATION = "mf.inflation.default_rate"
     const val TAX_MF_EQUITY_LTCG_MONTHS = "tax.mf.equity_ltcg_holding_months"
@@ -497,15 +188,12 @@ object ConfigKeys {
     const val TAX_MF_EQUITY_STCG_RATE = "tax.mf.equity_stcg_rate"
     const val TAX_MF_HYBRID_LTCG_MONTHS = "tax.mf.hybrid_ltcg_holding_months"
     const val TAX_MF_HYBRID_LTCG_RATE = "tax.mf.hybrid_ltcg_rate"
-
-    // Additional Taxation Keys (HRA, 80D, Advance Tax)
     const val TAX_HRA_METRO_PERCENT = "tax.hra.metro_percent"
     const val TAX_HRA_NON_METRO_PERCENT = "tax.hra.non_metro_percent"
     const val TAX_SEC_80D_SELF_CAP = "tax.sec80d.self_cap"
     const val TAX_SEC_80D_SENIOR_CAP = "tax.sec80d.senior_cap"
     const val TAX_ADVANCE_TAX_THRESHOLD = "tax.advance_tax.threshold"
 
-    // Retirement, EPF, NPS, Pension & Financial Planner Keys
     const val SCHEME_EPF_RATE = "scheme.epf.rate"
     const val SCHEME_EPF_EMPLOYEE_PERCENT = "scheme.epf.employee_percent"
     const val SCHEME_EPF_EMPLOYER_EPF_PERCENT = "scheme.epf.employer_epf_percent"
@@ -522,6 +210,7 @@ object ConfigKeys {
     const val SCHEME_RETIREMENT_INFLATION = "scheme.retirement.default_inflation"
     const val SCHEME_RETIREMENT_PRE_RETURN = "scheme.retirement.pre_return"
     const val SCHEME_RETIREMENT_POST_RETURN = "scheme.retirement.post_return"
+
     const val PLANNER_NEEDS_PERCENT = "planner.rules.needs_percent"
     const val PLANNER_WANTS_PERCENT = "planner.rules.wants_percent"
     const val PLANNER_SAVINGS_PERCENT = "planner.rules.savings_percent"
@@ -529,4 +218,320 @@ object ConfigKeys {
     const val PLANNER_TERM_MULTIPLIER = "planner.rules.term_insurance_multiplier"
     const val PLANNER_HEALTH_METRO = "planner.rules.health_cover_metro"
     const val PLANNER_HEALTH_NON_METRO = "planner.rules.health_cover_non_metro"
+}
+
+data class ConfigScalar(val textValue: String, val numericValue: Double?) {
+    val isNumeric: Boolean
+        get() = numericValue != null
+
+    fun formattedNumber(): String {
+        val d = numericValue ?: return textValue
+        return if (d % 1.0 == 0.0) {
+            d.toLong().toString()
+        } else {
+            String.format(Locale.US, "%.4f", d).trimEnd('0').trimEnd('.')
+        }
+    }
+}
+
+class ConfigScalarJsonAdapter : JsonAdapter<ConfigScalar>() {
+    override fun fromJson(reader: JsonReader): ConfigScalar? {
+        return when (reader.peek()) {
+            JsonReader.Token.NUMBER -> {
+                val raw = reader.nextString()
+                val num = raw.toDoubleOrNull() ?: throw JsonDataException("Invalid numeric scalar: $raw")
+                ConfigScalar(raw, num)
+            }
+            JsonReader.Token.STRING -> {
+                val str = reader.nextString()
+                ConfigScalar(str, null)
+            }
+            JsonReader.Token.NULL -> {
+                reader.nextNull<Unit>()
+                null
+            }
+            else -> throw JsonDataException("Expected NUMBER or STRING scalar at ${reader.path}")
+        }
+    }
+
+    override fun toJson(writer: JsonWriter, value: ConfigScalar?) {
+        if (value == null) {
+            writer.nullValue()
+            return
+        }
+        val num = value.numericValue
+        if (num != null) {
+            writer.value(num)
+        } else {
+            writer.value(value.textValue)
+        }
+    }
+}
+
+@JsonClass(generateAdapter = true)
+data class RemoteConfigItem(
+    val key: String,
+    val value: ConfigScalar,
+    val unit: String = "",
+    val effectiveFrom: String,
+    val sourceName: String,
+    val sourceUrl: String = "",
+    val lastVerified: String = UNVERIFIED_MARKER,
+    val asOf: String? = null,
+    val label: String? = null,
+    val category: String? = null,
+    val previousValue: Double? = null,
+    val reviewBy: String? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class RemoteConfigDocument(
+    val schemaVersion: Int,
+    val dataVersion: String,
+    val publishedOn: String,
+    val items: List<RemoteConfigItem> = emptyList(),
+    val taxYears: List<TaxYearRules>? = null,
+    val gstSlabs: List<Double>? = null,
+    val advanceTaxThreshold: Double? = null,
+    val advanceTaxSchedule: List<AdvanceTaxInstallmentRule>? = null,
+    val apyTable: List<ApyContributionRow>? = null,
+    val pmsymTable: List<PmsymContributionRow>? = null,
+    val seniorPensionSchemes: List<SeniorSchemeStatusRule>? = null,
+    val assetAllocationMatrix: List<AssetAllocationRow>? = null,
+    val bankFdRates: List<BankFdRateSeed>? = null,
+    val articles: List<RemoteArticleRecord>? = null
+)
+
+data class ResolvedConfigItem(
+    val key: String,
+    val label: String,
+    val category: ConfigCategory,
+    val fileName: String,
+    val valueText: String,
+    val numericValue: Double?,
+    val unit: String,
+    val effectiveFrom: String,
+    val asOfDate: String,
+    val sourceName: String,
+    val sourceUrl: String,
+    val lastVerified: String,
+    val source: ConfigValueSource,
+    val defaultValueText: String,
+    val defaultNumericValue: Double?,
+    val reviewBy: String = ""
+) {
+    val isUnverified: Boolean
+        get() = source != ConfigValueSource.MANUAL && lastVerified.equals(UNVERIFIED_MARKER, ignoreCase = true)
+
+    val isOverridden: Boolean
+        get() = source == ConfigValueSource.MANUAL
+
+    val isEditableNumeric: Boolean
+        get() = defaultNumericValue != null || numericValue != null
+
+    val effectiveReviewBy: String
+        get() = reviewBy.ifBlank {
+            DataSourceResolver.computeDefaultReviewBy(category, key, lastVerified)
+        }
+
+    val sourceHost: String
+        get() = RemoteConfigValidator.extractHttpsHost(sourceUrl) ?: ""
+
+    fun isReviewDue(nowMillis: Long = System.currentTimeMillis()): Boolean =
+        DataSourceResolver.isDatePastReviewBy(effectiveReviewBy, nowMillis)
+}
+
+data class SyncStatus(
+    val lastSyncAttemptMillis: Long = 0L,
+    val lastSyncSuccessMillis: Long = 0L,
+    val lastResultMessage: String = "Using built-in seed data",
+    val lastResultSuccess: Boolean = true,
+    val isSyncing: Boolean = false
+)
+
+@JsonClass(generateAdapter = true)
+data class ManualOverrideRecord(val key: String, val value: String, val updatedOnDate: String = "")
+
+@JsonClass(generateAdapter = true)
+data class ManualOverridesExport(
+    val schemaVersion: Int = 1,
+    val exportedOn: String,
+    val overrides: List<ManualOverrideRecord> = emptyList()
+)
+
+@JsonClass(generateAdapter = true)
+data class BankFdRateSeed(
+    val bankId: String,
+    val bankName: String,
+    val generalRate: Double,
+    val seniorRate: Double,
+    val tenureLabel: String = "1Y - 3Y"
+)
+
+@JsonClass(generateAdapter = true)
+data class RemoteArticleRecord(
+    val id: String,
+    val title: String,
+    val summary: String,
+    val category: String,
+    val lastReviewed: String,
+    val tags: List<String> = emptyList(),
+    val assetPath: String? = null,
+    val markdownBody: String? = null,
+    val sourceName: String = "LoanJB Offline Library"
+)
+
+@JsonClass(generateAdapter = true)
+data class AdvanceTaxInstallmentRule(
+    val dueDateLabel: String,
+    val calendarMonth: Int,
+    val calendarDay: Int,
+    val cumulativePercent: Double,
+    val label: String
+)
+
+@JsonClass(generateAdapter = true)
+data class TaxSlabBand(val upTo: Double? = null, val ratePercent: Double)
+
+@JsonClass(generateAdapter = true)
+data class SurchargeBand(val aboveIncome: Double, val ratePercent: Double)
+
+@JsonClass(generateAdapter = true)
+data class TaxRegimeRules(
+    val regimeId: String,
+    val displayName: String,
+    val standardDeductionSalaried: Double = 75000.0,
+    val rebateIncomeLimit: Double = 1200000.0,
+    val maxRebateAmount: Double = 60000.0,
+    val rebateMarginalRelief: Boolean = true,
+    val slabsGeneral: List<TaxSlabBand> = emptyList(),
+    val slabsSenior: List<TaxSlabBand>? = null,
+    val slabsSuperSenior: List<TaxSlabBand>? = null,
+    val surchargeBands: List<SurchargeBand> = emptyList(),
+    val surchargeMarginalRelief: Boolean = true
+)
+
+@JsonClass(generateAdapter = true)
+data class TaxDeductionRule(
+    val id: String,
+    val label: String,
+    val section: String,
+    val capGeneral: Double? = null,
+    val capSenior: Double? = null,
+    val allowedInOld: Boolean = true,
+    val allowedInNew: Boolean = false,
+    val hint: String = ""
+)
+
+@JsonClass(generateAdapter = true)
+data class TaxYearRules(
+    val fyCode: String,
+    val ayCode: String,
+    val lawReference: String,
+    val effectiveFrom: String,
+    val cessPercent: Double = 4.0,
+    val newRegime: TaxRegimeRules,
+    val oldRegime: TaxRegimeRules,
+    val deductions: List<TaxDeductionRule> = emptyList()
+)
+
+data class TaxRulesCatalog(
+    val taxYears: List<TaxYearRules> = emptyList(),
+    val gstSlabs: List<Double> = listOf(0.0, 3.0, 5.0, 12.0, 18.0, 28.0),
+    val advanceTaxThreshold: Double = 10000.0,
+    val advanceTaxSchedule: List<AdvanceTaxInstallmentRule> = emptyList(),
+    val hraMetroPercent: Double = 50.0,
+    val hraNonMetroPercent: Double = 40.0,
+    val fdTdsGeneralThreshold: Double = 50000.0,
+    val fdTdsSeniorThreshold: Double = 100000.0,
+    val tdsRateWithPan: Double = 10.0,
+    val tdsRateWithoutPan: Double = 20.0,
+    val dataVersion: String = "2026.12.1",
+    val publishedOn: String = "2026-12-07",
+    val asOfDateFormatted: String = "07 Dec 2026",
+    val sourceName: String = "Income Tax Act & Finance Act India",
+    val sourceUrl: String = "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+    val lastVerified: String = "2026-12-07",
+    val source: ConfigValueSource = ConfigValueSource.BUILT_IN
+)
+
+@JsonClass(generateAdapter = true)
+data class ApyContributionRow(
+    val entryAge: Int,
+    val pension1000: Double,
+    val pension2000: Double,
+    val pension3000: Double,
+    val pension4000: Double,
+    val pension5000: Double
+) {
+    fun contributionForSlab(slab: Int): Double = when (slab) {
+        1000 -> pension1000
+        2000 -> pension2000
+        3000 -> pension3000
+        4000 -> pension4000
+        else -> pension5000
+    }
+}
+
+@JsonClass(generateAdapter = true)
+data class PmsymContributionRow(val entryAge: Int, val monthlyContribution: Double)
+
+@JsonClass(generateAdapter = true)
+data class SeniorSchemeStatusRule(
+    val id: String,
+    val name: String,
+    val shortName: String,
+    val status: String,
+    val statusLabel: String,
+    val statusNote: String,
+    val closedOn: String? = null,
+    val ratePercent: Double,
+    val payoutFrequency: String = "QUARTERLY",
+    val tenureYears: Int = 5,
+    val maxInvestmentCap: Double? = null,
+    val minAge: Int = 60,
+    val sovereignIssuer: String = "",
+    val existingHoldersNote: String = ""
+) {
+    val isClosed: Boolean
+        get() = status.equals("CLOSED", ignoreCase = true)
+}
+
+@JsonClass(generateAdapter = true)
+data class AssetAllocationRow(
+    val ageMin: Int,
+    val ageMax: Int,
+    val ageBandLabel: String,
+    val riskProfile: String,
+    val equityPercent: Double,
+    val debtPercent: Double,
+    val goldPercent: Double,
+    val cashLiquidPercent: Double,
+    val horizonHint: String = "",
+    val rebalanceNote: String = ""
+)
+
+data class RetirementSchemesCatalog(
+    val apyTable: List<ApyContributionRow> = emptyList(),
+    val apyCorpusMultipliers: Map<Int, Double> = emptyMap(),
+    val pmsymTable: List<PmsymContributionRow> = emptyList(),
+    val pmsymAssuredPension: Double = 3000.0,
+    val pmsymIncomeCeiling: Double = 15000.0,
+    val seniorPensionSchemes: List<SeniorSchemeStatusRule> = emptyList(),
+    val assetAllocationMatrix: List<AssetAllocationRow> = emptyList(),
+    val dataVersion: String = "2026.12.1",
+    val publishedOn: String = "2026-12-07",
+    val asOfDateFormatted: String = "07 Dec 2026",
+    val sourceName: String = "PFRDA / EPFO / Ministry of Finance India",
+    val lastVerified: String = "2026-12-07",
+    val source: ConfigValueSource = ConfigValueSource.BUILT_IN
+)
+
+object RemoteConfigMoshi {
+    val instance: Moshi by lazy {
+        Moshi.Builder()
+            .add(ConfigScalar::class.java, ConfigScalarJsonAdapter())
+            .addLast(KotlinJsonAdapterFactory())
+            .build()
+    }
 }

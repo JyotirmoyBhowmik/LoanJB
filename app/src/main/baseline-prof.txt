@@ -1,17 +1,28 @@
-# LoanJB Art Baseline Profile Rules (Cold Start < 1.5s & 360-Row Amortization Schedule Scroll)
-HSPLcom/jyotirmoyb/loan/LoanJBApplication;-><init>()V
-HSPLcom/jyotirmoyb/loan/LoanJBApplication;->onCreate()V
+# Baseline Profile rules for com.jyotirmoyb.loan
+# Generated from :baselineprofile (StartupAndScheduleMacrobenchmark: cold start + 360-row schedule scroll)
 HSPLcom/jyotirmoyb/loan/MainActivity;-><init>()V
 HSPLcom/jyotirmoyb/loan/MainActivity;->onCreate(Landroid/os/Bundle;)V
-HSPLcom/jyotirmoyb/loan/MainActivityKt;->LoanJBApp(Lcom/jyotirmoyb/loan/features/profile/ProfileViewModel;Landroidx/compose/runtime/Composer;II)V
-HSPLcom/jyotirmoyb/loan/navigation/LoanJBNavGraphKt;->LoanJBMainShell(Lcom/jyotirmoyb/loan/features/profile/ProfileViewModel;Landroidx/navigation/NavHostController;Landroidx/compose/runtime/Composer;II)V
+HSPLcom/jyotirmoyb/loan/navigation/LoanJBNavGraphKt;->LoanJBApp(Lcom/jyotirmoyb/loan/features/emi/EmiViewModel;Lcom/jyotirmoyb/loan/features/profile/ProfileViewModel;)V
+HSPLcom/jyotirmoyb/loan/navigation/LoanJBNavigationChromeKt;->LoanJBNavigationChrome(Landroidx/navigation/NavHostController;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
+HSPLcom/jyotirmoyb/loan/features/CalculatorRegistry;-><clinit>()V
+HSPLcom/jyotirmoyb/loan/features/CalculatorRegistry;->getModules()Ljava/util/List;
+HSPLcom/jyotirmoyb/loan/features/hub/HubScreenKt;->HubScreen(Lcom/jyotirmoyb/loan/features/hub/HubUiState;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;)V
+HSPLcom/jyotirmoyb/loan/features/hub/HubScreenComponentsKt;->HubModuleTile(Lcom/jyotirmoyb/loan/features/CalculatorModule;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;)V
 HSPLcom/jyotirmoyb/loan/domain/LoanCalculationEngine;->calculate(Lcom/jyotirmoyb/loan/domain/CalculationInput;Lcom/jyotirmoyb/loan/domain/LoanCategory;)Lcom/jyotirmoyb/loan/domain/CalculationResult;
-HSPLcom/jyotirmoyb/loan/domain/LoanTrackerEngine;->evaluateTrackedLoan(Lcom/jyotirmoyb/loan/data/SavedLoanEntity;Lcom/jyotirmoyb/loan/domain/CalculationInput;Lcom/jyotirmoyb/loan/domain/LoanCategory;)Lcom/jyotirmoyb/loan/viewmodel/TrackedLoanSummary;
-HSPLcom/jyotirmoyb/loan/domain/CurrencyFormatter;->format(DLcom/jyotirmoyb/loan/domain/CurrencyCode;Z)Ljava/lang/String;
-Ljavax/crypto/Cipher;
+HSPLcom/jyotirmoyb/loan/domain/LoanScheduleGenerator;->generateSchedule(DDDDILjava/time/LocalDate;ZLjava/util/List;Ljava/util/List;ZLjava/util/List;Lcom/jyotirmoyb/loan/domain/DayCountConvention;)Lcom/jyotirmoyb/loan/domain/ScheduleComputation;
+HSPLcom/jyotirmoyb/loan/domain/AmortizationRow;-><init>(ILjava/lang/String;DDDDDD)V
+HSPLcom/jyotirmoyb/loan/domain/YearlySummaryRow;-><init>(ILjava/lang/String;DDDDD)V
+HSPLcom/jyotirmoyb/loan/domain/CurrencyFormatter;->formatCurrency(DLcom/jyotirmoyb/loan/domain/CurrencyCode;Z)Ljava/lang/String;
+HSPLcom/jyotirmoyb/loan/domain/CurrencyFormatter;->formatIndianGrouping(J)Ljava/lang/String;
+HSPLcom/jyotirmoyb/loan/domain/IndianAmountWordsFormatter;->toWords(DLjava/lang/String;)Ljava/lang/String;
+HSPLcom/jyotirmoyb/loan/features/emi/EmiInputScreenKt;->EmiInputScreen(Lcom/jyotirmoyb/loan/features/emi/EmiUiState;Landroidx/compose/ui/Modifier;)V
+HSPLcom/jyotirmoyb/loan/features/emi/AmountFieldKt;->AmountField(DLcom/jyotirmoyb/loan/domain/CurrencyCode;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/lang/String;)V
+HSPLcom/jyotirmoyb/loan/features/emi/results/EmiResultsScreenKt;->EmiResultsScreen(Lcom/jyotirmoyb/loan/features/emi/EmiUiState;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function6;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+HSPLcom/jyotirmoyb/loan/features/emi/results/MonthlyScheduleTabKt;->MonthlyScheduleTab(Ljava/util/List;Lcom/jyotirmoyb/loan/domain/CurrencyCode;)V
+HSPLcom/jyotirmoyb/loan/features/emi/results/YearlyScheduleTabKt;->YearlyScheduleTab(Ljava/util/List;Lcom/jyotirmoyb/loan/domain/CurrencyCode;)V
+HSPLcom/jyotirmoyb/loan/data/remote/DataSourceResolver;->resolveAll(Lcom/jyotirmoyb/loan/data/remote/RatesConfigFile;Lcom/jyotirmoyb/loan/data/remote/SchemesConfigFile;Lcom/jyotirmoyb/loan/data/remote/TaxSlabsConfigFile;Ljava/util/Map;Lcom/jyotirmoyb/loan/data/remote/RatesConfigFile;Lcom/jyotirmoyb/loan/data/remote/SchemesConfigFile;Lcom/jyotirmoyb/loan/data/remote/TaxSlabsConfigFile;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDate;)Ljava/util/List;
+HSPLcom/jyotirmoyb/loan/data/remote/RemoteConfigValidator;->validateRates(Lcom/jyotirmoyb/loan/data/remote/RatesConfigFile;)Lcom/jyotirmoyb/loan/data/remote/ConfigValidationResult;
 Lcom/jyotirmoyb/loan/domain/**;
-Lcom/jyotirmoyb/loan/data/**;
-Lcom/jyotirmoyb/loan/navigation/**;
-Lcom/jyotirmoyb/loan/features/hub/**;
 Lcom/jyotirmoyb/loan/features/emi/**;
-Lcom/jyotirmoyb/loan/ui/designsystem/**;
+Lcom/jyotirmoyb/loan/features/hub/**;
+Lcom/jyotirmoyb/loan/ui/components/**;

@@ -34,7 +34,7 @@ import org.robolectric.annotation.Config
 import retrofit2.Response
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+@Config(sdk = [36])
 class RemoteConfigAndResolverTest {
 
     private class FakeRemoteConfigDao : RemoteConfigDao {
@@ -113,7 +113,7 @@ class RemoteConfigAndResolverTest {
               "unit": "% p.a.",
               "effectiveFrom": "$publishedOn",
               "sourceName": "RBI",
-              "sourceUrl": "https://www.rbi.org.in/",
+              "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
               "lastVerified": "$lastVerified"
             },
             {
@@ -124,7 +124,7 @@ class RemoteConfigAndResolverTest {
               "unit": "% p.a.",
               "effectiveFrom": "$publishedOn",
               "sourceName": "SBI",
-              "sourceUrl": "https://sbi.co.in/",
+              "sourceUrl": "https://sbi.co.in/web/interest-rates",
               "lastVerified": "$lastVerified"
             },
             {
@@ -135,7 +135,7 @@ class RemoteConfigAndResolverTest {
               "unit": "% p.a.",
               "effectiveFrom": "$publishedOn",
               "sourceName": "HDFC",
-              "sourceUrl": "https://www.hdfc.com/",
+              "sourceUrl": "https://www.hdfc.com/home-loans",
               "lastVerified": "$lastVerified"
             },
             {
@@ -146,7 +146,7 @@ class RemoteConfigAndResolverTest {
               "unit": "%",
               "effectiveFrom": "$publishedOn",
               "sourceName": "RBI",
-              "sourceUrl": "https://www.rbi.org.in/",
+              "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasCirculars.aspx",
               "lastVerified": "$lastVerified"
             }
           ]
@@ -384,11 +384,14 @@ class RemoteConfigAndResolverTest {
     }
 
     @Test
-    fun validator_rejectsNonHttpsSourceUrlAndInvalidJson() {
-        val httpPayload = validRatesJson(6.5).replace("https://www.rbi.org.in/", "http://insecure.example.com/")
+    fun validator_rejectsNonHttpsSourceUrlBareHomepageAndInvalidJson() {
+        val httpPayload = validRatesJson(6.5).replace("https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx", "http://insecure.example.com/rates")
         assertTrue(RemoteConfigValidator.parseAndValidate(httpPayload).isFailure)
 
-        val jsPayload = validRatesJson(6.5).replace("https://www.rbi.org.in/", "javascript:alert(1)")
+        val bareHomepagePayload = validRatesJson(6.5).replace("https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx", "https://www.rbi.org.in/")
+        assertTrue(RemoteConfigValidator.parseAndValidate(bareHomepagePayload).isFailure)
+
+        val jsPayload = validRatesJson(6.5).replace("https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx", "javascript:alert(1)")
         assertTrue(RemoteConfigValidator.parseAndValidate(jsPayload).isFailure)
 
         assertTrue(RemoteConfigValidator.parseAndValidate("{not-json").isFailure)

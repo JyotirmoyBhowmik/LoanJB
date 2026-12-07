@@ -2,22 +2,28 @@ package com.jyotirmoyb.loan.data.remote
 
 import com.jyotirmoyb.loan.data.ManualOverrideEntity
 import com.jyotirmoyb.loan.domain.LoanCatalog
-import com.jyotirmoyb.loan.domain.LoanCategory
-import com.jyotirmoyb.loan.domain.LoanVariant
-import com.jyotirmoyb.loan.domain.MoneyMath
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 
 /**
- * Pure resolution engine implementing strict priority:
- * (1) User's manual override ->
- * (2) Imported or Online cached remote config with newest dataVersion (Online only when enabled) ->
- * (3) Bundled seed JSON.
+ * Pure domain resolver implementing the 4-tier value resolution rule:
+ * 1. Manual Override ([ConfigValueSource.MANUAL])
+ * 2. Imported Bundle / Online Remote Config ([ConfigValueSource.IMPORTED] / [ConfigValueSource.ONLINE]),
+ *    selecting the newest `dataVersion` when both exist (and when `useOnlineData` is true for Online)
+ * 3. Bundled Seed ([ConfigValueSource.BUILT_IN])
+ *
+ * Also computes per-item `reviewBy` deadlines (explicit or category-default) and staleness.
  */
 object DataSourceResolver {
 
     private const val MILLIS_PER_DAY = 86_400_000L
+    const val MARKET_DATA_REVIEW_DAYS = 7
+    const val BANK_RATES_REVIEW_DAYS = 45
+    const val SMALL_SAVINGS_REVIEW_DAYS = 100
+    private val isoRegex = Regex("^\\d{4}-\\d{2}-\\d{2}$")
 
     fun resolveAll(
         seedDocuments: Map<String, RemoteConfigDocument>,
@@ -26,82 +32,136 @@ object DataSourceResolver {
         useOnlineData: Boolean,
         importedDocuments: Map<String, RemoteConfigDocument> = emptyMap()
     ): List<ResolvedConfigItem> {
-        val result = LinkedHashMap<String, ResolvedConfigItem>()
+        val resolvedMap = LinkedHashMap<String, ResolvedConfigItem>()
+        val fileNames = LinkedHashSet<String>().apply {
+            addAll(REMOTE_CONFIG_FILES)
+            addAll(seedDocuments.keys)
+            addAll(onlineDocuments.keys)
+            addAll(importedDocuments.keys)
+        }
 
-        for (fileName in REMOTE_CONFIG_FILES) {
+        for (fileName in fileNames) {
             val seedDoc = seedDocuments[fileName]
             val onlineDoc = if (useOnlineData) onlineDocuments[fileName] else null
             val importedDoc = importedDocuments[fileName]
 
-            val seedByKey = seedDoc?.items?.associateBy { it.key }.orEmpty()
-            val onlineByKey = onlineDoc?.items?.associateBy { it.key }.orEmpty()
-            val importedByKey = importedDoc?.items?.associateBy { it.key }.orEmpty()
+            val seedByKey = seedDoc?.items.orEmpty().associateBy { it.key }
+            val onlineByKey = onlineDoc?.items.orEmpty().associateBy { it.key }
+            val importedByKey = importedDoc?.items.orEmpty().associateBy { it.key }
 
-            val orderedKeys = LinkedHashSet<String>()
-            seedDoc?.items?.forEach { orderedKeys.add(it.key) }
-            onlineDoc?.items?.forEach { orderedKeys.add(it.key) }
-            importedDoc?.items?.forEach { orderedKeys.add(it.key) }
+            val allKeys = LinkedHashSet<String>().apply {
+                addAll(seedByKey.keys)
+                addAll(onlineByKey.keys)
+                addAll(importedByKey.keys)
+            }
 
-            for (key in orderedKeys) {
+            val onlineVsImportedCmp = if (onlineDoc != null && importedDoc != null) {
+                compareDataVersions(importedDoc.dataVersion, onlineDoc.dataVersion)
+            } else {
+                0
+            }
+
+            for (key in allKeys) {
                 val seedItem = seedByKey[key]
                 val onlineItem = onlineByKey[key]
                 val importedItem = importedByKey[key]
 
-                val importedChanged = importedItem != null &&
-                    (seedItem == null || hasItemDiff(importedItem, seedItem))
-
-                val (baseItem, baseSource, basePublishedOn) = selectBaseItem(
-                    seedItem = seedItem,
-                    seedDoc = seedDoc,
-                    onlineItem = onlineItem,
-                    onlineDoc = onlineDoc,
-                    importedItem = if (importedChanged) importedItem else null,
-                    importedDoc = if (importedChanged) importedDoc else null
-                ) ?: continue
-
-                val manual = manualOverrides[key]
-                val resolvedValueText = manual?.valueText ?: baseItem.value.formattedNumber()
-                val resolvedNumeric = if (manual != null) {
-                    manual.valueText.toDoubleOrNull()
-                } else {
-                    baseItem.value.numericValue
+                // Choose between imported and online based on document dataVersion (imported wins ties)
+                val (remoteWinItem, remoteWinDoc, remoteWinSource) = when {
+                    importedItem != null && onlineItem != null -> {
+                        if (onlineVsImportedCmp >= 0) {
+                            Triple(importedItem, importedDoc, ConfigValueSource.IMPORTED)
+                        } else {
+                            Triple(onlineItem, onlineDoc, ConfigValueSource.ONLINE)
+                        }
+                    }
+                    importedItem != null -> Triple(importedItem, importedDoc, ConfigValueSource.IMPORTED)
+                    onlineItem != null -> Triple(onlineItem, onlineDoc, ConfigValueSource.ONLINE)
+                    else -> Triple(null, null, ConfigValueSource.BUILT_IN)
                 }
 
-                val source = if (manual != null) ConfigValueSource.MANUAL else baseSource
-                val asOfIso = if (manual != null && manual.updatedOnDate.isNotBlank()) {
-                    manual.updatedOnDate
+                val baseItem = remoteWinItem ?: seedItem ?: continue
+                val baseDoc = if (remoteWinItem != null) remoteWinDoc else seedDoc
+                val defaultScalar = (seedItem ?: baseItem).value
+
+                val category = ConfigCategory.fromWireName(
+                    wireName = baseItem.category ?: seedItem?.category,
+                    key = key
+                )
+                val label = baseItem.label?.takeIf { it.isNotBlank() }
+                    ?: seedItem?.label?.takeIf { it.isNotBlank() }
+                    ?: key
+                val unit = baseItem.unit.ifBlank { seedItem?.unit.orEmpty() }
+
+                val manualOverride = manualOverrides[key]
+                val source: ConfigValueSource
+                val valueText: String
+                val numericValue: Double?
+                val asOfIso: String
+                val lastVerified: String
+
+                if (manualOverride != null) {
+                    source = ConfigValueSource.MANUAL
+                    val parsedNum = manualOverride.valueText.toDoubleOrNull()
+                    if (defaultScalar.isNumeric && parsedNum != null) {
+                        numericValue = parsedNum
+                        valueText = ConfigScalar(manualOverride.valueText, parsedNum).formattedNumber()
+                    } else {
+                        numericValue = parsedNum
+                        valueText = manualOverride.valueText
+                    }
+                    asOfIso = manualOverride.updatedOnDate.ifBlank {
+                        baseItem.asOf ?: baseDoc?.publishedOn ?: baseItem.effectiveFrom
+                    }
+                    lastVerified = asOfIso
+                } else if (remoteWinItem != null) {
+                    source = remoteWinSource
+                    valueText = remoteWinItem.value.formattedNumber()
+                    numericValue = remoteWinItem.value.numericValue
+                    asOfIso = remoteWinItem.asOf?.takeIf { it.isNotBlank() }
+                        ?: remoteWinDoc?.publishedOn?.takeIf { it.isNotBlank() }
+                        ?: remoteWinItem.lastVerified.takeIf { !it.equals(UNVERIFIED_MARKER, ignoreCase = true) }
+                        ?: remoteWinItem.effectiveFrom
+                    lastVerified = remoteWinItem.lastVerified
                 } else {
-                    baseItem.asOf?.takeIf { RemoteConfigValidator.isValidIsoCalendarDate(it) } ?: basePublishedOn
-                }
-                val lastVerified = if (manual != null) {
-                    manual.updatedOnDate.ifBlank { baseItem.lastVerified }
-                } else {
-                    baseItem.lastVerified
+                    source = ConfigValueSource.BUILT_IN
+                    valueText = baseItem.value.formattedNumber()
+                    numericValue = baseItem.value.numericValue
+                    asOfIso = baseItem.asOf?.takeIf { it.isNotBlank() }
+                        ?: seedDoc?.publishedOn?.takeIf { it.isNotBlank() }
+                        ?: baseItem.effectiveFrom
+                    lastVerified = baseItem.lastVerified
                 }
 
-                val label = baseItem.label?.takeIf { it.isNotBlank() } ?: humanizeKey(key)
-                val category = ConfigCategory.fromWireName(baseItem.category, fileName)
+                val rawReviewBy = baseItem.reviewBy?.takeIf { isoRegex.matches(it) }
+                    ?: seedItem?.reviewBy?.takeIf { isoRegex.matches(it) }
+                    ?: computeDefaultReviewBy(
+                        category = category,
+                        key = key,
+                        referenceDateIso = lastVerified.takeIf { isoRegex.matches(it) } ?: asOfIso
+                    )
 
-                result[key] = ResolvedConfigItem(
+                resolvedMap[key] = ResolvedConfigItem(
                     key = key,
                     label = label,
                     category = category,
                     fileName = fileName,
-                    valueText = resolvedValueText,
-                    numericValue = resolvedNumeric,
-                    unit = baseItem.unit,
+                    valueText = valueText,
+                    numericValue = numericValue,
+                    unit = unit,
                     effectiveFrom = baseItem.effectiveFrom,
                     asOfDate = formatIsoToIndiaDate(asOfIso),
-                    sourceName = if (manual != null) "Manual override" else baseItem.sourceName,
-                    sourceUrl = baseItem.sourceUrl,
+                    sourceName = baseItem.sourceName.ifBlank { seedItem?.sourceName.orEmpty() },
+                    sourceUrl = baseItem.sourceUrl.ifBlank { seedItem?.sourceUrl.orEmpty() },
                     lastVerified = lastVerified,
                     source = source,
-                    defaultValueText = baseItem.value.formattedNumber(),
-                    defaultNumericValue = baseItem.value.numericValue
+                    defaultValueText = defaultScalar.formattedNumber(),
+                    defaultNumericValue = defaultScalar.numericValue,
+                    reviewBy = rawReviewBy
                 )
             }
         }
-        return result.values.toList()
+        return resolvedMap.values.toList()
     }
 
     fun selectWinningDocument(
@@ -110,94 +170,39 @@ object DataSourceResolver {
         importedDoc: RemoteConfigDocument?,
         useOnlineData: Boolean
     ): Pair<RemoteConfigDocument?, ConfigValueSource> {
-        val activeOnline = if (useOnlineData) onlineDoc else null
+        val effectiveOnline = if (useOnlineData) onlineDoc else null
         return when {
-            importedDoc != null && activeOnline != null -> {
-                if (isImportedPreferredOverOnline(importedDoc, activeOnline)) {
+            importedDoc != null && effectiveOnline != null -> {
+                if (compareDataVersions(importedDoc.dataVersion, effectiveOnline.dataVersion) >= 0) {
                     importedDoc to ConfigValueSource.IMPORTED
                 } else {
-                    activeOnline to ConfigValueSource.ONLINE
+                    effectiveOnline to ConfigValueSource.ONLINE
                 }
             }
             importedDoc != null -> importedDoc to ConfigValueSource.IMPORTED
-            activeOnline != null -> activeOnline to ConfigValueSource.ONLINE
+            effectiveOnline != null -> effectiveOnline to ConfigValueSource.ONLINE
             else -> seedDoc to ConfigValueSource.BUILT_IN
         }
     }
 
-    /**
-     * Compares two dot/dash-separated dataVersion strings numerically per segment
-     * (e.g. "2026.11.27" > "2026.11.2").
-     */
     fun compareDataVersions(a: String, b: String): Int {
-        val partsA = a.trim().split(Regex("[.\\-_]")).filter { it.isNotEmpty() }
-        val partsB = b.trim().split(Regex("[.\\-_]")).filter { it.isNotEmpty() }
+        if (a == b) return 0
+        val partsA = a.split('.', '-', '_')
+        val partsB = b.split('.', '-', '_')
         val maxLen = maxOf(partsA.size, partsB.size)
         for (i in 0 until maxLen) {
-            val segA = partsA.getOrNull(i) ?: "0"
-            val segB = partsB.getOrNull(i) ?: "0"
-            val numA = segA.toLongOrNull()
-            val numB = segB.toLongOrNull()
+            val tokenA = partsA.getOrNull(i) ?: return -1
+            val tokenB = partsB.getOrNull(i) ?: return 1
+            val numA = tokenA.toIntOrNull()
+            val numB = tokenB.toIntOrNull()
             val cmp = if (numA != null && numB != null) {
                 numA.compareTo(numB)
             } else {
-                segA.compareTo(segB, ignoreCase = true)
+                tokenA.compareTo(tokenB)
             }
             if (cmp != 0) return cmp
         }
         return 0
-    }
-
-    private fun isImportedPreferredOverOnline(importedDoc: RemoteConfigDocument, onlineDoc: RemoteConfigDocument): Boolean {
-        val versionCmp = compareDataVersions(importedDoc.dataVersion, onlineDoc.dataVersion)
-        if (versionCmp != 0) return versionCmp > 0
-        val dateCmp = importedDoc.publishedOn.compareTo(onlineDoc.publishedOn)
-        return dateCmp >= 0
-    }
-
-    private fun hasItemDiff(candidate: RemoteConfigItem, seed: RemoteConfigItem): Boolean =
-        candidate.value.formattedNumber() != seed.value.formattedNumber() ||
-            candidate.lastVerified != seed.lastVerified ||
-            candidate.asOf != seed.asOf ||
-            candidate.effectiveFrom != seed.effectiveFrom ||
-            candidate.sourceName != seed.sourceName ||
-            candidate.sourceUrl != seed.sourceUrl
-
-    private fun selectBaseItem(
-        seedItem: RemoteConfigItem?,
-        seedDoc: RemoteConfigDocument?,
-        onlineItem: RemoteConfigItem?,
-        onlineDoc: RemoteConfigDocument?,
-        importedItem: RemoteConfigItem?,
-        importedDoc: RemoteConfigDocument?
-    ): Triple<RemoteConfigItem, ConfigValueSource, String>? {
-        val importedWins = when {
-            importedItem != null && importedDoc != null && onlineItem != null && onlineDoc != null ->
-                isImportedPreferredOverOnline(importedDoc, onlineDoc)
-            importedItem != null -> true
-            else -> false
-        }
-
-        if (importedWins && importedItem != null) {
-            val pub = importedItem.asOf?.takeIf { RemoteConfigValidator.isValidIsoCalendarDate(it) }
-                ?: importedItem.lastVerified.takeIf { RemoteConfigValidator.isValidIsoCalendarDate(it) }
-                ?: importedDoc?.publishedOn
-                ?: importedItem.effectiveFrom
-            return Triple(importedItem, ConfigValueSource.IMPORTED, pub)
-        }
-        if (onlineItem != null) {
-            val pub = onlineItem.asOf?.takeIf { RemoteConfigValidator.isValidIsoCalendarDate(it) }
-                ?: onlineDoc?.publishedOn
-                ?: onlineItem.effectiveFrom
-            return Triple(onlineItem, ConfigValueSource.ONLINE, pub)
-        }
-        if (seedItem != null) {
-            val pub = seedItem.asOf?.takeIf { RemoteConfigValidator.isValidIsoCalendarDate(it) }
-                ?: seedDoc?.publishedOn
-                ?: seedItem.effectiveFrom
-            return Triple(seedItem, ConfigValueSource.BUILT_IN, pub)
-        }
-        return null
     }
 
     fun resolveDouble(resolvedMap: Map<String, ResolvedConfigItem>, key: String, fallback: Double): Double =
@@ -209,120 +214,168 @@ object DataSourceResolver {
     fun resolveText(resolvedMap: Map<String, ResolvedConfigItem>, key: String, fallback: String): String =
         resolvedMap[key]?.valueText?.takeIf { it.isNotBlank() } ?: fallback
 
-    fun resolveCatalog(catalog: LoanCatalog, resolvedMap: Map<String, ResolvedConfigItem>): LoanCatalog {
-        if (resolvedMap.isEmpty()) return catalog
-        val resolvedCategories = catalog.categories.map { category ->
-            resolveCategory(category, resolvedMap)
-        }
-        return catalog.copy(categories = resolvedCategories)
-    }
+    fun resolveCatalog(baseCatalog: LoanCatalog, resolvedMap: Map<String, ResolvedConfigItem>): LoanCatalog {
+        if (resolvedMap.isEmpty()) return baseCatalog
+        val updatedCategories = baseCatalog.categories.map { category ->
+            val minRate = category.rateMinKey?.let { resolveDouble(resolvedMap, it, category.rateRangeMin) }
+                ?: category.rateRangeMin
+            val maxRate = category.rateMaxKey?.let { resolveDouble(resolvedMap, it, category.rateRangeMax) }
+                ?: category.rateRangeMax
+            val ltvMax = category.ltvCapKey?.let { resolveDouble(resolvedMap, it, category.ltvMaxPercent) }
+                ?: category.ltvMaxPercent
 
-    private fun resolveCategory(category: LoanCategory, resolvedMap: Map<String, ResolvedConfigItem>): LoanCategory {
-        val minRate = category.rateMinKey?.let { resolvedMap[it]?.numericValue } ?: category.rateRangeMin
-        val maxRate = category.rateMaxKey?.let { resolvedMap[it]?.numericValue } ?: category.rateRangeMax
-        val ltvMax = category.ltvCapKey?.let { resolvedMap[it]?.numericValue } ?: category.ltvMaxPercent
-
-        val resolvedGroups = category.variantGroups.map { group ->
-            group.copy(
-                variants = group.variants.map { variant ->
-                    resolveVariant(variant, resolvedMap)
+            val updatedGroups = category.variantGroups.map { group ->
+                val updatedVariants = group.variants.map { variant ->
+                    val vMin = variant.rateMinKey?.let { resolveDouble(resolvedMap, it, variant.rateRangeMin) }
+                        ?: variant.rateRangeMin
+                    val vMax = variant.rateMaxKey?.let { resolveDouble(resolvedMap, it, variant.rateRangeMax) }
+                        ?: variant.rateRangeMax
+                    variant.copy(rateRangeMin = vMin, rateRangeMax = vMax)
                 }
+                group.copy(variants = updatedVariants)
+            }
+
+            category.copy(
+                rateRangeMin = minRate,
+                rateRangeMax = maxRate,
+                ltvMaxPercent = ltvMax,
+                variantGroups = updatedGroups
             )
         }
-
-        return category.copy(
-            rateRangeMin = minRate,
-            rateRangeMax = maxOf(minRate, maxRate),
-            ltvMaxPercent = ltvMax,
-            variantGroups = resolvedGroups
-        )
-    }
-
-    private fun resolveVariant(variant: LoanVariant, resolvedMap: Map<String, ResolvedConfigItem>): LoanVariant {
-        val minRate = variant.rateMinKey?.let { resolvedMap[it]?.numericValue } ?: variant.rateRangeMin
-        val maxRate = variant.rateMaxKey?.let { resolvedMap[it]?.numericValue } ?: variant.rateRangeMax
-        val ltvCap = variant.ltvCapKey?.let { resolvedMap[it]?.numericValue } ?: variant.ltvCapOverride
-
-        return variant.copy(
-            rateRangeMin = minRate,
-            rateRangeMax = maxOf(minRate, maxRate),
-            ltvCapOverride = ltvCap
-        )
+        return baseCatalog.copy(categories = updatedCategories)
     }
 
     fun formatIsoToIndiaDate(iso: String): String {
+        val trimmed = iso.trim()
+        if (!isoRegex.matches(trimmed)) return trimmed
         return runCatching {
-            val parser = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { isLenient = false }
-            val date = parser.parse(iso) ?: return iso
-            val cal = java.util.Calendar.getInstance().apply { time = date }
-            MoneyMath.formatDateDdMmmYyyy(
-                day = cal.get(java.util.Calendar.DAY_OF_MONTH),
-                monthOneBased = cal.get(java.util.Calendar.MONTH) + 1,
-                year = cal.get(java.util.Calendar.YEAR)
-            )
-        }.getOrDefault(iso)
+            val inFmt = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+                timeZone = TimeZone.getTimeZone("UTC")
+                isLenient = false
+            }
+            val outFmt = SimpleDateFormat("dd MMM yyyy", Locale.US).apply {
+                timeZone = TimeZone.getTimeZone("UTC")
+            }
+            val parsed = inFmt.parse(trimmed) ?: return@runCatching trimmed
+            outFmt.format(parsed)
+        }.getOrDefault(trimmed)
     }
 
-    /**
-     * Formats ISO YYYY-MM-DD or dd MMM yyyy into compact "27 Nov 26" style.
-     */
-    fun formatToCompactDate(dateText: String): String {
-        val trimmed = dateText.trim()
-        if (trimmed.isEmpty()) return ""
-        val patterns = listOf("yyyy-MM-dd", "dd MMM yyyy", "d MMM yyyy", "dd MMM yy")
-        for (pattern in patterns) {
-            val parsed = runCatching {
-                SimpleDateFormat(pattern, Locale.US).apply { isLenient = false }.parse(trimmed)
-            }.getOrNull()
-            if (parsed != null) {
-                return SimpleDateFormat("d MMM yy", Locale.US).format(parsed)
+    fun formatToCompactDate(dateStr: String): String {
+        val trimmed = dateStr.trim()
+        if (trimmed.isEmpty()) return trimmed
+        return runCatching {
+            val utc = TimeZone.getTimeZone("UTC")
+            val outFmt = SimpleDateFormat("d MMM yy", Locale.US).apply { timeZone = utc }
+            if (isoRegex.matches(trimmed)) {
+                val inFmt = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+                    timeZone = utc
+                    isLenient = false
+                }
+                val parsed = inFmt.parse(trimmed) ?: return@runCatching trimmed
+                return@runCatching outFmt.format(parsed)
             }
-        }
-        return trimmed
+            val indiaFmt = SimpleDateFormat("dd MMM yyyy", Locale.US).apply {
+                timeZone = utc
+                isLenient = false
+            }
+            val parsed = indiaFmt.parse(trimmed) ?: return@runCatching trimmed
+            outFmt.format(parsed)
+        }.getOrDefault(trimmed)
     }
 
     fun formatMillisToCompactDate(millis: Long): String {
         if (millis <= 0L) return ""
-        return SimpleDateFormat("d MMM yy", Locale.US).format(Date(millis))
+        return runCatching {
+            val outFmt = SimpleDateFormat("d MMM yy", Locale.US)
+            outFmt.format(Date(millis))
+        }.getOrDefault("")
     }
 
-    /**
-     * Returns the newest ISO YYYY-MM-DD `lastVerified` date across all tax and loan items,
-     * or null if no tax/loan item has a verified ISO date yet.
-     */
-    fun computeNewestTaxAndLoanVerifiedIso(items: List<ResolvedConfigItem>): String? = items
-        .asSequence()
-        .filter { item ->
-            item.category == ConfigCategory.TAX_SLABS ||
-                item.category == ConfigCategory.LOAN_RATES ||
-                item.key.startsWith("tax.") ||
-                item.key.startsWith("loan.")
-        }
-        .map { it.lastVerified.trim() }
-        .filter { RemoteConfigValidator.isValidIsoCalendarDate(it) }
-        .maxOrNull()
+    fun computeNewestTaxAndLoanVerifiedIso(items: List<ResolvedConfigItem>): String? {
+        return items
+            .asSequence()
+            .filter { it.category == ConfigCategory.LOAN_RATES || it.category == ConfigCategory.TAX_SLABS }
+            .map { it.lastVerified }
+            .filter { isoRegex.matches(it) }
+            .maxOrNull()
+    }
 
-    /**
-     * Returns true if the newest verified date across tax & loan data is missing or
-     * strictly older than [thresholdDays] (default 90 days).
-     */
     fun isTaxOrLoanDataStale(
         items: List<ResolvedConfigItem>,
         thresholdDays: Int = 90,
         nowMillis: Long = System.currentTimeMillis()
     ): Boolean {
-        if (items.isEmpty()) return false
         val newestIso = computeNewestTaxAndLoanVerifiedIso(items) ?: return true
-        val verifiedMillis = runCatching {
-            SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { isLenient = false }.parse(newestIso)?.time
-        }.getOrNull() ?: return true
-        val safeDays = thresholdDays.coerceAtLeast(1)
-        return (nowMillis - verifiedMillis) > safeDays * MILLIS_PER_DAY
+        return runCatching {
+            val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+                isLenient = false
+            }
+            val parsed = sdf.parse(newestIso) ?: return@runCatching true
+            val ageDays = (nowMillis - parsed.time) / MILLIS_PER_DAY
+            ageDays > thresholdDays
+        }.getOrDefault(true)
     }
 
-    private fun humanizeKey(key: String): String = key.split('.', '_')
-        .filter { it.isNotBlank() }
-        .joinToString(" ") { part ->
-            part.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.US) else it.toString() }
+    /**
+     * Category default reviewBy calculation relative to [referenceDateIso] (YYYY-MM-DD):
+     * - Market data: +7 days
+     * - Quarterly small-savings / scheme rates: +100 days
+     * - Bank loan & deposit rates: +45 days
+     * - Tax / GST rules: until the next 1 April (YYYY-04-01)
+     */
+    fun computeDefaultReviewBy(
+        category: ConfigCategory,
+        key: String,
+        referenceDateIso: String
+    ): String {
+        val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+            timeZone = TimeZone.getTimeZone("UTC")
+            isLenient = false
         }
+        val parsed = runCatching { sdf.parse(referenceDateIso) }.getOrNull() ?: return "2027-04-01"
+        val cal = Calendar.getInstance(TimeZone.getTimeZone("UTC"), Locale.US).apply {
+            time = parsed
+        }
+        val lowerKey = key.lowercase(Locale.US)
+        when {
+            category == ConfigCategory.MARKET_DATA || lowerKey.startsWith("market.") -> {
+                cal.add(Calendar.DAY_OF_YEAR, MARKET_DATA_REVIEW_DAYS)
+            }
+            category == ConfigCategory.TAX_SLABS || lowerKey.startsWith("tax.") -> {
+                val year = cal.get(Calendar.YEAR)
+                val month = cal.get(Calendar.MONTH)
+                val day = cal.get(Calendar.DAY_OF_MONTH)
+                val targetYear = if (month < Calendar.APRIL || (month == Calendar.APRIL && day < 1)) {
+                    year
+                } else {
+                    year + 1
+                }
+                return String.format(Locale.US, "%04d-04-01", targetYear)
+            }
+            category == ConfigCategory.SCHEME_RATES || lowerKey.startsWith("scheme.") || lowerKey.startsWith("planner.") -> {
+                cal.add(Calendar.DAY_OF_YEAR, SMALL_SAVINGS_REVIEW_DAYS)
+            }
+            else -> {
+                cal.add(Calendar.DAY_OF_YEAR, BANK_RATES_REVIEW_DAYS)
+            }
+        }
+        return sdf.format(cal.time)
+    }
+
+    /**
+     * Returns true if [reviewByIso] (YYYY-MM-DD) is strictly before today's UTC date at [nowMillis].
+     */
+    fun isDatePastReviewBy(reviewByIso: String, nowMillis: Long = System.currentTimeMillis()): Boolean {
+        if (!isoRegex.matches(reviewByIso)) return false
+        val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+            timeZone = TimeZone.getTimeZone("UTC")
+            isLenient = false
+        }
+        val todayIso = sdf.format(Date(nowMillis))
+        return todayIso > reviewByIso
+    }
+
+    fun countReviewDueItems(items: Collection<ResolvedConfigItem>, nowMillis: Long = System.currentTimeMillis()): Int =
+        items.count { it.isReviewDue(nowMillis) }
 }

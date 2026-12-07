@@ -17,10 +17,9 @@ local.properties
 .externalNativeBuild
 .cxx
 
-# Environment Variables, Secrets & API Keys (never commit real keys; keep .env.example)
+# Environment Variables & Local Secrets (never commit real keys)
 .env
 .env.*
-!.env.example
 secrets.properties
 local.defaults.properties
 *api_key*

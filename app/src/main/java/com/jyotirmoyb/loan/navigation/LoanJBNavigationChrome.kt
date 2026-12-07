@@ -113,6 +113,9 @@ internal fun isCalculatorRoute(route: String): Boolean = route in setOf(
     AppRoute.LoanTaxBenefit.route,
     AppRoute.PartPaymentPlanner.route,
     AppRoute.BankStaffLoan.route,
+    AppRoute.PrepayVsSip.route,
+    AppRoute.RentVsBuy.route,
+    AppRoute.HomeLoanTco.route,
     AppRoute.FixedDeposit.route,
     AppRoute.FdInterestPayout.route,
     AppRoute.RecurringDeposit.route,
@@ -165,6 +168,9 @@ internal fun LoanJBTopBar(
         AppRoute.BalanceTransfer.route -> stringResource(R.string.bt_title)
         AppRoute.LoanTaxBenefit.route -> stringResource(R.string.tax_title)
         AppRoute.PartPaymentPlanner.route -> stringResource(R.string.partpay_title)
+        AppRoute.PrepayVsSip.route -> stringResource(R.string.calc_prepay_vs_sip_title)
+        AppRoute.RentVsBuy.route -> stringResource(R.string.calc_rent_vs_buy_title)
+        AppRoute.HomeLoanTco.route -> stringResource(R.string.calc_home_loan_tco_title)
         AppRoute.SavedLoans.route -> stringResource(R.string.hub_saved_loans_title)
         AppRoute.LoanGuide.route -> stringResource(R.string.hub_loan_guide_title)
         AppRoute.DataAndRates.route -> stringResource(R.string.data_rates_title)

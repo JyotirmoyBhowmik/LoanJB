@@ -49,6 +49,18 @@ fun AmountField(
         CurrencyFormatter.formatShortLabel(amount, currency)
     }
 
+    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+    val activeLang = remember(configuration) {
+        if (configuration.locales.isEmpty) {
+            java.util.Locale.getDefault().language
+        } else {
+            configuration.locales[0]?.language ?: "en"
+        }
+    }
+    val amountInWords = remember(amount, activeLang) {
+        com.jyotirmoyb.loan.domain.IndianAmountWordsFormatter.toWords(amount, activeLang)
+    }
+
     Column(modifier = modifier.fillMaxWidth()) {
         OutlinedTextField(
             value = textValue,
@@ -99,6 +111,17 @@ fun AmountField(
                 .fillMaxWidth()
                 .testTag("emi_amount_input")
         )
+        if (amountInWords.isNotEmpty()) {
+            Text(
+                text = amountInWords,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier
+                    .padding(start = 12.dp, top = 3.dp)
+                    .testTag("amount_in_words_label")
+            )
+        }
     }
 }
 

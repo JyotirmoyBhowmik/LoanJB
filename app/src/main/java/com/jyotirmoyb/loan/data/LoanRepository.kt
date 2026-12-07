@@ -125,6 +125,7 @@ class LoanRepository(private val context: Context, private val dao: LoanDao, pri
     suspend fun setFontScale(scale: Float) = prefsRepo.setFontScale(scale)
     suspend fun setUiScale(scale: Float) = prefsRepo.setUiScale(scale)
     suspend fun resetDisplayScale() = prefsRepo.resetDisplayScale()
+    suspend fun setUseDynamicColor(enabled: Boolean) = prefsRepo.setUseDynamicColor(enabled)
 
     suspend fun createBackupJson(): String {
         val prefs = prefsRepo.preferencesFlow.first()

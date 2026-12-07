@@ -40,6 +40,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -99,6 +100,7 @@ fun SettingsScreen(
     onSetFontScale: (Float) -> Unit = {},
     onSetUiScale: (Float) -> Unit = {},
     onResetDisplayScale: () -> Unit = {},
+    onSetUseDynamicColor: (Boolean) -> Unit = {},
     headerContent: (@Composable () -> Unit)? = null
 ) {
     val context = LocalContext.current
@@ -210,6 +212,30 @@ fun SettingsScreen(
                             modifier = Modifier.testTag("settings_theme_${mode.name.lowercase()}")
                         )
                     }
+                }
+                Spacer(Modifier.height(10.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.settings_dynamic_color_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
+                            text = stringResource(R.string.settings_dynamic_color_sub),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = preferences.useDynamicColor,
+                        onCheckedChange = onSetUseDynamicColor,
+                        modifier = Modifier.testTag("settings_dynamic_color_switch")
+                    )
                 }
             }
         }

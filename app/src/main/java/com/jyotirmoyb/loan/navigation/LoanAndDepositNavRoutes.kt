@@ -27,6 +27,10 @@ import com.jyotirmoyb.loan.features.loans.comparison.LoanComparisonScreen
 import com.jyotirmoyb.loan.features.loans.comparison.LoanComparisonViewModel
 import com.jyotirmoyb.loan.features.loans.eligibility.EligibilityScreen
 import com.jyotirmoyb.loan.features.loans.eligibility.EligibilityViewModel
+import com.jyotirmoyb.loan.features.loans.ownership.HomeLoanTcoScreen
+import com.jyotirmoyb.loan.features.loans.ownership.HomeOwnershipViewModel
+import com.jyotirmoyb.loan.features.loans.ownership.PrepayVsSipScreen
+import com.jyotirmoyb.loan.features.loans.ownership.RentVsBuyScreen
 import com.jyotirmoyb.loan.features.loans.partpayment.PartPaymentPlannerScreen
 import com.jyotirmoyb.loan.features.loans.partpayment.PartPaymentPlannerViewModel
 import com.jyotirmoyb.loan.features.loans.taxbenefit.LoanTaxBenefitScreen
@@ -123,6 +127,36 @@ internal fun NavGraphBuilder.addLoanAndDepositRoutes(
             onUpdateRemainingMonths = { vm.updateRemainingMonths(it) },
             onSetTargetYearMonth = { y, m -> vm.setTargetYearMonth(y, m) },
             onApplyYearsEarlier = { vm.applyYearsEarlierPreset(it) }
+        )
+    }
+
+    composable(AppRoute.PrepayVsSip.route) {
+        val vm: HomeOwnershipViewModel = viewModel()
+        val state by vm.uiState.collectAsStateWithLifecycle()
+        PrepayVsSipScreen(
+            uiState = state,
+            onUpdateInput = { vm.updatePrepayInput(it) }
+        )
+    }
+
+    composable(AppRoute.RentVsBuy.route) {
+        val vm: HomeOwnershipViewModel = viewModel()
+        val state by vm.uiState.collectAsStateWithLifecycle()
+        RentVsBuyScreen(
+            uiState = state,
+            onUpdateInput = { vm.updateRentBuyInput(it) }
+        )
+    }
+
+    composable(AppRoute.HomeLoanTco.route) {
+        val vm: HomeOwnershipViewModel = viewModel()
+        val state by vm.uiState.collectAsStateWithLifecycle()
+        HomeLoanTcoScreen(
+            uiState = state,
+            onSelectState = { vm.selectTcoState(it) },
+            onUpdateStampDutyPct = { vm.updateTcoStampDutyPct(it) },
+            onUpdateRegistrationPct = { vm.updateTcoRegistrationPct(it) },
+            onUpdateInput = { vm.updateTcoInput(it) }
         )
     }
 

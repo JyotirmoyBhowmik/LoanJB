@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 data class HubSectionGroup(val section: CalculatorSection, val modules: List<CalculatorModule>)
 
@@ -26,6 +27,11 @@ data class HubUiState(
     val savedLoansCount: Int = 0,
     val catalogCategoriesCount: Int = 0,
     val showStaleDataWarning: Boolean = false,
+    val reviewDueCount: Int = 0,
+    val favoriteModuleIds: Set<String> = emptySet(),
+    val favoriteModules: List<CalculatorModule> = emptyList(),
+    val recentModules: List<CalculatorModule> = emptyList(),
+    val continueModule: CalculatorModule? = null,
     val isLoading: Boolean = false
 )
 
@@ -76,6 +82,11 @@ class HubViewModel(application: Application) : AndroidViewModel(application) {
                 items = resolvedItems,
                 thresholdDays = prefs.staleDataThresholdDays
             )
+        val reviewDueCount = DataSourceResolver.countReviewDueItems(resolvedItems)
+        val favoritesList = CalculatorRegistry.modules.filter { prefs.favoriteModuleIds.contains(it.id) }
+        val recentsList = prefs.recentModuleIds.mapNotNull { CalculatorRegistry.findById(it) }
+        val continueMod = prefs.lastVisitedModuleId.takeIf { it.isNotBlank() }?.let { CalculatorRegistry.findById(it) }
+
         HubUiState(
             searchQuery = query,
             isSearchActive = searchActive,
@@ -83,6 +94,11 @@ class HubViewModel(application: Application) : AndroidViewModel(application) {
             savedLoansCount = loans.size,
             catalogCategoriesCount = catalog.categories.size,
             showStaleDataWarning = isStale,
+            reviewDueCount = reviewDueCount,
+            favoriteModuleIds = prefs.favoriteModuleIds,
+            favoriteModules = favoritesList,
+            recentModules = recentsList,
+            continueModule = continueMod,
             isLoading = false
         )
     }.stateIn(
@@ -109,5 +125,17 @@ class HubViewModel(application: Application) : AndroidViewModel(application) {
 
     fun clearSearch() {
         _searchQuery.value = ""
+    }
+
+    fun toggleFavorite(moduleId: String) {
+        kotlinx.coroutines.CoroutineScope(viewModelScope.coroutineContext).launch {
+            prefsRepository.toggleFavoriteModule(moduleId)
+        }
+    }
+
+    fun recordModuleVisit(moduleId: String) {
+        kotlinx.coroutines.CoroutineScope(viewModelScope.coroutineContext).launch {
+            prefsRepository.recordModuleVisit(moduleId)
+        }
     }
 }

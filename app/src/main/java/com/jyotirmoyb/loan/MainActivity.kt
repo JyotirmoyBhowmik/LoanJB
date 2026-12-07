@@ -38,17 +38,22 @@ class MainActivity : AppCompatActivity() {
         runCatching { installSplashScreen() }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        com.jyotirmoyb.loan.util.PlayStoreIntegrationManager.checkFlexibleInAppUpdateIfEligible(this)
+        val initialRoute = com.jyotirmoyb.loan.navigation.DeepLinkResolver.resolveIntentToRoute(intent)
         setContent {
-            LoanJBApp()
+            LoanJBApp(initialDeepLinkRoute = initialRoute)
         }
     }
 }
 
 @Composable
-fun LoanJBApp(profileViewModel: ProfileViewModel = viewModel()) {
+fun LoanJBApp(
+    profileViewModel: ProfileViewModel = viewModel(),
+    initialDeepLinkRoute: String? = null
+) {
     val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
     val prefs = profileState.preferences
-    val activity = LocalContext.current as? AppCompatActivity
+    val activity = androidx.activity.compose.LocalActivity.current as? AppCompatActivity
     val lifecycleOwner = LocalLifecycleOwner.current
 
     var sessionUnlocked by remember { mutableStateOf(false) }
@@ -96,6 +101,7 @@ fun LoanJBApp(profileViewModel: ProfileViewModel = viewModel()) {
 
     LoanJBTheme(
         themeMode = prefs.themeMode,
+        useDynamicColor = prefs.useDynamicColor,
         fontScale = prefs.fontScale,
         uiScale = prefs.uiScale
     ) {
@@ -119,13 +125,16 @@ fun LoanJBApp(profileViewModel: ProfileViewModel = viewModel()) {
                     onUnlocked = { sessionUnlocked = true }
                 )
             }
-            !prefs.onboardingCompleted -> {
+            !prefs.onboardingCompleted && initialDeepLinkRoute == null -> {
                 OnboardingScreen(
                     onFinished = { profileViewModel.setOnboardingCompleted(true) }
                 )
             }
             else -> {
-                LoanJBMainShell(profileViewModel = profileViewModel)
+                LoanJBMainShell(
+                    profileViewModel = profileViewModel,
+                    initialDeepLinkRoute = initialDeepLinkRoute
+                )
             }
         }
     }

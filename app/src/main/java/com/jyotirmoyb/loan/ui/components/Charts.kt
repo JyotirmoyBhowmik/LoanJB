@@ -32,7 +32,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -68,8 +71,17 @@ fun PrincipalInterestDonutChart(principal: Double, interest: Double, fees: Doubl
     )
     val trackColor = MaterialTheme.colorScheme.surfaceVariant
 
+    val spokenSummary = stringResource(
+        R.string.a11y_donut_chart_desc,
+        CurrencyFormatter.format(principal, currency),
+        CurrencyFormatter.format(interest, currency)
+    )
+
     Row(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .semantics { contentDescription = spokenSummary }
+            .testTag("chart_donut_principal_interest"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
@@ -216,7 +228,19 @@ fun BalanceOverTimeLineChart(
     val fillStart = PrincipalEmerald.copy(alpha = 0.28f)
     val fillEnd = PrincipalEmerald.copy(alpha = 0.02f)
 
-    Column(modifier = modifier.fillMaxWidth()) {
+    val spokenLineSummary = stringResource(
+        R.string.a11y_line_chart_desc,
+        points.size,
+        CurrencyFormatter.formatCompact(startingBalance, currency),
+        CurrencyFormatter.format(0.0, currency)
+    )
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .semantics { contentDescription = spokenLineSummary }
+            .testTag("chart_line_balance_trajectory")
+    ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -344,7 +368,17 @@ fun CompareBarChart(items: List<CompareItemModel>, currency: CurrencyCode, modif
     val cheapestCost = items.minOf { it.result.effectiveTotalCost }
     val gridColor = MaterialTheme.colorScheme.outlineVariant
 
-    Column(modifier = modifier.fillMaxWidth()) {
+    val spokenBarSummary = stringResource(
+        R.string.a11y_bar_chart_desc,
+        items.size
+    )
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .semantics { contentDescription = spokenBarSummary }
+            .testTag("chart_bar_comparison")
+    ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(14.dp),

@@ -141,6 +141,31 @@ fun NumericInputField(
     supportingText: String? = null,
     isError: Boolean = false
 ) {
+    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+    val activeLang = if (configuration.locales.isEmpty) {
+        "en"
+    } else {
+        configuration.locales[0]?.language ?: "en"
+    }
+    val isMoneyField = prefix in setOf("₹", "$", "रू") ||
+        label.contains("₹") ||
+        label.contains("Amount", ignoreCase = true) ||
+        label.contains("Income", ignoreCase = true) ||
+        label.contains("Rent", ignoreCase = true) ||
+        label.contains("Price", ignoreCase = true) ||
+        label.contains("Corpus", ignoreCase = true) ||
+        label.contains("राशि") ||
+        label.contains("आय") ||
+        label.contains("किराया")
+    val parsedValue = valueText.replace(",", "").toDoubleOrNull() ?: 0.0
+    val autoWords = if (supportingText == null && isMoneyField && parsedValue >= 100.0) {
+        com.jyotirmoyb.loan.domain.IndianAmountWordsFormatter.toWords(parsedValue, activeLang)
+            .takeIf { it.isNotEmpty() }
+    } else {
+        null
+    }
+    val resolvedSupportingText = supportingText ?: autoWords
+
     OutlinedTextField(
         value = valueText,
         onValueChange = { raw ->
@@ -162,7 +187,7 @@ fun NumericInputField(
                 )
             }
         },
-        supportingText = supportingText?.let { { Text(it) } },
+        supportingText = resolvedSupportingText?.let { { Text(it) } },
         isError = isError,
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),

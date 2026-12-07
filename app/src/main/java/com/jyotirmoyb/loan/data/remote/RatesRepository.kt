@@ -451,6 +451,28 @@ class RatesRepository(
         return result
     }
 
+    fun buildImportChangeReport(
+        preview: UpdateBundlePreview,
+        selectedItemKeys: Set<String> = preview.itemChanges.map { it.key }.toSet(),
+        selectedTableIds: Set<String> = preview.tableChanges.map { it.id }.toSet(),
+        applyConfirmedUnchanged: Boolean = true
+    ): ImportChangeReport = bundleManager.buildChangeReport(
+        preview = preview,
+        selectedItemKeys = selectedItemKeys,
+        selectedTableIds = selectedTableIds,
+        applyConfirmedUnchanged = applyConfirmedUnchanged
+    )
+
+    suspend fun generateAiUpdateBrief(todayIso: String = DataUpdateBriefGenerator.currentUtcDateIso()): String {
+        val items = resolvedItemsFlow.first()
+        val dataVersion = seedDocuments["rates.json"]?.dataVersion ?: "2026.12.1"
+        return DataUpdateBriefGenerator.generateMarkdownBrief(
+            items = items,
+            dataVersion = dataVersion,
+            todayIso = todayIso
+        )
+    }
+
     /**
      * Reverts the most recent imported update bundle (last 5 imports retained).
      */

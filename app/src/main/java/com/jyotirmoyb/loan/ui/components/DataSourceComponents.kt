@@ -71,7 +71,9 @@ fun ValueSourceBadgesRow(item: ResolvedConfigItem, modifier: Modifier = Modifier
         sourceName = item.sourceName,
         sourceUrl = item.sourceUrl,
         effectiveFrom = item.effectiveFrom,
-        lastVerified = item.lastVerified
+        lastVerified = item.lastVerified,
+        reviewBy = item.effectiveReviewBy,
+        isReviewDue = item.isReviewDue()
     )
 }
 
@@ -81,6 +83,7 @@ fun ValueSourceBadgesRow(item: ResolvedConfigItem, modifier: Modifier = Modifier
  * - Strictly 1 line (`maxLines = 1`, `softWrap = false`, ellipsis as last resort), 11sp `labelSmall`.
  * - Verified: `"Online · 27 Nov 26 · ✓ Checked 27 Nov 26"` in muted grey.
  * - Unverified: `"Built-in · 25 Nov 26 · ⚠ Not yet checked"` with amber text (no red pill).
+ * - Shows host (`rbi.org.in`) with tap-to-open and a compact amber `"Review due"` chip when past `reviewBy`.
  * - Tapping opens a bottom sheet with source details, tappable HTTPS link, dates, and legend.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -94,12 +97,17 @@ fun ValueSourceBadgesRow(
     sourceUrl: String = "",
     effectiveFrom: String = "",
     lastVerified: String = "",
-    customSourceLabel: String? = null
+    customSourceLabel: String? = null,
+    reviewBy: String = "",
+    isReviewDue: Boolean = DataSourceResolver.isDatePastReviewBy(reviewBy)
 ) {
     var showSheet by remember { mutableStateOf(false) }
+    val context = LocalContext.current
     val isDark = LocalIsDarkTheme.current
     val amberColor = if (isDark) AmberDarkText else AmberLightText
+    val amberBg = if (isDark) Color(0xFF3B2806) else Color(0xFFFEF3C7)
     val mutedColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val hostLabel = remember(sourceUrl) { RemoteConfigValidator.extractHttpsHost(sourceUrl).orEmpty() }
 
     val sourceLabel = customSourceLabel?.takeIf { it.isNotBlank() } ?: when (source) {
         ConfigValueSource.MANUAL -> stringResource(R.string.source_manual)
@@ -154,20 +162,72 @@ fun ValueSourceBadgesRow(
         }
     }
 
-    Text(
-        text = lineText,
-        style = MaterialTheme.typography.labelSmall.copy(
-            fontSize = 11.sp,
-            lineHeight = 14.sp
-        ),
-        maxLines = 1,
-        softWrap = false,
-        overflow = TextOverflow.Ellipsis,
-        modifier = modifier
-            .clickable(role = Role.Button) { showSheet = true }
-            .padding(vertical = 2.dp)
-            .testTag("compact_verification_badge")
-    )
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Text(
+            text = lineText,
+            style = MaterialTheme.typography.labelSmall.copy(
+                fontSize = 11.sp,
+                lineHeight = 14.sp
+            ),
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .weight(1f, fill = false)
+                .clickable(role = Role.Button) { showSheet = true }
+                .padding(vertical = 2.dp)
+                .testTag("compact_verification_badge")
+        )
+
+        if (hostLabel.isNotBlank()) {
+            Text(
+                text = hostLabel,
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontSize = 10.sp,
+                    lineHeight = 13.sp,
+                    textDecoration = TextDecoration.Underline
+                ),
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .clickable(role = Role.Button) {
+                        runCatching {
+                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(sourceUrl.trim()))
+                            context.startActivity(intent)
+                        }
+                    }
+                    .padding(vertical = 2.dp)
+                    .testTag("source_host_link")
+            )
+        }
+
+        if (isReviewDue) {
+            Surface(
+                color = amberBg,
+                shape = RoundedCornerShape(4.dp),
+                modifier = Modifier.testTag("review_due_chip")
+            ) {
+                Text(
+                    text = stringResource(R.string.badge_review_due),
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontSize = 10.sp,
+                        lineHeight = 12.sp,
+                        fontWeight = FontWeight.SemiBold
+                    ),
+                    color = amberColor,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                )
+            }
+        }
+    }
 
     if (showSheet) {
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -182,7 +242,9 @@ fun ValueSourceBadgesRow(
                 sourceUrl = sourceUrl,
                 effectiveFrom = DataSourceResolver.formatToCompactDate(effectiveFrom),
                 verifiedLabel = verificationLabel.ifBlank { compactAsOf },
+                reviewByLabel = DataSourceResolver.formatToCompactDate(reviewBy),
                 isUnverified = isUnverified,
+                isReviewDue = isReviewDue,
                 amberColor = amberColor,
                 onDismiss = { showSheet = false }
             )
@@ -197,12 +259,14 @@ private fun DataSourceDetailsSheetContent(
     sourceUrl: String,
     effectiveFrom: String,
     verifiedLabel: String,
+    reviewByLabel: String = "",
     isUnverified: Boolean,
+    isReviewDue: Boolean = false,
     amberColor: Color,
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
-    val hasValidHttpsUrl = RemoteConfigValidator.isValidHttpsUrl(sourceUrl)
+    val hasValidHttpsUrl = RemoteConfigValidator.isValidHttpsUrl(sourceUrl, requireNonRootPath = false)
 
     Column(
         modifier = Modifier
@@ -239,6 +303,13 @@ private fun DataSourceDetailsSheetContent(
                 label = stringResource(R.string.source_sheet_last_verified),
                 value = verifiedLabel,
                 valueColor = if (isUnverified) amberColor else MaterialTheme.colorScheme.onSurface
+            )
+        }
+        if (reviewByLabel.isNotBlank()) {
+            SheetMetaRow(
+                label = stringResource(R.string.source_sheet_review_by),
+                value = reviewByLabel,
+                valueColor = if (isReviewDue) amberColor else MaterialTheme.colorScheme.onSurface
             )
         }
 

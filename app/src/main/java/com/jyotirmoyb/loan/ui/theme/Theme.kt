@@ -24,7 +24,7 @@ enum class AppThemeMode { SYSTEM, LIGHT, DARK }
 
 val LocalIsDarkTheme = staticCompositionLocalOf { false }
 
-private val LightColors = lightColorScheme(
+internal val LightColors = lightColorScheme(
     primary = SageGreenDark,
     onPrimary = Color.White,
     primaryContainer = SageContainerLight,
@@ -51,7 +51,7 @@ private val LightColors = lightColorScheme(
     onErrorContainer = Color(0xFF7F1D1D)
 )
 
-private val DarkColors = darkColorScheme(
+internal val DarkColors = darkColorScheme(
     primary = SageGreenLight,
     onPrimary = Color(0xFF102A11),
     primaryContainer = SageContainerDark,
@@ -88,6 +88,7 @@ val LoanJBShapes = Shapes(
 @Composable
 fun LoanJBTheme(
     themeMode: AppThemeMode = AppThemeMode.LIGHT,
+    useDynamicColor: Boolean = false,
     fontScale: Float = UserPreferences.DEFAULT_FONT_SCALE,
     uiScale: Float = UserPreferences.DEFAULT_UI_SCALE,
     content: @Composable () -> Unit
@@ -96,6 +97,17 @@ fun LoanJBTheme(
         AppThemeMode.SYSTEM -> isSystemInDarkTheme()
         AppThemeMode.LIGHT -> false
         AppThemeMode.DARK -> true
+    }
+
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val resolvedColorScheme = if (useDynamicColor && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+        if (useDark) {
+            androidx.compose.material3.dynamicDarkColorScheme(context)
+        } else {
+            androidx.compose.material3.dynamicLightColorScheme(context)
+        }
+    } else {
+        if (useDark) DarkColors else LightColors
     }
 
     val safeUiScale = uiScale.coerceIn(UserPreferences.MIN_UI_SCALE, UserPreferences.MAX_UI_SCALE)
@@ -125,7 +137,7 @@ fun LoanJBTheme(
         LocalDensity provides scaledDensity
     ) {
         MaterialTheme(
-            colorScheme = if (useDark) DarkColors else LightColors,
+            colorScheme = resolvedColorScheme,
             typography = LoanJBTypography,
             shapes = LoanJBShapes,
             content = content

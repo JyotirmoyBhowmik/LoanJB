@@ -22,9 +22,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -65,6 +67,7 @@ fun HubScreen(
     onOpenSavedLoans: () -> Unit,
     onOpenLoanGuide: () -> Unit,
     onOpenDataAndRates: () -> Unit = {},
+    onToggleFavorite: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
@@ -121,6 +124,52 @@ fun HubScreen(
             }
         }
 
+        if (uiState.reviewDueCount > 0) {
+            item(key = "hub_review_due_banner") {
+                HubReviewDueBanner(
+                    reviewDueCount = uiState.reviewDueCount,
+                    onClick = onOpenDataAndRates
+                )
+            }
+        }
+
+        if (uiState.searchQuery.isBlank() && uiState.continueModule != null) {
+            item(key = "hub_continue_where_left_off") {
+                HubContinueWhereLeftOffCard(
+                    module = uiState.continueModule,
+                    onClick = { onModuleClick(uiState.continueModule) }
+                )
+            }
+        }
+
+        if (uiState.searchQuery.isBlank() && uiState.favoriteModules.isNotEmpty()) {
+            item(key = "hub_favorites_section") {
+                HubQuickModuleGridCard(
+                    title = stringResource(R.string.hub_favourites_section),
+                    badge = "${uiState.favoriteModules.size}",
+                    modules = uiState.favoriteModules,
+                    favoriteIds = uiState.favoriteModuleIds,
+                    onModuleClick = onModuleClick,
+                    onToggleFavorite = onToggleFavorite,
+                    testTag = "hub_section_favorites"
+                )
+            }
+        }
+
+        if (uiState.searchQuery.isBlank() && uiState.recentModules.isNotEmpty()) {
+            item(key = "hub_recent_section") {
+                HubQuickModuleGridCard(
+                    title = stringResource(R.string.hub_recent_section),
+                    badge = "${uiState.recentModules.size}",
+                    modules = uiState.recentModules,
+                    favoriteIds = uiState.favoriteModuleIds,
+                    onModuleClick = onModuleClick,
+                    onToggleFavorite = onToggleFavorite,
+                    testTag = "hub_section_recent"
+                )
+            }
+        }
+
         if (uiState.sections.isEmpty()) {
             item(key = "hub_empty_search") {
                 FintechCard {
@@ -156,7 +205,9 @@ fun HubScreen(
             items(uiState.sections, key = { it.section.name }) { group ->
                 HubSectionCard(
                     group = group,
-                    onModuleClick = onModuleClick
+                    favoriteIds = uiState.favoriteModuleIds,
+                    onModuleClick = onModuleClick,
+                    onToggleFavorite = onToggleFavorite
                 )
             }
         }
@@ -181,7 +232,83 @@ fun HubScreen(
 }
 
 @Composable
-private fun HubSectionCard(group: HubSectionGroup, onModuleClick: (CalculatorModule) -> Unit) {
+private fun HubQuickModuleGridCard(
+    title: String,
+    badge: String,
+    modules: List<CalculatorModule>,
+    favoriteIds: Set<String>,
+    onModuleClick: (CalculatorModule) -> Unit,
+    onToggleFavorite: (String) -> Unit,
+    testTag: String
+) {
+    FintechCard(modifier = Modifier.testTag(testTag)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                Box(
+                    modifier = Modifier
+                        .width(4.dp)
+                        .height(18.dp)
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(SageGreen)
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+            Surface(
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                shape = RoundedCornerShape(8.dp)
+            ) {
+                Text(
+                    text = badge,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                )
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        val rows = modules.chunked(2)
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            rows.forEach { rowModules ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    rowModules.forEach { mod ->
+                        HubModuleTile(
+                            module = mod,
+                            isFavorite = favoriteIds.contains(mod.id),
+                            onClick = { onModuleClick(mod) },
+                            onToggleFavorite = { onToggleFavorite(mod.id) },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                    if (rowModules.size == 1) {
+                        Spacer(Modifier.weight(1f))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HubSectionCard(
+    group: HubSectionGroup,
+    favoriteIds: Set<String>,
+    onModuleClick: (CalculatorModule) -> Unit,
+    onToggleFavorite: (String) -> Unit
+) {
     val section = group.section
     FintechCard(
         modifier = Modifier.testTag("hub_section_${section.name.lowercase()}")
@@ -248,7 +375,9 @@ private fun HubSectionCard(group: HubSectionGroup, onModuleClick: (CalculatorMod
                     rowModules.forEach { mod ->
                         HubModuleTile(
                             module = mod,
+                            isFavorite = favoriteIds.contains(mod.id),
                             onClick = { onModuleClick(mod) },
+                            onToggleFavorite = { onToggleFavorite(mod.id) },
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -262,7 +391,13 @@ private fun HubSectionCard(group: HubSectionGroup, onModuleClick: (CalculatorMod
 }
 
 @Composable
-private fun HubModuleTile(module: CalculatorModule, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun HubModuleTile(
+    module: CalculatorModule,
+    isFavorite: Boolean = false,
+    onClick: () -> Unit,
+    onToggleFavorite: () -> Unit = {},
+    modifier: Modifier = Modifier
+) {
     val iconTint = moduleTintColor(module)
     val contentDesc = if (module.enabled) {
         "${module.title}. ${module.subtitle}"
@@ -295,7 +430,7 @@ private fun HubModuleTile(module: CalculatorModule, onClick: () -> Unit, modifie
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 10.dp, vertical = 12.dp)
+                .padding(start = 10.dp, end = 2.dp, top = 8.dp, bottom = 8.dp)
                 .alpha(if (module.enabled) 1f else 0.78f),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -324,7 +459,7 @@ private fun HubModuleTile(module: CalculatorModule, onClick: () -> Unit, modifie
                 }
             }
 
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(8.dp))
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -345,6 +480,24 @@ private fun HubModuleTile(module: CalculatorModule, onClick: () -> Unit, modifie
                         overflow = TextOverflow.Ellipsis
                     )
                 }
+            }
+
+            IconButton(
+                onClick = onToggleFavorite,
+                modifier = Modifier
+                    .size(48.dp)
+                    .testTag("hub_star_${module.id}")
+            ) {
+                Icon(
+                    imageVector = if (isFavorite) {
+                        androidx.compose.material.icons.Icons.Filled.Star
+                    } else {
+                        androidx.compose.material.icons.Icons.Outlined.Star
+                    },
+                    contentDescription = stringResource(R.string.cd_star_favourite),
+                    tint = if (isFavorite) Color(0xFFD97706) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
+                    modifier = Modifier.size(18.dp)
+                )
             }
         }
     }

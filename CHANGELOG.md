@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.0.0] — Data Trust, India-Specific Calculators, Adaptive UI & Accessibility Polish
+
+### Added
+- **Per-Item Freshness (`reviewBy`) & Overdue Review Tracking**: Added optional `"reviewBy"` (`YYYY-MM-DD`) to every config item with category defaults (market data 7 days, quarterly small-savings 100 days, bank rates 45 days, tax/GST rules until the next 1 April), compact amber `"Review due"` chip on overdue values, `"Needs review"` filter in **Data & Rates**, and a Hub overdue banner while keeping the global 90-day freshness banner.
+- **Strict Source Evidence & Host Links**: Enforced non-root path validation on HTTPS `sourceUrl` values (rejecting bare homepages with path `"/"` only for verified items in `RemoteConfigValidator` and CI) and added tappable host chips on every value.
+- **Plausibility Guard & Hard Bounds**: Flagged large movements (e.g., repo rate > 1.0 pt, gold > 15%, any tax-slab change) as `"Large change — please confirm"` requiring explicit confirmation in `UpdateBundlePreviewDialog`, and rejected values outside hard bounds (rates 0–40%, percentages 0–100%, prices > 0).
+- **In-App AI Data Update Brief Generator (`DataUpdateBriefGenerator`)**: Added **Profile → Data & Rates → Create AI update brief** and **Copy short prompt** to export/share a fresh Markdown brief from current live keys, values, units, and `reviewBy` dates, plus a post-import change report (`X changed, Y confirmed unchanged, Z unresolved`) with share sheet support.
+- **Monthly Scheduled Data-Refresh CI (`validate-config.yml`) & CI Gates (`android-ci.yml`)**: Added monthly scheduled workflow opening `"Time to refresh data"` issues, checking HTTP 200 on every `sourceUrl`, failing on `UNVERIFIED` or overdue `reviewBy`, verifying `remote-config/` vs `assets/remote-config/` byte parity, enforcing an 80% JaCoCo `domain/` coverage gate (`jacocoTestCoverageVerification`), and running an emulator R8 release smoke + instrumentation job.
+- **Macrobenchmark & Baseline Profile (`:baselineprofile`, `app/src/main/baseline-prof.txt`)**: Added Macrobenchmark & Baseline Profile generator module covering cold start and 360-row schedule scrolling, with committed `baseline-prof.txt`.
+- **Indian Amount in Words (`IndianAmountWordsFormatter`)**: Displays live amount-in-words captions (`"Twenty-eight lakh"` / `"अट्ठाईस लाख"`) with thousand/lakh/crore units under money fields in English and Hindi.
+- **3 New Calculators (`HomeOwnershipAndPrepayEngines.kt`, `HomeOwnershipCalculatorsScreen.kt`)**:
+  1. **Prepay Loan vs Invest in SIP** (compares loan interest & tenure saved against post-tax equity SIP corpus).
+  2. **Rent vs Buy Home** (models property appreciation, rent escalation, EMI, and opportunity cost).
+  3. **Home Loan Total Cost of Ownership (TCO)** (state-wise editable stamp duty & registration rates in `rates.json`, processing fee + 18% GST, insurance, and maintenance).
+- **Hub Personalisation, Universal Result Sharing & Platform Polish**: Added Favourites (star tiles), Recent calculations, `"Continue where you left off"`, universal branded PNG & PDF result card sharing (`ResultCardExporter`), two-pane adaptive layouts on wide screens, Material Dynamic Color toggle (Android 12+), launcher shortcuts & `loanjb://calculator/<id>` deep links, Play in-app review/flexible update integration (`PlayStoreIntegrationManager`), and TalkBack chart summaries + 200% font-scale tests.
+
 ## [2.1.0] — Build Hardening, Keystore AES-GCM Storage & Modularization
 
 ### Added

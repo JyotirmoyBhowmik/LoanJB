@@ -23,7 +23,7 @@ import org.robolectric.annotation.Config
  * and DAO persistence integration tests running on Robolectric.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+@Config(sdk = [36])
 class LoanDatabaseMigrationTest {
 
     @Test

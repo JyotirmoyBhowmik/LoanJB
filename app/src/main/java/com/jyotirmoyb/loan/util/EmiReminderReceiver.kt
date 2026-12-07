@@ -108,6 +108,7 @@ class EmiReminderReceiver : BroadcastReceiver() {
                 )
             }
 
+            @Suppress("MissingPermission")
             runCatching {
                 NotificationManagerCompat.from(context).notify((loanId % Int.MAX_VALUE).toInt(), builder.build())
             }

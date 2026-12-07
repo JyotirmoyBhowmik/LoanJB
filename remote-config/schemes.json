@@ -11,9 +11,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "EPFO India (Seed)",
-      "sourceUrl": "https://www.epfindia.gov.in",
+      "sourceUrl": "https://www.epfindia.gov.in/site_en/For_Employees.php",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.ppf.rate",
@@ -23,9 +24,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.ssy.rate",
@@ -35,9 +37,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.scss.rate",
@@ -47,9 +50,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.pmay.max_subsidy",
@@ -59,9 +63,10 @@
       "unit": "INR",
       "effectiveFrom": "2026-04-01",
       "sourceName": "MoHUA PMAY-U 2.0 (Seed)",
-      "sourceUrl": "https://pmaymis.gov.in",
+      "sourceUrl": "https://pmaymis.gov.in/Open/Find_Beneficiary_Details.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.mudra.shishu_cap",
@@ -71,9 +76,10 @@
       "unit": "INR",
       "effectiveFrom": "2026-04-01",
       "sourceName": "PMMY Mudra (Seed)",
-      "sourceUrl": "https://www.mudra.org.in",
+      "sourceUrl": "https://www.mudra.org.in/Offerings",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.mudra.kishore_cap",
@@ -83,9 +89,10 @@
       "unit": "INR",
       "effectiveFrom": "2026-04-01",
       "sourceName": "PMMY Mudra (Seed)",
-      "sourceUrl": "https://www.mudra.org.in",
+      "sourceUrl": "https://www.mudra.org.in/Offerings",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.mudra.tarun_cap",
@@ -95,9 +102,10 @@
       "unit": "INR",
       "effectiveFrom": "2026-04-01",
       "sourceName": "PMMY Mudra (Seed)",
-      "sourceUrl": "https://www.mudra.org.in",
+      "sourceUrl": "https://www.mudra.org.in/Offerings",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.mudra.tarun_plus_cap",
@@ -107,9 +115,10 @@
       "unit": "INR",
       "effectiveFrom": "2026-04-01",
       "sourceName": "PMMY Mudra Union Budget (Seed)",
-      "sourceUrl": "https://www.mudra.org.in",
+      "sourceUrl": "https://www.mudra.org.in/Offerings",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.small_savings.quarter",
@@ -119,9 +128,10 @@
       "unit": "quarter",
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Dept. of Economic Affairs (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.ppf.yearly_cap",
@@ -131,9 +141,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-10-01",
       "sourceName": "PPF Scheme Rules, MoF India (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.ppf.tenure_years",
@@ -143,9 +154,10 @@
       "unit": "years",
       "effectiveFrom": "2026-10-01",
       "sourceName": "PPF Scheme Rules, MoF India (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.ppf.extension_block_years",
@@ -155,9 +167,10 @@
       "unit": "years",
       "effectiveFrom": "2026-10-01",
       "sourceName": "PPF Scheme Rules, MoF India (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.ssy.yearly_cap",
@@ -167,9 +180,10 @@
       "unit": "INR/yr",
       "effectiveFrom": "2026-10-01",
       "sourceName": "SSY Scheme Rules, MoF India (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.ssy.deposit_years",
@@ -179,9 +193,10 @@
       "unit": "years",
       "effectiveFrom": "2026-10-01",
       "sourceName": "SSY Scheme Rules, MoF India (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.ssy.maturity_years",
@@ -191,9 +206,10 @@
       "unit": "years",
       "effectiveFrom": "2026-10-01",
       "sourceName": "SSY Scheme Rules, MoF India (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.nsc.rate",
@@ -203,9 +219,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.nsc.tenure_years",
@@ -215,9 +232,10 @@
       "unit": "years",
       "effectiveFrom": "2026-10-01",
       "sourceName": "India Post NSC Rules (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.scss.max_cap",
@@ -227,9 +245,10 @@
       "unit": "INR",
       "effectiveFrom": "2026-10-01",
       "sourceName": "SCSS Rules, MoF India (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.scss.tenure_years",
@@ -239,9 +258,10 @@
       "unit": "years",
       "effectiveFrom": "2026-10-01",
       "sourceName": "SCSS Rules, MoF India (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.pomis.rate",
@@ -251,9 +271,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.pomis.max_single_cap",
@@ -263,9 +284,10 @@
       "unit": "INR",
       "effectiveFrom": "2026-10-01",
       "sourceName": "India Post POMIS Rules (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.pomis.max_joint_cap",
@@ -275,9 +297,10 @@
       "unit": "INR",
       "effectiveFrom": "2026-10-01",
       "sourceName": "India Post POMIS Rules (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.pomis.tenure_years",
@@ -287,9 +310,10 @@
       "unit": "years",
       "effectiveFrom": "2026-10-01",
       "sourceName": "India Post POMIS Rules (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.potd.rate_1y",
@@ -299,9 +323,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.potd.rate_2y",
@@ -311,9 +336,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.potd.rate_3y",
@@ -323,9 +349,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.potd.rate_5y",
@@ -335,9 +362,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.pord.rate",
@@ -347,9 +375,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.pord.tenure_months",
@@ -359,9 +388,10 @@
       "unit": "months",
       "effectiveFrom": "2026-10-01",
       "sourceName": "India Post RD Rules (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.kvp.rate",
@@ -371,9 +401,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.kvp.doubling_months",
@@ -383,9 +414,10 @@
       "unit": "months",
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
-      "sourceUrl": "https://www.indiapost.gov.in",
+      "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.epf.employee_percent",
@@ -395,9 +427,10 @@
       "unit": "% of Basic+DA",
       "effectiveFrom": "2026-04-01",
       "sourceName": "EPFO India Statutory Rules (Seed)",
-      "sourceUrl": "https://www.epfindia.gov.in",
+      "sourceUrl": "https://www.epfindia.gov.in/site_en/For_Employees.php",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.epf.employer_epf_percent",
@@ -407,9 +440,10 @@
       "unit": "% of Basic+DA",
       "effectiveFrom": "2026-04-01",
       "sourceName": "EPFO India Statutory Rules (Seed)",
-      "sourceUrl": "https://www.epfindia.gov.in",
+      "sourceUrl": "https://www.epfindia.gov.in/site_en/For_Employees.php",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.epf.employer_eps_percent",
@@ -419,9 +453,10 @@
       "unit": "% (capped at wage ceiling)",
       "effectiveFrom": "2026-04-01",
       "sourceName": "EPFO EPS-95 Rules (Seed)",
-      "sourceUrl": "https://www.epfindia.gov.in",
+      "sourceUrl": "https://www.epfindia.gov.in/site_en/For_Employees.php",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.epf.wage_ceiling",
@@ -431,9 +466,10 @@
       "unit": "INR/month",
       "effectiveFrom": "2026-04-01",
       "sourceName": "EPFO India Statutory Rules (Seed)",
-      "sourceUrl": "https://www.epfindia.gov.in",
+      "sourceUrl": "https://www.epfindia.gov.in/site_en/For_Employees.php",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.epf.eps_monthly_cap",
@@ -443,9 +479,10 @@
       "unit": "INR/month",
       "effectiveFrom": "2026-04-01",
       "sourceName": "EPFO EPS-95 Rules (Seed)",
-      "sourceUrl": "https://www.epfindia.gov.in",
+      "sourceUrl": "https://www.epfindia.gov.in/site_en/For_Employees.php",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.nps.expected_return",
@@ -455,9 +492,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "PFRDA NPS Planning Baseline (Seed)",
-      "sourceUrl": "https://www.pfrda.org.in",
+      "sourceUrl": "https://www.pfrda.org.in/index1.cshtml?lsid=130",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.nps.min_annuity_percent",
@@ -467,9 +505,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "PFRDA Exit Regulations (Seed)",
-      "sourceUrl": "https://www.pfrda.org.in",
+      "sourceUrl": "https://www.pfrda.org.in/index1.cshtml?lsid=130",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.nps.max_lumpsum_percent",
@@ -479,9 +518,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "PFRDA Exit Regulations (Seed)",
-      "sourceUrl": "https://www.pfrda.org.in",
+      "sourceUrl": "https://www.pfrda.org.in/index1.cshtml?lsid=130",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.nps.annuity_rate",
@@ -491,9 +531,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "PFRDA Annuity Service Providers (Seed)",
-      "sourceUrl": "https://www.pfrda.org.in",
+      "sourceUrl": "https://www.pfrda.org.in/index1.cshtml?lsid=130",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.nps.small_corpus_full_exit_limit",
@@ -503,9 +544,10 @@
       "unit": "INR",
       "effectiveFrom": "2026-04-01",
       "sourceName": "PFRDA Exit Regulations (Seed)",
-      "sourceUrl": "https://www.pfrda.org.in",
+      "sourceUrl": "https://www.pfrda.org.in/index1.cshtml?lsid=130",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.pmsym.assured_pension",
@@ -515,9 +557,10 @@
       "unit": "INR/month",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Ministry of Labour & Employment (Seed)",
-      "sourceUrl": "https://maandhan.in",
+      "sourceUrl": "https://maandhan.in/shramyogi",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.pmsym.income_ceiling",
@@ -527,9 +570,10 @@
       "unit": "INR/month",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Ministry of Labour & Employment (Seed)",
-      "sourceUrl": "https://maandhan.in",
+      "sourceUrl": "https://maandhan.in/shramyogi",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.retirement.default_inflation",
@@ -539,9 +583,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "India Long-Term CPI Planning Baseline (Seed)",
-      "sourceUrl": "https://www.rbi.org.in",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.retirement.pre_return",
@@ -553,7 +598,8 @@
       "sourceName": "LoanJB Planning Baseline (Seed)",
       "sourceUrl": "",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "scheme.retirement.post_return",
@@ -565,7 +611,8 @@
       "sourceName": "LoanJB Planning Baseline (Seed)",
       "sourceUrl": "",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "planner.rules.needs_percent",
@@ -577,7 +624,8 @@
       "sourceName": "Standard Budgeting Rule (Seed)",
       "sourceUrl": "",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "planner.rules.wants_percent",
@@ -589,7 +637,8 @@
       "sourceName": "Standard Budgeting Rule (Seed)",
       "sourceUrl": "",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "planner.rules.savings_percent",
@@ -601,7 +650,8 @@
       "sourceName": "Standard Budgeting Rule (Seed)",
       "sourceUrl": "",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "planner.rules.emergency_months_default",
@@ -613,7 +663,8 @@
       "sourceName": "Personal Finance Planning Baseline (Seed)",
       "sourceUrl": "",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "planner.rules.term_insurance_multiplier",
@@ -625,7 +676,8 @@
       "sourceName": "Personal Finance Planning Baseline (Seed)",
       "sourceUrl": "",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "planner.rules.health_cover_metro",
@@ -637,7 +689,8 @@
       "sourceName": "Personal Finance Planning Baseline (Seed)",
       "sourceUrl": "",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     },
     {
       "key": "planner.rules.health_cover_non_metro",
@@ -649,58 +702,289 @@
       "sourceName": "Personal Finance Planning Baseline (Seed)",
       "sourceUrl": "",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-03-17"
     }
   ],
   "apyTable": [
-    { "entryAge": 18, "pension1000": 42, "pension2000": 84, "pension3000": 126, "pension4000": 168, "pension5000": 210 },
-    { "entryAge": 19, "pension1000": 46, "pension2000": 92, "pension3000": 138, "pension4000": 183, "pension5000": 228 },
-    { "entryAge": 20, "pension1000": 50, "pension2000": 100, "pension3000": 150, "pension4000": 198, "pension5000": 248 },
-    { "entryAge": 21, "pension1000": 54, "pension2000": 108, "pension3000": 162, "pension4000": 215, "pension5000": 269 },
-    { "entryAge": 22, "pension1000": 59, "pension2000": 117, "pension3000": 177, "pension4000": 234, "pension5000": 292 },
-    { "entryAge": 23, "pension1000": 64, "pension2000": 127, "pension3000": 192, "pension4000": 254, "pension5000": 318 },
-    { "entryAge": 24, "pension1000": 70, "pension2000": 139, "pension3000": 208, "pension4000": 277, "pension5000": 346 },
-    { "entryAge": 25, "pension1000": 76, "pension2000": 151, "pension3000": 226, "pension4000": 301, "pension5000": 376 },
-    { "entryAge": 26, "pension1000": 82, "pension2000": 164, "pension3000": 246, "pension4000": 327, "pension5000": 409 },
-    { "entryAge": 27, "pension1000": 90, "pension2000": 178, "pension3000": 268, "pension4000": 356, "pension5000": 446 },
-    { "entryAge": 28, "pension1000": 97, "pension2000": 194, "pension3000": 292, "pension4000": 388, "pension5000": 485 },
-    { "entryAge": 29, "pension1000": 106, "pension2000": 212, "pension3000": 318, "pension4000": 423, "pension5000": 529 },
-    { "entryAge": 30, "pension1000": 116, "pension2000": 231, "pension3000": 347, "pension4000": 462, "pension5000": 577 },
-    { "entryAge": 31, "pension1000": 126, "pension2000": 252, "pension3000": 379, "pension4000": 504, "pension5000": 630 },
-    { "entryAge": 32, "pension1000": 138, "pension2000": 276, "pension3000": 414, "pension4000": 551, "pension5000": 689 },
-    { "entryAge": 33, "pension1000": 151, "pension2000": 302, "pension3000": 453, "pension4000": 602, "pension5000": 752 },
-    { "entryAge": 34, "pension1000": 165, "pension2000": 330, "pension3000": 495, "pension4000": 659, "pension5000": 824 },
-    { "entryAge": 35, "pension1000": 181, "pension2000": 362, "pension3000": 543, "pension4000": 722, "pension5000": 902 },
-    { "entryAge": 36, "pension1000": 198, "pension2000": 396, "pension3000": 594, "pension4000": 792, "pension5000": 990 },
-    { "entryAge": 37, "pension1000": 218, "pension2000": 436, "pension3000": 654, "pension4000": 870, "pension5000": 1087 },
-    { "entryAge": 38, "pension1000": 240, "pension2000": 480, "pension3000": 720, "pension4000": 960, "pension5000": 1196 },
-    { "entryAge": 39, "pension1000": 264, "pension2000": 528, "pension3000": 792, "pension4000": 1054, "pension5000": 1318 },
-    { "entryAge": 40, "pension1000": 291, "pension2000": 582, "pension3000": 873, "pension4000": 1164, "pension5000": 1454 }
+    {
+      "entryAge": 18,
+      "pension1000": 42,
+      "pension2000": 84,
+      "pension3000": 126,
+      "pension4000": 168,
+      "pension5000": 210
+    },
+    {
+      "entryAge": 19,
+      "pension1000": 46,
+      "pension2000": 92,
+      "pension3000": 138,
+      "pension4000": 183,
+      "pension5000": 228
+    },
+    {
+      "entryAge": 20,
+      "pension1000": 50,
+      "pension2000": 100,
+      "pension3000": 150,
+      "pension4000": 198,
+      "pension5000": 248
+    },
+    {
+      "entryAge": 21,
+      "pension1000": 54,
+      "pension2000": 108,
+      "pension3000": 162,
+      "pension4000": 215,
+      "pension5000": 269
+    },
+    {
+      "entryAge": 22,
+      "pension1000": 59,
+      "pension2000": 117,
+      "pension3000": 177,
+      "pension4000": 234,
+      "pension5000": 292
+    },
+    {
+      "entryAge": 23,
+      "pension1000": 64,
+      "pension2000": 127,
+      "pension3000": 192,
+      "pension4000": 254,
+      "pension5000": 318
+    },
+    {
+      "entryAge": 24,
+      "pension1000": 70,
+      "pension2000": 139,
+      "pension3000": 208,
+      "pension4000": 277,
+      "pension5000": 346
+    },
+    {
+      "entryAge": 25,
+      "pension1000": 76,
+      "pension2000": 151,
+      "pension3000": 226,
+      "pension4000": 301,
+      "pension5000": 376
+    },
+    {
+      "entryAge": 26,
+      "pension1000": 82,
+      "pension2000": 164,
+      "pension3000": 246,
+      "pension4000": 327,
+      "pension5000": 409
+    },
+    {
+      "entryAge": 27,
+      "pension1000": 90,
+      "pension2000": 178,
+      "pension3000": 268,
+      "pension4000": 356,
+      "pension5000": 446
+    },
+    {
+      "entryAge": 28,
+      "pension1000": 97,
+      "pension2000": 194,
+      "pension3000": 292,
+      "pension4000": 388,
+      "pension5000": 485
+    },
+    {
+      "entryAge": 29,
+      "pension1000": 106,
+      "pension2000": 212,
+      "pension3000": 318,
+      "pension4000": 423,
+      "pension5000": 529
+    },
+    {
+      "entryAge": 30,
+      "pension1000": 116,
+      "pension2000": 231,
+      "pension3000": 347,
+      "pension4000": 462,
+      "pension5000": 577
+    },
+    {
+      "entryAge": 31,
+      "pension1000": 126,
+      "pension2000": 252,
+      "pension3000": 379,
+      "pension4000": 504,
+      "pension5000": 630
+    },
+    {
+      "entryAge": 32,
+      "pension1000": 138,
+      "pension2000": 276,
+      "pension3000": 414,
+      "pension4000": 551,
+      "pension5000": 689
+    },
+    {
+      "entryAge": 33,
+      "pension1000": 151,
+      "pension2000": 302,
+      "pension3000": 453,
+      "pension4000": 602,
+      "pension5000": 752
+    },
+    {
+      "entryAge": 34,
+      "pension1000": 165,
+      "pension2000": 330,
+      "pension3000": 495,
+      "pension4000": 659,
+      "pension5000": 824
+    },
+    {
+      "entryAge": 35,
+      "pension1000": 181,
+      "pension2000": 362,
+      "pension3000": 543,
+      "pension4000": 722,
+      "pension5000": 902
+    },
+    {
+      "entryAge": 36,
+      "pension1000": 198,
+      "pension2000": 396,
+      "pension3000": 594,
+      "pension4000": 792,
+      "pension5000": 990
+    },
+    {
+      "entryAge": 37,
+      "pension1000": 218,
+      "pension2000": 436,
+      "pension3000": 654,
+      "pension4000": 870,
+      "pension5000": 1087
+    },
+    {
+      "entryAge": 38,
+      "pension1000": 240,
+      "pension2000": 480,
+      "pension3000": 720,
+      "pension4000": 960,
+      "pension5000": 1196
+    },
+    {
+      "entryAge": 39,
+      "pension1000": 264,
+      "pension2000": 528,
+      "pension3000": 792,
+      "pension4000": 1054,
+      "pension5000": 1318
+    },
+    {
+      "entryAge": 40,
+      "pension1000": 291,
+      "pension2000": 582,
+      "pension3000": 873,
+      "pension4000": 1164,
+      "pension5000": 1454
+    }
   ],
   "pmsymTable": [
-    { "entryAge": 18, "monthlyContribution": 55 },
-    { "entryAge": 19, "monthlyContribution": 58 },
-    { "entryAge": 20, "monthlyContribution": 61 },
-    { "entryAge": 21, "monthlyContribution": 64 },
-    { "entryAge": 22, "monthlyContribution": 68 },
-    { "entryAge": 23, "monthlyContribution": 72 },
-    { "entryAge": 24, "monthlyContribution": 76 },
-    { "entryAge": 25, "monthlyContribution": 80 },
-    { "entryAge": 26, "monthlyContribution": 85 },
-    { "entryAge": 27, "monthlyContribution": 90 },
-    { "entryAge": 28, "monthlyContribution": 95 },
-    { "entryAge": 29, "monthlyContribution": 100 },
-    { "entryAge": 30, "monthlyContribution": 105 },
-    { "entryAge": 31, "monthlyContribution": 110 },
-    { "entryAge": 32, "monthlyContribution": 120 },
-    { "entryAge": 33, "monthlyContribution": 130 },
-    { "entryAge": 34, "monthlyContribution": 140 },
-    { "entryAge": 35, "monthlyContribution": 150 },
-    { "entryAge": 36, "monthlyContribution": 160 },
-    { "entryAge": 37, "monthlyContribution": 170 },
-    { "entryAge": 38, "monthlyContribution": 180 },
-    { "entryAge": 39, "monthlyContribution": 190 },
-    { "entryAge": 40, "monthlyContribution": 200 }
+    {
+      "entryAge": 18,
+      "monthlyContribution": 55
+    },
+    {
+      "entryAge": 19,
+      "monthlyContribution": 58
+    },
+    {
+      "entryAge": 20,
+      "monthlyContribution": 61
+    },
+    {
+      "entryAge": 21,
+      "monthlyContribution": 64
+    },
+    {
+      "entryAge": 22,
+      "monthlyContribution": 68
+    },
+    {
+      "entryAge": 23,
+      "monthlyContribution": 72
+    },
+    {
+      "entryAge": 24,
+      "monthlyContribution": 76
+    },
+    {
+      "entryAge": 25,
+      "monthlyContribution": 80
+    },
+    {
+      "entryAge": 26,
+      "monthlyContribution": 85
+    },
+    {
+      "entryAge": 27,
+      "monthlyContribution": 90
+    },
+    {
+      "entryAge": 28,
+      "monthlyContribution": 95
+    },
+    {
+      "entryAge": 29,
+      "monthlyContribution": 100
+    },
+    {
+      "entryAge": 30,
+      "monthlyContribution": 105
+    },
+    {
+      "entryAge": 31,
+      "monthlyContribution": 110
+    },
+    {
+      "entryAge": 32,
+      "monthlyContribution": 120
+    },
+    {
+      "entryAge": 33,
+      "monthlyContribution": 130
+    },
+    {
+      "entryAge": 34,
+      "monthlyContribution": 140
+    },
+    {
+      "entryAge": 35,
+      "monthlyContribution": 150
+    },
+    {
+      "entryAge": 36,
+      "monthlyContribution": 160
+    },
+    {
+      "entryAge": 37,
+      "monthlyContribution": 170
+    },
+    {
+      "entryAge": 38,
+      "monthlyContribution": 180
+    },
+    {
+      "entryAge": 39,
+      "monthlyContribution": 190
+    },
+    {
+      "entryAge": 40,
+      "monthlyContribution": 200
+    }
   ],
   "seniorPensionSchemes": [
     {
@@ -782,24 +1066,185 @@
     }
   ],
   "assetAllocationMatrix": [
-    { "ageMin": 18, "ageMax": 30, "ageBandLabel": "18 – 30 yrs", "riskProfile": "CONSERVATIVE", "equityPercent": 45, "debtPercent": 40, "goldPercent": 10, "cashLiquidPercent": 5, "horizonHint": "Long runway with gentler drawdowns", "rebalanceNote": "Review once a year; shift excess equity gains into debt." },
-    { "ageMin": 18, "ageMax": 30, "ageBandLabel": "18 – 30 yrs", "riskProfile": "MODERATE", "equityPercent": 65, "debtPercent": 20, "goldPercent": 10, "cashLiquidPercent": 5, "horizonHint": "Strong compounding horizon (10+ yrs)", "rebalanceNote": "Rebalance annually if any asset drifts by more than 5%." },
-    { "ageMin": 18, "ageMax": 30, "ageBandLabel": "18 – 30 yrs", "riskProfile": "AGGRESSIVE", "equityPercent": 80, "debtPercent": 10, "goldPercent": 5, "cashLiquidPercent": 5, "horizonHint": "High growth focus for multi-decade goals", "rebalanceNote": "Keep emergency cash separate; review allocation every 12 months." },
-
-    { "ageMin": 31, "ageMax": 40, "ageBandLabel": "31 – 40 yrs", "riskProfile": "CONSERVATIVE", "equityPercent": 40, "debtPercent": 45, "goldPercent": 10, "cashLiquidPercent": 5, "horizonHint": "Balanced growth with family safety buffer", "rebalanceNote": "Rebalance yearly to keep equity exposure near 40%." },
-    { "ageMin": 31, "ageMax": 40, "ageBandLabel": "31 – 40 yrs", "riskProfile": "MODERATE", "equityPercent": 60, "debtPercent": 25, "goldPercent": 10, "cashLiquidPercent": 5, "horizonHint": "Peak earning years — growth + stability", "rebalanceNote": "Rebalance annually and align debt slice with 3–5 yr goals." },
-    { "ageMin": 31, "ageMax": 40, "ageBandLabel": "31 – 40 yrs", "riskProfile": "AGGRESSIVE", "equityPercent": 75, "debtPercent": 15, "goldPercent": 5, "cashLiquidPercent": 5, "horizonHint": "Growth-oriented while managing near-term goals", "rebalanceNote": "Ring-fence near-term goals (<3 yrs) in debt/liquid instruments." },
-
-    { "ageMin": 41, "ageMax": 50, "ageBandLabel": "41 – 50 yrs", "riskProfile": "CONSERVATIVE", "equityPercent": 30, "debtPercent": 55, "goldPercent": 10, "cashLiquidPercent": 5, "horizonHint": "Capital protection ahead of major milestones", "rebalanceNote": "Gradually de-risk equity 3–5 years before goal maturity." },
-    { "ageMin": 41, "ageMax": 50, "ageBandLabel": "41 – 50 yrs", "riskProfile": "MODERATE", "equityPercent": 50, "debtPercent": 35, "goldPercent": 10, "cashLiquidPercent": 5, "horizonHint": "Classic 50/50 growth and stability blend", "rebalanceNote": "Review annually; avoid over-concentrating in a single asset class." },
-    { "ageMin": 41, "ageMax": 50, "ageBandLabel": "41 – 50 yrs", "riskProfile": "AGGRESSIVE", "equityPercent": 65, "debtPercent": 20, "goldPercent": 10, "cashLiquidPercent": 5, "horizonHint": "Growth focus with 10–15 yrs left to retirement", "rebalanceNote": "Start gliding 2–3% per year into debt after age 50." },
-
-    { "ageMin": 51, "ageMax": 60, "ageBandLabel": "51 – 60 yrs", "riskProfile": "CONSERVATIVE", "equityPercent": 20, "debtPercent": 60, "goldPercent": 10, "cashLiquidPercent": 10, "horizonHint": "Pre-retirement capital preservation", "rebalanceNote": "Prioritize liquidity and low sequence-of-returns risk." },
-    { "ageMin": 51, "ageMax": 60, "ageBandLabel": "51 – 60 yrs", "riskProfile": "MODERATE", "equityPercent": 35, "debtPercent": 45, "goldPercent": 10, "cashLiquidPercent": 10, "horizonHint": "Inflation hedge with strong fixed-income core", "rebalanceNote": "Maintain 2–3 years of expenses in liquid/short-duration debt." },
-    { "ageMin": 51, "ageMax": 60, "ageBandLabel": "51 – 60 yrs", "riskProfile": "AGGRESSIVE", "equityPercent": 50, "debtPercent": 35, "goldPercent": 10, "cashLiquidPercent": 5, "horizonHint": "Moderate growth into early retirement", "rebalanceNote": "Trim equity if markets rally ahead of retirement date." },
-
-    { "ageMin": 61, "ageMax": 100, "ageBandLabel": "60+ yrs (Retired)", "riskProfile": "CONSERVATIVE", "equityPercent": 10, "debtPercent": 70, "goldPercent": 5, "cashLiquidPercent": 15, "horizonHint": "Regular cash flow & principal stability", "rebalanceNote": "Keep 2+ years of living expenses in safe liquid reserves." },
-    { "ageMin": 61, "ageMax": 100, "ageBandLabel": "60+ yrs (Retired)", "riskProfile": "MODERATE", "equityPercent": 25, "debtPercent": 55, "goldPercent": 10, "cashLiquidPercent": 10, "horizonHint": "Income focus with modest inflation protection", "rebalanceNote": "Refill liquid bucket yearly from debt interest or equity gains." },
-    { "ageMin": 61, "ageMax": 100, "ageBandLabel": "60+ yrs (Retired)", "riskProfile": "AGGRESSIVE", "equityPercent": 35, "debtPercent": 45, "goldPercent": 10, "cashLiquidPercent": 10, "horizonHint": "Multi-decade retirement longevity hedge", "rebalanceNote": "Ensure essential income is covered by fixed-income sources first." }
+    {
+      "ageMin": 18,
+      "ageMax": 30,
+      "ageBandLabel": "18 – 30 yrs",
+      "riskProfile": "CONSERVATIVE",
+      "equityPercent": 45,
+      "debtPercent": 40,
+      "goldPercent": 10,
+      "cashLiquidPercent": 5,
+      "horizonHint": "Long runway with gentler drawdowns",
+      "rebalanceNote": "Review once a year; shift excess equity gains into debt."
+    },
+    {
+      "ageMin": 18,
+      "ageMax": 30,
+      "ageBandLabel": "18 – 30 yrs",
+      "riskProfile": "MODERATE",
+      "equityPercent": 65,
+      "debtPercent": 20,
+      "goldPercent": 10,
+      "cashLiquidPercent": 5,
+      "horizonHint": "Strong compounding horizon (10+ yrs)",
+      "rebalanceNote": "Rebalance annually if any asset drifts by more than 5%."
+    },
+    {
+      "ageMin": 18,
+      "ageMax": 30,
+      "ageBandLabel": "18 – 30 yrs",
+      "riskProfile": "AGGRESSIVE",
+      "equityPercent": 80,
+      "debtPercent": 10,
+      "goldPercent": 5,
+      "cashLiquidPercent": 5,
+      "horizonHint": "High growth focus for multi-decade goals",
+      "rebalanceNote": "Keep emergency cash separate; review allocation every 12 months."
+    },
+    {
+      "ageMin": 31,
+      "ageMax": 40,
+      "ageBandLabel": "31 – 40 yrs",
+      "riskProfile": "CONSERVATIVE",
+      "equityPercent": 40,
+      "debtPercent": 45,
+      "goldPercent": 10,
+      "cashLiquidPercent": 5,
+      "horizonHint": "Balanced growth with family safety buffer",
+      "rebalanceNote": "Rebalance yearly to keep equity exposure near 40%."
+    },
+    {
+      "ageMin": 31,
+      "ageMax": 40,
+      "ageBandLabel": "31 – 40 yrs",
+      "riskProfile": "MODERATE",
+      "equityPercent": 60,
+      "debtPercent": 25,
+      "goldPercent": 10,
+      "cashLiquidPercent": 5,
+      "horizonHint": "Peak earning years — growth + stability",
+      "rebalanceNote": "Rebalance annually and align debt slice with 3–5 yr goals."
+    },
+    {
+      "ageMin": 31,
+      "ageMax": 40,
+      "ageBandLabel": "31 – 40 yrs",
+      "riskProfile": "AGGRESSIVE",
+      "equityPercent": 75,
+      "debtPercent": 15,
+      "goldPercent": 5,
+      "cashLiquidPercent": 5,
+      "horizonHint": "Growth-oriented while managing near-term goals",
+      "rebalanceNote": "Ring-fence near-term goals (<3 yrs) in debt/liquid instruments."
+    },
+    {
+      "ageMin": 41,
+      "ageMax": 50,
+      "ageBandLabel": "41 – 50 yrs",
+      "riskProfile": "CONSERVATIVE",
+      "equityPercent": 30,
+      "debtPercent": 55,
+      "goldPercent": 10,
+      "cashLiquidPercent": 5,
+      "horizonHint": "Capital protection ahead of major milestones",
+      "rebalanceNote": "Gradually de-risk equity 3–5 years before goal maturity."
+    },
+    {
+      "ageMin": 41,
+      "ageMax": 50,
+      "ageBandLabel": "41 – 50 yrs",
+      "riskProfile": "MODERATE",
+      "equityPercent": 50,
+      "debtPercent": 35,
+      "goldPercent": 10,
+      "cashLiquidPercent": 5,
+      "horizonHint": "Classic 50/50 growth and stability blend",
+      "rebalanceNote": "Review annually; avoid over-concentrating in a single asset class."
+    },
+    {
+      "ageMin": 41,
+      "ageMax": 50,
+      "ageBandLabel": "41 – 50 yrs",
+      "riskProfile": "AGGRESSIVE",
+      "equityPercent": 65,
+      "debtPercent": 20,
+      "goldPercent": 10,
+      "cashLiquidPercent": 5,
+      "horizonHint": "Growth focus with 10–15 yrs left to retirement",
+      "rebalanceNote": "Start gliding 2–3% per year into debt after age 50."
+    },
+    {
+      "ageMin": 51,
+      "ageMax": 60,
+      "ageBandLabel": "51 – 60 yrs",
+      "riskProfile": "CONSERVATIVE",
+      "equityPercent": 20,
+      "debtPercent": 60,
+      "goldPercent": 10,
+      "cashLiquidPercent": 10,
+      "horizonHint": "Pre-retirement capital preservation",
+      "rebalanceNote": "Prioritize liquidity and low sequence-of-returns risk."
+    },
+    {
+      "ageMin": 51,
+      "ageMax": 60,
+      "ageBandLabel": "51 – 60 yrs",
+      "riskProfile": "MODERATE",
+      "equityPercent": 35,
+      "debtPercent": 45,
+      "goldPercent": 10,
+      "cashLiquidPercent": 10,
+      "horizonHint": "Inflation hedge with strong fixed-income core",
+      "rebalanceNote": "Maintain 2–3 years of expenses in liquid/short-duration debt."
+    },
+    {
+      "ageMin": 51,
+      "ageMax": 60,
+      "ageBandLabel": "51 – 60 yrs",
+      "riskProfile": "AGGRESSIVE",
+      "equityPercent": 50,
+      "debtPercent": 35,
+      "goldPercent": 10,
+      "cashLiquidPercent": 5,
+      "horizonHint": "Moderate growth into early retirement",
+      "rebalanceNote": "Trim equity if markets rally ahead of retirement date."
+    },
+    {
+      "ageMin": 61,
+      "ageMax": 100,
+      "ageBandLabel": "60+ yrs (Retired)",
+      "riskProfile": "CONSERVATIVE",
+      "equityPercent": 10,
+      "debtPercent": 70,
+      "goldPercent": 5,
+      "cashLiquidPercent": 15,
+      "horizonHint": "Regular cash flow & principal stability",
+      "rebalanceNote": "Keep 2+ years of living expenses in safe liquid reserves."
+    },
+    {
+      "ageMin": 61,
+      "ageMax": 100,
+      "ageBandLabel": "60+ yrs (Retired)",
+      "riskProfile": "MODERATE",
+      "equityPercent": 25,
+      "debtPercent": 55,
+      "goldPercent": 10,
+      "cashLiquidPercent": 10,
+      "horizonHint": "Income focus with modest inflation protection",
+      "rebalanceNote": "Refill liquid bucket yearly from debt interest or equity gains."
+    },
+    {
+      "ageMin": 61,
+      "ageMax": 100,
+      "ageBandLabel": "60+ yrs (Retired)",
+      "riskProfile": "AGGRESSIVE",
+      "equityPercent": 35,
+      "debtPercent": 45,
+      "goldPercent": 10,
+      "cashLiquidPercent": 10,
+      "horizonHint": "Multi-decade retirement longevity hedge",
+      "rebalanceNote": "Ensure essential income is covered by fixed-income sources first."
+    }
   ]
 }

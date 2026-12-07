@@ -72,7 +72,11 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LoanJBMainShell(profileViewModel: ProfileViewModel, navController: NavHostController = rememberNavController()) {
+fun LoanJBMainShell(
+    profileViewModel: ProfileViewModel,
+    navController: NavHostController = rememberNavController(),
+    initialDeepLinkRoute: String? = null
+) {
     val context = LocalContext.current
     val appContext = context.applicationContext
     val coroutineScope = rememberCoroutineScope()
@@ -124,6 +128,17 @@ fun LoanJBMainShell(profileViewModel: ProfileViewModel, navController: NavHostCo
         }
     }
 
+    LaunchedEffect(initialDeepLinkRoute) {
+        val target = initialDeepLinkRoute?.takeIf { it.isNotBlank() } ?: return@LaunchedEffect
+        if (BOTTOM_TABS.any { it.route == target }) {
+            navigateToTab(target)
+        } else {
+            navController.navigate(target) {
+                launchSingleTop = true
+            }
+        }
+    }
+
     val isDark = LocalIsDarkTheme.current
 
     BoxWithConstraints(
@@ -132,6 +147,7 @@ fun LoanJBMainShell(profileViewModel: ProfileViewModel, navController: NavHostCo
             .background(MaterialTheme.colorScheme.background)
     ) {
         val useNavRail = maxWidth >= 700.dp
+        val isTwoPaneTablet = maxWidth >= 840.dp
 
         Canvas(modifier = Modifier.fillMaxSize()) {
             val w = size.width
@@ -266,9 +282,13 @@ fun LoanJBMainShell(profileViewModel: ProfileViewModel, navController: NavHostCo
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.TopCenter
                 ) {
-                    val contentMod = Modifier
-                        .widthIn(max = 760.dp)
-                        .fillMaxSize()
+                    val contentMod = if (isTwoPaneTablet) {
+                        Modifier.fillMaxSize()
+                    } else {
+                        Modifier
+                            .widthIn(max = 760.dp)
+                            .fillMaxSize()
+                    }
 
                     NavHost(
                         navController = navController,
@@ -276,21 +296,67 @@ fun LoanJBMainShell(profileViewModel: ProfileViewModel, navController: NavHostCo
                         modifier = contentMod
                     ) {
                         composable(AppRoute.CalculatorHub.route) {
-                            HubScreen(
-                                uiState = hubState,
-                                onSearchQueryChange = { hubViewModel.updateSearchQuery(it) },
-                                onClearSearch = { hubViewModel.clearSearch() },
-                                onModuleClick = { mod ->
-                                    if (mod.route == AppRoute.EmiCalculator.route) {
-                                        navigateToTab(AppRoute.EmiCalculator.route)
-                                    } else {
-                                        navController.navigate(mod.route)
+                            if (isTwoPaneTablet) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .testTag("hub_two_pane_container")
+                                ) {
+                                    Box(modifier = Modifier.weight(1f)) {
+                                        HubScreen(
+                                            uiState = hubState,
+                                            onSearchQueryChange = { hubViewModel.updateSearchQuery(it) },
+                                            onClearSearch = { hubViewModel.clearSearch() },
+                                            onModuleClick = { mod ->
+                                                hubViewModel.recordModuleVisit(mod.id)
+                                                if (mod.route != AppRoute.EmiCalculator.route) {
+                                                    navController.navigate(mod.route)
+                                                }
+                                            },
+                                            onOpenSavedLoans = { navController.navigate(AppRoute.SavedLoans.route) },
+                                            onOpenLoanGuide = { navController.navigate(AppRoute.LoanGuide.route) },
+                                            onOpenDataAndRates = { navController.navigate(AppRoute.DataAndRates.route) },
+                                            onToggleFavorite = { modId -> hubViewModel.toggleFavorite(modId) }
+                                        )
                                     }
-                                },
-                                onOpenSavedLoans = { navController.navigate(AppRoute.SavedLoans.route) },
-                                onOpenLoanGuide = { navController.navigate(AppRoute.LoanGuide.route) },
-                                onOpenDataAndRates = { navController.navigate(AppRoute.DataAndRates.route) }
-                            )
+                                    Box(modifier = Modifier.weight(1f)) {
+                                        EmiInputScreen(
+                                            uiState = emiState,
+                                            onSelectCategory = { emiViewModel.selectCategory(it) },
+                                            onSelectVariant = { cat, gId, v -> emiViewModel.selectVariantInGroup(cat, gId, v) },
+                                            onUpdateInput = { emiViewModel.updateInput(it) },
+                                            onSetTenureUnit = { emiViewModel.setTenureUnit(it) },
+                                            onStartDateToday = { emiViewModel.setStartDateToday() },
+                                            onStartDateSelected = { y, m, d -> emiViewModel.setStartDate(y, m, d) },
+                                            onEmiDayOfMonthChange = { emiViewModel.updateEmiDayOfMonth(it) },
+                                            onProRataToggle = { emiViewModel.toggleProRataFirstMonth(it) },
+                                            onResetRateDefault = { emiViewModel.resetRateToDefault() },
+                                            onApplyRepoScenario = { emiViewModel.applyRepoRateScenario(it) },
+                                            onSelectEmiMode = { emiViewModel.selectEmiModeFlag(it) },
+                                            onToggleMoratorium = { emiViewModel.toggleMoratorium(it) },
+                                            onCalculateClick = { navController.navigate(AppRoute.EmiResults.route) }
+                                        )
+                                    }
+                                }
+                            } else {
+                                HubScreen(
+                                    uiState = hubState,
+                                    onSearchQueryChange = { hubViewModel.updateSearchQuery(it) },
+                                    onClearSearch = { hubViewModel.clearSearch() },
+                                    onModuleClick = { mod ->
+                                        hubViewModel.recordModuleVisit(mod.id)
+                                        if (mod.route == AppRoute.EmiCalculator.route) {
+                                            navigateToTab(AppRoute.EmiCalculator.route)
+                                        } else {
+                                            navController.navigate(mod.route)
+                                        }
+                                    },
+                                    onOpenSavedLoans = { navController.navigate(AppRoute.SavedLoans.route) },
+                                    onOpenLoanGuide = { navController.navigate(AppRoute.LoanGuide.route) },
+                                    onOpenDataAndRates = { navController.navigate(AppRoute.DataAndRates.route) },
+                                    onToggleFavorite = { modId -> hubViewModel.toggleFavorite(modId) }
+                                )
+                            }
                         }
 
                         composable(AppRoute.EmiCalculator.route) {
@@ -408,7 +474,8 @@ fun LoanJBMainShell(profileViewModel: ProfileViewModel, navController: NavHostCo
                                 onReplayOnboarding = { profileViewModel.setOnboardingCompleted(false) },
                                 onSetFontScale = { profileViewModel.setFontScale(it) },
                                 onSetUiScale = { profileViewModel.setUiScale(it) },
-                                onResetDisplayScale = { profileViewModel.resetDisplayScale() }
+                                onResetDisplayScale = { profileViewModel.resetDisplayScale() },
+                                onSetUseDynamicColor = { profileViewModel.setUseDynamicColor(it) }
                             )
                         }
 

@@ -80,7 +80,8 @@ fun ProfileScreen(
     modifier: Modifier = Modifier,
     onSetFontScale: (Float) -> Unit = {},
     onSetUiScale: (Float) -> Unit = {},
-    onResetDisplayScale: () -> Unit = {}
+    onResetDisplayScale: () -> Unit = {},
+    onSetUseDynamicColor: (Boolean) -> Unit = {}
 ) {
     SettingsScreen(
         preferences = uiState.preferences,
@@ -104,6 +105,7 @@ fun ProfileScreen(
         onSetFontScale = onSetFontScale,
         onSetUiScale = onSetUiScale,
         onResetDisplayScale = onResetDisplayScale,
+        onSetUseDynamicColor = onSetUseDynamicColor,
         modifier = modifier.fillMaxSize(),
         headerContent = {
             FintechCard {

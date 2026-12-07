@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -22,6 +23,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -87,6 +90,10 @@ fun YearlyScheduleTab(result: CalculationResult, currency: CurrencyCode, modifie
         }
 
         itemsIndexed(result.yearlySummaries, key = { _, ys -> ys.yearIndex }) { idx, ys ->
+            val rowDesc = "${ys.label}: " +
+                "${CurrencyFormatter.format(ys.principalPaid, currency)}, " +
+                "${CurrencyFormatter.format(ys.interestPaid, currency)}, " +
+                CurrencyFormatter.format(ys.endingBalance, currency)
             Surface(
                 color = if (idx % 2 == 1) {
                     MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
@@ -96,6 +103,10 @@ fun YearlyScheduleTab(result: CalculationResult, currency: CurrencyCode, modifie
                 border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier = Modifier
                     .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .semantics(mergeDescendants = true) {
+                        contentDescription = rowDesc
+                    }
                     .testTag("yearly_row_${ys.yearIndex}")
             ) {
                 Row(

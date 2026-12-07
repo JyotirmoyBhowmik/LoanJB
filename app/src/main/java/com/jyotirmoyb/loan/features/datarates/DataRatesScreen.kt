@@ -89,6 +89,9 @@ fun DataRatesScreen(
     onApplyPendingBundle: (Set<String>, Set<String>, Boolean) -> Unit = { _, _, _ -> },
     onDismissBundlePreview: () -> Unit = {},
     onUndoLastImport: () -> Unit = {},
+    onToggleNeedsReviewFilter: () -> Unit = {},
+    generateAiUpdateBrief: suspend () -> String = { "" },
+    onDismissImportReport: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -100,6 +103,7 @@ fun DataRatesScreen(
     val emptyFileMsg = stringResource(R.string.bundle_file_empty)
     val readErrorMsg = stringResource(R.string.bundle_file_read_error)
     val exportErrorMsg = stringResource(R.string.bundle_export_error)
+    val shortPromptCopiedMsg = stringResource(R.string.short_prompt_copied)
 
     val importLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
@@ -320,6 +324,30 @@ fun DataRatesScreen(
             }
 
             item {
+                AiUpdateBriefCard(
+                    reviewDueCount = uiState.reviewDueCount,
+                    onCreateBrief = {
+                        scope.launch {
+                            val brief = generateAiUpdateBrief()
+                            if (brief.isNotBlank()) {
+                                shareTextOrSaveMarkdown(context, brief, "LoanJB_Data_Update_Brief.md")
+                            }
+                        }
+                    },
+                    onCopyShortPrompt = {
+                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+                        clipboard?.setPrimaryClip(
+                            android.content.ClipData.newPlainText(
+                                "LoanJB AI Update Prompt",
+                                com.jyotirmoyb.loan.data.remote.DataUpdateBriefGenerator.SHORT_AI_UPDATE_PROMPT
+                            )
+                        )
+                        onShowMessage(shortPromptCopiedMsg)
+                    }
+                )
+            }
+
+            item {
                 MarketApiProvidersSettingsCard(
                     uiState = uiState,
                     onSetMarketStaleHours = onSetMarketStaleHours,
@@ -331,6 +359,7 @@ fun DataRatesScreen(
 
             item {
                 val allLabel = stringResource(R.string.all_items_count, uiState.items.size)
+                val needsReviewLabel = stringResource(R.string.data_rates_filter_needs_review, uiState.reviewDueCount)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -338,10 +367,19 @@ fun DataRatesScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     FilterChip(
-                        selected = uiState.selectedCategory == null,
-                        onClick = { onSelectCategory(null) },
+                        selected = uiState.selectedCategory == null && !uiState.filterNeedsReviewOnly,
+                        onClick = {
+                            if (uiState.filterNeedsReviewOnly) onToggleNeedsReviewFilter()
+                            onSelectCategory(null)
+                        },
                         label = { Text(allLabel) },
                         modifier = Modifier.testTag("data_rates_cat_all")
+                    )
+                    FilterChip(
+                        selected = uiState.filterNeedsReviewOnly,
+                        onClick = onToggleNeedsReviewFilter,
+                        label = { Text(needsReviewLabel) },
+                        modifier = Modifier.testTag("data_rates_filter_needs_review")
                     )
                     ConfigCategory.entries.forEach { cat ->
                         val count = uiState.items.count { it.category == cat }
@@ -389,6 +427,16 @@ fun DataRatesScreen(
         )
     }
 
+    uiState.lastImportReport?.let { report ->
+        ImportChangeReportDialog(
+            report = report,
+            onShare = { details ->
+                shareTextOrSaveMarkdown(context, details, "loanjb-import-report.txt")
+            },
+            onDismiss = onDismissImportReport
+        )
+    }
+
     editingItem?.let { target ->
         EditConfigValueDialog(
             item = target,
@@ -415,6 +463,35 @@ fun DataRatesScreen(
                 editingApiSlot = null
             }
         )
+    }
+}
+
+private fun shareTextOrSaveMarkdown(context: Context, text: String, fileName: String) {
+    runCatching {
+        val dir = java.io.File(context.cacheDir, "exports").apply { mkdirs() }
+        val file = java.io.File(dir, fileName).apply { writeText(text, Charsets.UTF_8) }
+        val uri = androidx.core.content.FileProvider.getUriForFile(
+            context,
+            "${context.packageName}.fileprovider",
+            file
+        )
+        val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+            type = "text/markdown"
+            putExtra(android.content.Intent.EXTRA_SUBJECT, fileName)
+            putExtra(android.content.Intent.EXTRA_TEXT, text)
+            putExtra(android.content.Intent.EXTRA_STREAM, uri)
+            addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        context.startActivity(android.content.Intent.createChooser(intent, fileName))
+    }.onFailure {
+        runCatching {
+            val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(android.content.Intent.EXTRA_SUBJECT, fileName)
+                putExtra(android.content.Intent.EXTRA_TEXT, text)
+            }
+            context.startActivity(android.content.Intent.createChooser(intent, fileName))
+        }
     }
 }
 

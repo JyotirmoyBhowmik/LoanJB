@@ -50,11 +50,20 @@ internal fun UpdateBundlePreviewDialog(
     var applyConfirmedUnchanged by remember(preview) {
         mutableStateOf(preview.confirmedUnchangedCount > 0)
     }
+    var confirmedLargeChangeKeys by remember(preview) {
+        mutableStateOf(emptySet<String>())
+    }
+
+    val selectedLargeKeys = remember(preview, selectedItemKeys) {
+        preview.itemChanges.filter { it.isLargeChange && selectedItemKeys.contains(it.key) }.map { it.key }.toSet()
+    }
+    val allSelectedLargeConfirmed = selectedLargeKeys.all { confirmedLargeChangeKeys.contains(it) }
 
     val totalSelectable = preview.itemChanges.size + preview.tableChanges.size
     val totalSelected = selectedItemKeys.size + selectedTableIds.size
     val allSelected = totalSelected == totalSelectable
-    val canApply = totalSelected > 0 || (applyConfirmedUnchanged && preview.confirmedUnchangedCount > 0)
+    val canApply = (totalSelected > 0 || (applyConfirmedUnchanged && preview.confirmedUnchangedCount > 0)) &&
+        allSelectedLargeConfirmed
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -121,6 +130,7 @@ internal fun UpdateBundlePreviewDialog(
                     }
                     items(preview.itemChanges, key = { it.key }) { change ->
                         val checked = selectedItemKeys.contains(change.key)
+                        val largeConfirmed = confirmedLargeChangeKeys.contains(change.key)
                         Surface(
                             color = MaterialTheme.colorScheme.surfaceContainerLow,
                             shape = RoundedCornerShape(10.dp),
@@ -168,6 +178,48 @@ internal fun UpdateBundlePreviewDialog(
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
+                                    if (change.isLargeChange) {
+                                        Surface(
+                                            color = MaterialTheme.colorScheme.errorContainer,
+                                            shape = RoundedCornerShape(6.dp),
+                                            modifier = Modifier
+                                                .padding(top = 2.dp)
+                                                .testTag("bundle_large_change_chip_${change.key}")
+                                        ) {
+                                            Text(
+                                                text = change.plausibilityWarning
+                                                    ?: stringResource(R.string.bundle_large_change_chip),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.onErrorContainer,
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                            )
+                                        }
+                                        if (checked) {
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                Checkbox(
+                                                    checked = largeConfirmed,
+                                                    onCheckedChange = { isConf ->
+                                                        confirmedLargeChangeKeys = if (isConf) {
+                                                            confirmedLargeChangeKeys + change.key
+                                                        } else {
+                                                            confirmedLargeChangeKeys - change.key
+                                                        }
+                                                    },
+                                                    modifier = Modifier.testTag("bundle_confirm_large_${change.key}")
+                                                )
+                                                Text(
+                                                    text = stringResource(R.string.bundle_large_change_confirm_label),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontWeight = FontWeight.SemiBold,
+                                                    color = MaterialTheme.colorScheme.error
+                                                )
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }

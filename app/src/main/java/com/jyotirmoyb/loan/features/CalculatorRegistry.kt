@@ -182,6 +182,35 @@ object CalculatorRegistry {
             route = AppRoute.BankStaffLoan.route,
             enabled = true
         ),
+        CalculatorModule(
+            id = "prepay_vs_sip",
+            section = CalculatorSection.LOANS_EMI,
+            title = "Prepay vs SIP",
+            subtitle = "Interest saved vs post-tax SIP",
+            badgeText = "SIP",
+            icon = "part_payment",
+            route = AppRoute.PrepayVsSip.route,
+            enabled = true
+        ),
+        CalculatorModule(
+            id = "rent_vs_buy",
+            section = CalculatorSection.LOANS_EMI,
+            title = "Rent vs Buy",
+            subtitle = "Appreciation, rent & opp. cost",
+            icon = "compare",
+            route = AppRoute.RentVsBuy.route,
+            enabled = true
+        ),
+        CalculatorModule(
+            id = "home_loan_tco",
+            section = CalculatorSection.LOANS_EMI,
+            title = "Home Loan TCO",
+            subtitle = "Stamp duty, GST & lifecycle cost",
+            badgeText = "TCO",
+            icon = "emi",
+            route = AppRoute.HomeLoanTco.route,
+            enabled = true
+        ),
 
         // 3. BANK DEPOSITS (DEPOSITS) — Fully Active!
         CalculatorModule(

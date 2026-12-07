@@ -34,7 +34,13 @@ data class UserPreferences(
     val marketStaleHours: Int = 24,
     val staleDataThresholdDays: Int = 90,
     val fontScale: Float = DEFAULT_FONT_SCALE,
-    val uiScale: Float = DEFAULT_UI_SCALE
+    val uiScale: Float = DEFAULT_UI_SCALE,
+    val useDynamicColor: Boolean = false,
+    val favoriteModuleIds: Set<String> = emptySet(),
+    val recentModuleIds: List<String> = emptyList(),
+    val lastVisitedModuleId: String = "",
+    val savedCalcCountForReview: Int = 0,
+    val lastInAppReviewPromptMillis: Long = 0L
 ) {
     companion object {
         const val MIN_FONT_SCALE = 0.70f
@@ -43,6 +49,7 @@ data class UserPreferences(
         const val MIN_UI_SCALE = 0.70f
         const val MAX_UI_SCALE = 1.20f
         const val DEFAULT_UI_SCALE = 0.90f
+        const val MAX_RECENT_MODULES = 6
     }
 }
 
@@ -65,6 +72,12 @@ class UserPreferencesRepository(private val context: Context) {
         val STALE_DATA_THRESHOLD_DAYS = intPreferencesKey("stale_data_threshold_days")
         val FONT_SCALE = floatPreferencesKey("font_scale")
         val UI_SCALE = floatPreferencesKey("ui_scale")
+        val USE_DYNAMIC_COLOR = booleanPreferencesKey("use_dynamic_color")
+        val FAVORITE_MODULES = stringPreferencesKey("favorite_module_ids")
+        val RECENT_MODULES = stringPreferencesKey("recent_module_ids")
+        val LAST_VISITED_MODULE = stringPreferencesKey("last_visited_module_id")
+        val SAVED_CALC_COUNT_REVIEW = intPreferencesKey("saved_calc_count_for_review")
+        val LAST_REVIEW_PROMPT_MILLIS = androidx.datastore.preferences.core.longPreferencesKey("last_in_app_review_prompt_millis")
     }
 
     val preferencesFlow: Flow<UserPreferences> = context.userPrefsDataStore.data
@@ -95,6 +108,21 @@ class UserPreferencesRepository(private val context: Context) {
                 .coerceIn(UserPreferences.MIN_FONT_SCALE, UserPreferences.MAX_FONT_SCALE)
             val uiScale = (prefs[Keys.UI_SCALE] ?: UserPreferences.DEFAULT_UI_SCALE)
                 .coerceIn(UserPreferences.MIN_UI_SCALE, UserPreferences.MAX_UI_SCALE)
+            val useDynamicColor = prefs[Keys.USE_DYNAMIC_COLOR] ?: false
+            val favorites = prefs[Keys.FAVORITE_MODULES]
+                ?.split(",")
+                ?.map { it.trim() }
+                ?.filter { it.isNotEmpty() }
+                ?.toSet()
+                .orEmpty()
+            val recents = prefs[Keys.RECENT_MODULES]
+                ?.split(",")
+                ?.map { it.trim() }
+                ?.filter { it.isNotEmpty() }
+                .orEmpty()
+            val lastVisited = prefs[Keys.LAST_VISITED_MODULE]?.trim().orEmpty()
+            val savedCalcCount = prefs[Keys.SAVED_CALC_COUNT_REVIEW] ?: 0
+            val lastReviewMillis = prefs[Keys.LAST_REVIEW_PROMPT_MILLIS] ?: 0L
             UserPreferences(
                 region = region,
                 currency = currency,
@@ -111,7 +139,13 @@ class UserPreferencesRepository(private val context: Context) {
                 marketStaleHours = staleHours,
                 staleDataThresholdDays = staleDays,
                 fontScale = fontScale,
-                uiScale = uiScale
+                uiScale = uiScale,
+                useDynamicColor = useDynamicColor,
+                favoriteModuleIds = favorites,
+                recentModuleIds = recents,
+                lastVisitedModuleId = lastVisited,
+                savedCalcCountForReview = savedCalcCount,
+                lastInAppReviewPromptMillis = lastReviewMillis
             )
         }
 
@@ -195,6 +229,62 @@ class UserPreferencesRepository(private val context: Context) {
         context.userPrefsDataStore.edit {
             it[Keys.FONT_SCALE] = UserPreferences.DEFAULT_FONT_SCALE
             it[Keys.UI_SCALE] = UserPreferences.DEFAULT_UI_SCALE
+        }
+    }
+
+    suspend fun setUseDynamicColor(enabled: Boolean) {
+        context.userPrefsDataStore.edit { it[Keys.USE_DYNAMIC_COLOR] = enabled }
+    }
+
+    suspend fun toggleFavoriteModule(moduleId: String) {
+        val clean = moduleId.trim()
+        if (clean.isEmpty()) return
+        context.userPrefsDataStore.edit { prefs ->
+            val current = prefs[Keys.FAVORITE_MODULES]
+                ?.split(",")
+                ?.map { it.trim() }
+                ?.filter { it.isNotEmpty() }
+                ?.toMutableSet()
+                ?: mutableSetOf()
+            if (current.contains(clean)) {
+                current.remove(clean)
+            } else {
+                current.add(clean)
+            }
+            prefs[Keys.FAVORITE_MODULES] = current.joinToString(",")
+        }
+    }
+
+    suspend fun recordModuleVisit(moduleId: String) {
+        val clean = moduleId.trim()
+        if (clean.isEmpty()) return
+        context.userPrefsDataStore.edit { prefs ->
+            val current = prefs[Keys.RECENT_MODULES]
+                ?.split(",")
+                ?.map { it.trim() }
+                ?.filter { it.isNotEmpty() && it != clean }
+                .orEmpty()
+            val updated = (listOf(clean) + current).take(UserPreferences.MAX_RECENT_MODULES)
+            prefs[Keys.RECENT_MODULES] = updated.joinToString(",")
+            prefs[Keys.LAST_VISITED_MODULE] = clean
+        }
+    }
+
+    suspend fun incrementSavedCalcAndRecordReviewState(nowMillis: Long, markPrompted: Boolean): Int {
+        var newCount = 0
+        context.userPrefsDataStore.edit { prefs ->
+            newCount = (prefs[Keys.SAVED_CALC_COUNT_REVIEW] ?: 0) + 1
+            prefs[Keys.SAVED_CALC_COUNT_REVIEW] = newCount
+            if (markPrompted) {
+                prefs[Keys.LAST_REVIEW_PROMPT_MILLIS] = nowMillis
+            }
+        }
+        return newCount
+    }
+
+    suspend fun markInAppReviewPrompted(nowMillis: Long) {
+        context.userPrefsDataStore.edit { prefs ->
+            prefs[Keys.LAST_REVIEW_PROMPT_MILLIS] = nowMillis
         }
     }
 

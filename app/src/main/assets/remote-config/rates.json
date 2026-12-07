@@ -13,8 +13,9 @@
       "effectiveFrom": "2026-12-04",
       "asOf": "2026-12-04",
       "sourceName": "Reserve Bank of India (MPC Dec 2026)",
-      "sourceUrl": "https://www.rbi.org.in",
-      "lastVerified": "2026-12-07"
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2026-12-14"
     },
     {
       "key": "market.rbi_sdf_rate",
@@ -26,8 +27,9 @@
       "effectiveFrom": "2026-12-04",
       "asOf": "2026-12-04",
       "sourceName": "Reserve Bank of India (MPC Dec 2026)",
-      "sourceUrl": "https://www.rbi.org.in",
-      "lastVerified": "2026-12-07"
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2026-12-14"
     },
     {
       "key": "market.rbi_msf_rate",
@@ -39,8 +41,9 @@
       "effectiveFrom": "2026-12-04",
       "asOf": "2026-12-04",
       "sourceName": "Reserve Bank of India (MPC Dec 2026)",
-      "sourceUrl": "https://www.rbi.org.in",
-      "lastVerified": "2026-12-07"
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2026-12-14"
     },
     {
       "key": "market.rbi_crr",
@@ -52,8 +55,9 @@
       "effectiveFrom": "2025-11-29",
       "asOf": "2026-12-04",
       "sourceName": "Reserve Bank of India",
-      "sourceUrl": "https://www.rbi.org.in",
-      "lastVerified": "2026-12-07"
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2026-12-14"
     },
     {
       "key": "market.gsec_10y_yield",
@@ -65,8 +69,9 @@
       "effectiveFrom": "2026-12-04",
       "asOf": "2026-12-07",
       "sourceName": "FBIL / RBI 10Y G-Sec Benchmark",
-      "sourceUrl": "https://www.rbi.org.in",
-      "lastVerified": "2026-12-07"
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2026-12-14"
     },
     {
       "key": "market.gold_24k_10g",
@@ -78,8 +83,9 @@
       "effectiveFrom": "2026-12-07",
       "asOf": "2026-12-07",
       "sourceName": "IBJA Reference Bullion",
-      "sourceUrl": "https://ibjarates.com",
-      "lastVerified": "2026-12-07"
+      "sourceUrl": "https://ibjarates.com/index.php",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2026-12-14"
     },
     {
       "key": "market.gold_22k_10g",
@@ -91,8 +97,9 @@
       "effectiveFrom": "2026-12-07",
       "asOf": "2026-12-07",
       "sourceName": "IBJA Reference Bullion",
-      "sourceUrl": "https://ibjarates.com",
-      "lastVerified": "2026-12-07"
+      "sourceUrl": "https://ibjarates.com/index.php",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2026-12-14"
     },
     {
       "key": "market.silver_1kg",
@@ -104,8 +111,9 @@
       "effectiveFrom": "2026-12-07",
       "asOf": "2026-12-07",
       "sourceName": "IBJA Reference Bullion",
-      "sourceUrl": "https://ibjarates.com",
-      "lastVerified": "2026-12-07"
+      "sourceUrl": "https://ibjarates.com/index.php",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2026-12-14"
     },
     {
       "key": "market.usd_inr",
@@ -117,8 +125,9 @@
       "effectiveFrom": "2026-12-07",
       "asOf": "2026-12-07",
       "sourceName": "FBIL / RBI Reference",
-      "sourceUrl": "https://www.fbil.org.in",
-      "lastVerified": "2026-12-07"
+      "sourceUrl": "https://www.fbil.org.in/official-rates",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2026-12-14"
     },
     {
       "key": "market.sensex",
@@ -130,8 +139,9 @@
       "effectiveFrom": "2026-12-04",
       "asOf": "2026-12-07",
       "sourceName": "BSE India Reference",
-      "sourceUrl": "https://www.bseindia.com",
-      "lastVerified": "2026-12-07"
+      "sourceUrl": "https://www.bseindia.com/sensex/code/16/",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2026-12-14"
     },
     {
       "key": "market.nifty_50",
@@ -143,8 +153,9 @@
       "effectiveFrom": "2026-12-04",
       "asOf": "2026-12-07",
       "sourceName": "NSE India Reference",
-      "sourceUrl": "https://www.nseindia.com",
-      "lastVerified": "2026-12-07"
+      "sourceUrl": "https://www.nseindia.com/market-data/live-equity-market",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2026-12-14"
     },
     {
       "key": "market.cpi_inflation",
@@ -156,8 +167,9 @@
       "effectiveFrom": "2026-11-12",
       "asOf": "2026-11-12",
       "sourceName": "MoSPI / RBI CPI Release",
-      "sourceUrl": "https://www.rbi.org.in",
-      "lastVerified": "2026-12-07"
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2026-12-14"
     },
     {
       "key": "loan.home.eblr_spread",
@@ -168,8 +180,9 @@
       "effectiveFrom": "2026-12-04",
       "asOf": "2026-12-07",
       "sourceName": "Major Indian Banks (SBI/HDFC/ICICI)",
-      "sourceUrl": "https://sbi.co.in",
-      "lastVerified": "2026-12-07"
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.home.rate_min",
@@ -180,8 +193,9 @@
       "effectiveFrom": "2026-12-04",
       "asOf": "2026-12-07",
       "sourceName": "Indian PSU & Private Banks",
-      "sourceUrl": "https://sbi.co.in",
-      "lastVerified": "2026-12-07"
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.home.rate_max",
@@ -192,8 +206,9 @@
       "effectiveFrom": "2026-12-04",
       "asOf": "2026-12-07",
       "sourceName": "Indian PSU & Private Banks",
-      "sourceUrl": "https://sbi.co.in",
-      "lastVerified": "2026-12-07"
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.home.fixed_min",
@@ -204,8 +219,9 @@
       "effectiveFrom": "2026-12-04",
       "asOf": "2026-12-07",
       "sourceName": "Indian Banks Fixed Slab",
-      "sourceUrl": "https://www.hdfcbank.com",
-      "lastVerified": "2026-12-07"
+      "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.home.fixed_max",
@@ -215,9 +231,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Banks Fixed Slab (Seed)",
-      "sourceUrl": "https://www.hdfcbank.com",
+      "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.home.ltv_cap",
@@ -227,9 +244,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "RBI Master Direction (Seed)",
-      "sourceUrl": "https://www.rbi.org.in",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.personal.rate_min",
@@ -239,9 +257,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Commercial Banks (Seed)",
-      "sourceUrl": "https://www.hdfcbank.com",
+      "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.personal.rate_max",
@@ -251,9 +270,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Commercial Banks (Seed)",
-      "sourceUrl": "https://www.hdfcbank.com",
+      "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.vehicle.car_min",
@@ -263,9 +283,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "SBI / HDFC Auto Loan (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.vehicle.car_max",
@@ -275,9 +296,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "SBI / HDFC Auto Loan (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.vehicle.ev_min",
@@ -287,9 +309,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "SBI Green Car Loan (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.vehicle.twowheeler_max",
@@ -299,9 +322,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Banks & NBFCs (Seed)",
-      "sourceUrl": "https://www.hdfcbank.com",
+      "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.vehicle.ltv_cap",
@@ -311,9 +335,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Auto Finance Standard (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.education.india_min",
@@ -323,9 +348,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "IBA Model Education Scheme (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.education.abroad_max",
@@ -335,9 +361,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Banks Study Abroad (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.gold.rate_min",
@@ -347,9 +374,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "SBI / PSU Gold Loan (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.gold.rate_max",
@@ -359,9 +387,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Banks & Gold NBFCs (Seed)",
-      "sourceUrl": "https://www.rbi.org.in",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.gold.ltv_cap",
@@ -371,9 +400,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "RBI Gold Collateral Norm (Seed)",
-      "sourceUrl": "https://www.rbi.org.in",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.gold.auction_risk_ltv",
@@ -383,9 +413,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "LoanJB Risk Buffer (Seed)",
-      "sourceUrl": "https://www.rbi.org.in",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.lap.rate_min",
@@ -395,9 +426,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Banks LAP (Seed)",
-      "sourceUrl": "https://www.hdfcbank.com",
+      "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.lap.rate_max",
@@ -407,9 +439,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Banks LAP (Seed)",
-      "sourceUrl": "https://www.hdfcbank.com",
+      "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.lap.ltv_cap",
@@ -419,9 +452,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Banks LAP Norm (Seed)",
-      "sourceUrl": "https://www.hdfcbank.com",
+      "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.securities.rate_min",
@@ -431,9 +465,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Banks LAS / Overdraft (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.securities.rate_max",
@@ -443,9 +478,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Banks LAS (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.securities.ltv_cap",
@@ -455,9 +491,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "RBI Loan Against Shares Cap (Seed)",
-      "sourceUrl": "https://www.rbi.org.in",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.business.rate_min",
@@ -467,9 +504,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian MSME / Mudra Banks (Seed)",
-      "sourceUrl": "https://www.mudra.org.in",
+      "sourceUrl": "https://www.mudra.org.in/Offerings",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.business.rate_max",
@@ -479,9 +517,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian MSME / NBFCs (Seed)",
-      "sourceUrl": "https://www.mudra.org.in",
+      "sourceUrl": "https://www.mudra.org.in/Offerings",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.cc_emi.rate_min",
@@ -491,9 +530,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Card Issuers (Seed)",
-      "sourceUrl": "https://www.hdfcbank.com",
+      "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.cc_emi.rate_max",
@@ -503,9 +543,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Card Issuers (Seed)",
-      "sourceUrl": "https://www.hdfcbank.com",
+      "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.bank_staff.housing",
@@ -515,9 +556,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "IBA / PSU Staff Scheme (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.bank_staff.vehicle",
@@ -527,9 +569,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "IBA / PSU Staff Scheme (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.bank_staff.personal",
@@ -539,9 +582,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "IBA / PSU Staff Scheme (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "deposit.fd.general_1y_5y",
@@ -551,9 +595,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Major Indian Banks FD Card (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "deposit.fd.senior_bonus",
@@ -563,9 +608,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Major Indian Banks FD Card (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "deposit.rd.general",
@@ -575,9 +621,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Major Indian Banks RD Card (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.foir.low_income_percent",
@@ -587,9 +634,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Retail Banking Norm (Seed)",
-      "sourceUrl": "https://www.rbi.org.in",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.foir.mid_income_percent",
@@ -599,9 +647,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Retail Banking Norm (Seed)",
-      "sourceUrl": "https://www.rbi.org.in",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.foir.high_income_percent",
@@ -611,9 +660,10 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Retail Banking Norm (Seed)",
-      "sourceUrl": "https://www.rbi.org.in",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.foir.low_income_threshold",
@@ -623,9 +673,10 @@
       "unit": "INR/mo",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Retail Banking Norm (Seed)",
-      "sourceUrl": "https://www.rbi.org.in",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.foir.high_income_threshold",
@@ -635,9 +686,10 @@
       "unit": "INR/mo",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Indian Retail Banking Norm (Seed)",
-      "sourceUrl": "https://www.rbi.org.in",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.bank_staff.education",
@@ -647,9 +699,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "IBA / PSU Staff Scheme (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.bank_staff.housing_default_amount",
@@ -659,9 +712,10 @@
       "unit": "INR",
       "effectiveFrom": "2026-04-01",
       "sourceName": "IBA / PSU Staff Template (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.bank_staff.vehicle_default_amount",
@@ -671,9 +725,10 @@
       "unit": "INR",
       "effectiveFrom": "2026-04-01",
       "sourceName": "IBA / PSU Staff Template (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.bank_staff.personal_default_amount",
@@ -683,9 +738,10 @@
       "unit": "INR",
       "effectiveFrom": "2026-04-01",
       "sourceName": "IBA / PSU Staff Template (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.bank_staff.education_default_amount",
@@ -695,9 +751,10 @@
       "unit": "INR",
       "effectiveFrom": "2026-04-01",
       "sourceName": "IBA / PSU Staff Template (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.bank_staff.housing_max_tenure",
@@ -707,9 +764,10 @@
       "unit": "months",
       "effectiveFrom": "2026-04-01",
       "sourceName": "IBA / PSU Staff Template (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.bank_staff.vehicle_max_tenure",
@@ -719,9 +777,10 @@
       "unit": "months",
       "effectiveFrom": "2026-04-01",
       "sourceName": "IBA / PSU Staff Template (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.bank_staff.personal_max_tenure",
@@ -731,9 +790,10 @@
       "unit": "months",
       "effectiveFrom": "2026-04-01",
       "sourceName": "IBA / PSU Staff Template (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "loan.bank_staff.education_max_tenure",
@@ -743,9 +803,10 @@
       "unit": "months",
       "effectiveFrom": "2026-04-01",
       "sourceName": "IBA / PSU Staff Template (Seed)",
-      "sourceUrl": "https://sbi.co.in",
+      "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "deposit.debt_fund.expected_return",
@@ -755,9 +816,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "AMFI Debt Category Reference (Seed)",
-      "sourceUrl": "https://www.amfiindia.com",
+      "sourceUrl": "https://www.amfiindia.com/research-information/other-data",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     },
     {
       "key": "mf.equity.expected_return",
@@ -767,9 +829,10 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Historical Nifty / Equity Reference (Seed)",
-      "sourceUrl": "https://www.amfiindia.com",
+      "sourceUrl": "https://www.amfiindia.com/research-information/other-data",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2026-12-14"
     },
     {
       "key": "mf.inflation.default_rate",
@@ -779,17 +842,226 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "RBI CPI Target Band Reference (Seed)",
-      "sourceUrl": "https://www.rbi.org.in",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2026-12-14"
+    },
+    {
+      "key": "tco.stamp_duty.maharashtra",
+      "label": "Maharashtra Stamp Duty Rate",
+      "category": "LOAN_RATES",
+      "value": 6.0,
+      "unit": "%",
+      "effectiveFrom": "2026-04-01",
+      "sourceName": "Maharashtra IGR Stamp Duty Schedule (Seed)",
+      "sourceUrl": "https://igrmaharashtra.gov.in/Home",
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
+    },
+    {
+      "key": "tco.registration.maharashtra",
+      "label": "Maharashtra Registration Fee Rate",
+      "category": "LOAN_RATES",
+      "value": 1.0,
+      "unit": "%",
+      "effectiveFrom": "2026-04-01",
+      "sourceName": "Maharashtra IGR Registration Schedule (Seed)",
+      "sourceUrl": "https://igrmaharashtra.gov.in/Home",
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
+    },
+    {
+      "key": "tco.stamp_duty.karnataka",
+      "label": "Karnataka Stamp Duty Rate",
+      "category": "LOAN_RATES",
+      "value": 5.0,
+      "unit": "%",
+      "effectiveFrom": "2026-04-01",
+      "sourceName": "Karnataka IGR Stamp Duty Schedule (Seed)",
+      "sourceUrl": "https://igr.karnataka.gov.in/english",
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
+    },
+    {
+      "key": "tco.registration.karnataka",
+      "label": "Karnataka Registration Fee Rate",
+      "category": "LOAN_RATES",
+      "value": 1.0,
+      "unit": "%",
+      "effectiveFrom": "2026-04-01",
+      "sourceName": "Karnataka IGR Registration Schedule (Seed)",
+      "sourceUrl": "https://igr.karnataka.gov.in/english",
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
+    },
+    {
+      "key": "tco.stamp_duty.delhi",
+      "label": "Delhi (NCT) Stamp Duty Rate",
+      "category": "LOAN_RATES",
+      "value": 6.0,
+      "unit": "%",
+      "effectiveFrom": "2026-04-01",
+      "sourceName": "Delhi (NCT) IGR Stamp Duty Schedule (Seed)",
+      "sourceUrl": "https://revenue.delhi.gov.in/revenue/stamp-duty",
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
+    },
+    {
+      "key": "tco.registration.delhi",
+      "label": "Delhi (NCT) Registration Fee Rate",
+      "category": "LOAN_RATES",
+      "value": 1.0,
+      "unit": "%",
+      "effectiveFrom": "2026-04-01",
+      "sourceName": "Delhi (NCT) IGR Registration Schedule (Seed)",
+      "sourceUrl": "https://revenue.delhi.gov.in/revenue/stamp-duty",
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
+    },
+    {
+      "key": "tco.stamp_duty.tamil_nadu",
+      "label": "Tamil Nadu Stamp Duty Rate",
+      "category": "LOAN_RATES",
+      "value": 7.0,
+      "unit": "%",
+      "effectiveFrom": "2026-04-01",
+      "sourceName": "Tamil Nadu IGR Stamp Duty Schedule (Seed)",
+      "sourceUrl": "https://tnreginet.gov.in/portal/",
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
+    },
+    {
+      "key": "tco.registration.tamil_nadu",
+      "label": "Tamil Nadu Registration Fee Rate",
+      "category": "LOAN_RATES",
+      "value": 4.0,
+      "unit": "%",
+      "effectiveFrom": "2026-04-01",
+      "sourceName": "Tamil Nadu IGR Registration Schedule (Seed)",
+      "sourceUrl": "https://tnreginet.gov.in/portal/",
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
+    },
+    {
+      "key": "tco.stamp_duty.uttar_pradesh",
+      "label": "Uttar Pradesh Stamp Duty Rate",
+      "category": "LOAN_RATES",
+      "value": 7.0,
+      "unit": "%",
+      "effectiveFrom": "2026-04-01",
+      "sourceName": "Uttar Pradesh IGR Stamp Duty Schedule (Seed)",
+      "sourceUrl": "https://igrsup.gov.in/igrsup/defaultAction.action",
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
+    },
+    {
+      "key": "tco.registration.uttar_pradesh",
+      "label": "Uttar Pradesh Registration Fee Rate",
+      "category": "LOAN_RATES",
+      "value": 1.0,
+      "unit": "%",
+      "effectiveFrom": "2026-04-01",
+      "sourceName": "Uttar Pradesh IGR Registration Schedule (Seed)",
+      "sourceUrl": "https://igrsup.gov.in/igrsup/defaultAction.action",
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
+    },
+    {
+      "key": "tco.stamp_duty.west_bengal",
+      "label": "West Bengal Stamp Duty Rate",
+      "category": "LOAN_RATES",
+      "value": 6.0,
+      "unit": "%",
+      "effectiveFrom": "2026-04-01",
+      "sourceName": "West Bengal IGR Stamp Duty Schedule (Seed)",
+      "sourceUrl": "https://wbregistration.gov.in/(S(0))/index.aspx",
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
+    },
+    {
+      "key": "tco.registration.west_bengal",
+      "label": "West Bengal Registration Fee Rate",
+      "category": "LOAN_RATES",
+      "value": 1.0,
+      "unit": "%",
+      "effectiveFrom": "2026-04-01",
+      "sourceName": "West Bengal IGR Registration Schedule (Seed)",
+      "sourceUrl": "https://wbregistration.gov.in/(S(0))/index.aspx",
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
+    },
+    {
+      "key": "tco.stamp_duty.telangana",
+      "label": "Telangana Stamp Duty Rate",
+      "category": "LOAN_RATES",
+      "value": 4.0,
+      "unit": "%",
+      "effectiveFrom": "2026-04-01",
+      "sourceName": "Telangana IGR Stamp Duty Schedule (Seed)",
+      "sourceUrl": "https://registration.telangana.gov.in/stampDuty.htm",
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
+    },
+    {
+      "key": "tco.registration.telangana",
+      "label": "Telangana Registration Fee Rate",
+      "category": "LOAN_RATES",
+      "value": 0.5,
+      "unit": "%",
+      "effectiveFrom": "2026-04-01",
+      "sourceName": "Telangana IGR Registration Schedule (Seed)",
+      "sourceUrl": "https://registration.telangana.gov.in/stampDuty.htm",
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
+    },
+    {
+      "key": "tco.stamp_duty.gujarat",
+      "label": "Gujarat Stamp Duty Rate",
+      "category": "LOAN_RATES",
+      "value": 4.9,
+      "unit": "%",
+      "effectiveFrom": "2026-04-01",
+      "sourceName": "Gujarat IGR Stamp Duty Schedule (Seed)",
+      "sourceUrl": "https://garvi.gujarat.gov.in/garvi.htm",
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
+    },
+    {
+      "key": "tco.registration.gujarat",
+      "label": "Gujarat Registration Fee Rate",
+      "category": "LOAN_RATES",
+      "value": 1.0,
+      "unit": "%",
+      "effectiveFrom": "2026-04-01",
+      "sourceName": "Gujarat IGR Registration Schedule (Seed)",
+      "sourceUrl": "https://garvi.gujarat.gov.in/garvi.htm",
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-01-21"
     }
   ],
   "bankFdRates": [
     {
       "bankId": "sbi",
       "bankName": "State Bank of India (SBI)",
-      "generalRate": 6.80,
-      "seniorRate": 7.30,
+      "generalRate": 6.8,
+      "seniorRate": 7.3,
       "tenureLabel": "2–3 yrs"
     },
     {
@@ -803,21 +1075,21 @@
       "bankId": "icici",
       "bankName": "ICICI Bank",
       "generalRate": 7.25,
-      "seniorRate": 7.80,
+      "seniorRate": 7.8,
       "tenureLabel": "15–24 mos"
     },
     {
       "bankId": "axis",
       "bankName": "Axis Bank",
-      "generalRate": 7.20,
+      "generalRate": 7.2,
       "seniorRate": 7.85,
       "tenureLabel": "15–24 mos"
     },
     {
       "bankId": "kotak",
       "bankName": "Kotak Mahindra Bank",
-      "generalRate": 7.40,
-      "seniorRate": 7.90,
+      "generalRate": 7.4,
+      "seniorRate": 7.9,
       "tenureLabel": "390 days"
     },
     {

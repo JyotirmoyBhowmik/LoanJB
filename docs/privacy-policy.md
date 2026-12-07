@@ -44,5 +44,5 @@ You are in complete control of your local data:
 ## 8. Contact
 If you have questions about this Privacy Policy or privacy practices in LoanJB, contact:
 
-- **Developer / Support Email:** `TODO: replace-with-your-support-email@example.com`
+- **Developer / Support Email (Placeholder — defined in `SUPPORT_EMAIL_PLACEHOLDER` in `AboutAndLegalScreen.kt`):** `support-placeholder@loanjb.example.com`
 - **Repository Issues:** `https://github.com/jyotirmoyb/loanjb/issues` *(replace with your repository URL if forked)*

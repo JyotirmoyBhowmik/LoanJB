@@ -25,3 +25,6 @@ dependencyResolutionManagement {
 rootProject.name = "LoanJB"
 
 include(":app")
+if (providers.gradleProperty("enableMacrobenchmark").map { it.toBoolean() }.getOrElse(false)) {
+  include(":baselineprofile")
+}

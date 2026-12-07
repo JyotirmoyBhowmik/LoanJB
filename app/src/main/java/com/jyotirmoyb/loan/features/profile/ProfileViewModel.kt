@@ -123,6 +123,10 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch { repository.setThemeMode(mode) }
     }
 
+    fun setUseDynamicColor(enabled: Boolean) {
+        viewModelScope.launch { repository.setUseDynamicColor(enabled) }
+    }
+
     fun setFontScale(scale: Float) {
         val clamped = scale.coerceIn(UserPreferences.MIN_FONT_SCALE, UserPreferences.MAX_FONT_SCALE)
         liveFontScaleFlow.value = clamped

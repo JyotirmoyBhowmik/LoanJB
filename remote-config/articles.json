@@ -11,9 +11,10 @@
       "unit": "guide",
       "effectiveFrom": "2026-04-01",
       "sourceName": "LoanJB Editorial (Seed)",
-      "sourceUrl": "https://www.rbi.org.in",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/NotificationUser.aspx",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "article.reduce_tenure_vs_emi",
@@ -23,9 +24,10 @@
       "unit": "guide",
       "effectiveFrom": "2026-04-01",
       "sourceName": "LoanJB Editorial (Seed)",
-      "sourceUrl": "https://www.rbi.org.in",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=101",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     },
     {
       "key": "article.rc_hypothecation_form35",
@@ -35,9 +37,10 @@
       "unit": "guide",
       "effectiveFrom": "2026-04-01",
       "sourceName": "MoRTH Parivahan (Seed)",
-      "sourceUrl": "https://parivahan.gov.in",
+      "sourceUrl": "https://parivahan.gov.in/parivahan/en/content/vehicle-related-services",
       "asOf": "2026-12-07",
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-07",
+      "reviewBy": "2027-04-01"
     }
   ],
   "articles": [

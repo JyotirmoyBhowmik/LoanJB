@@ -379,3 +379,101 @@ internal fun EditApiKeyDialog(
         }
     )
 }
+
+@Composable
+internal fun AiUpdateBriefCard(
+    reviewDueCount: Int,
+    onCreateBrief: () -> Unit,
+    onCopyShortPrompt: () -> Unit
+) {
+    FintechCard(modifier = Modifier.testTag("data_rates_ai_brief_card")) {
+        SectionAccentHeader(
+            title = stringResource(R.string.ai_brief_card_title),
+            badge = stringResource(R.string.data_rates_filter_needs_review, reviewDueCount),
+            accentColor = TealPrimaryDark
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = stringResource(R.string.ai_brief_card_subtitle),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(Modifier.height(10.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Button(
+                onClick = onCreateBrief,
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("data_rates_create_ai_brief_btn")
+            ) {
+                Text(stringResource(R.string.create_ai_update_brief), maxLines = 1)
+            }
+            androidx.compose.material3.OutlinedButton(
+                onClick = onCopyShortPrompt,
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("data_rates_copy_short_prompt_btn")
+            ) {
+                Text(stringResource(R.string.copy_short_prompt), maxLines = 1)
+            }
+        }
+    }
+}
+
+@Composable
+internal fun ImportChangeReportDialog(
+    report: com.jyotirmoyb.loan.data.remote.ImportChangeReport,
+    onShare: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        modifier = Modifier.testTag("import_change_report_dialog"),
+        title = {
+            Text(
+                text = stringResource(R.string.import_report_title),
+                fontWeight = FontWeight.Bold
+            )
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = stringResource(
+                        R.string.import_report_summary_fmt,
+                        report.changedCount,
+                        report.confirmedUnchangedCount,
+                        report.unresolvedCount
+                    ),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = TealPrimaryDark,
+                    modifier = Modifier.testTag("import_report_summary_text")
+                )
+                Text(
+                    text = report.detailsText,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = { onShare(report.detailsText) },
+                modifier = Modifier.testTag("import_report_share_btn")
+            ) {
+                Text(stringResource(R.string.import_report_share), fontWeight = FontWeight.Bold)
+            }
+        },
+        dismissButton = {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.testTag("import_report_close_btn")
+            ) {
+                Text(stringResource(R.string.source_sheet_close))
+            }
+        }
+    )
+}

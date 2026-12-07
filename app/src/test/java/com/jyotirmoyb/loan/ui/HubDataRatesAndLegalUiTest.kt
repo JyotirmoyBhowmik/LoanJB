@@ -24,7 +24,7 @@ import org.robolectric.annotation.Config
  * - Design System Loading / Empty / Error / FinancialDisclaimerBanner states
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+@Config(sdk = [36])
 class HubDataRatesAndLegalUiTest {
 
     @get:Rule

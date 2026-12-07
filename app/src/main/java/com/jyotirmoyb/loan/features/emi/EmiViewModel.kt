@@ -460,6 +460,12 @@ class EmiViewModel(application: Application) :
             }
             val nachTag = if (autoDebitNach) " (NACH Auto-Debit)" else ""
             _snackbarMessage.value = "Saved \"${entity.nickname}\"$nachTag to Saved Loans"
+            runCatching {
+                com.jyotirmoyb.loan.util.PlayStoreIntegrationManager.onCalculationSaved(
+                    context = getApplication(),
+                    prefsRepo = AppContainer.providePreferencesRepository(getApplication())
+                )
+            }
         }
     }
 

@@ -58,6 +58,7 @@ import com.jyotirmoyb.loan.ui.theme.LoanJBTheme
 
 const val PRIVACY_POLICY_WEB_URL = "https://jyotirmoyb.github.io/loanjb/privacy-policy"
 const val TERMS_OF_USE_WEB_URL = "https://jyotirmoyb.github.io/loanjb/terms"
+const val SUPPORT_EMAIL_PLACEHOLDER = "support-placeholder@loanjb.example.com"
 
 data class DataSourceCredit(
     val id: String,
@@ -368,6 +369,14 @@ fun AboutAndLegalScreen(
                                 "and zero advertising trackers."
                         )
                         Spacer(Modifier.height(LoanJBSpacing.md))
+                        Text(
+                            text = stringResource(R.string.legal_support_contact_label, SUPPORT_EMAIL_PLACEHOLDER),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.testTag("legal_support_email_text")
+                        )
+                        Spacer(Modifier.height(4.dp))
                         Text(
                             text = stringResource(R.string.about_web_links_hint),
                             style = MaterialTheme.typography.labelSmall,

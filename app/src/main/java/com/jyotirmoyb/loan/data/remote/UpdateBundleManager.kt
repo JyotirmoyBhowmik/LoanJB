@@ -3,26 +3,22 @@ package com.jyotirmoyb.loan.data.remote
 import com.jyotirmoyb.loan.data.RemoteConfigCacheEntity
 import com.jyotirmoyb.loan.data.RemoteConfigDao
 import com.squareup.moshi.Moshi
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
-/**
- * Handles LoanJB Update Bundle preview generation, selective merge into imported cache,
- * multi-part incremental imports (PART 1/N ...), and last-5 undo history.
- */
-class UpdateBundleManager(private val remoteConfigDao: RemoteConfigDao, private val moshi: Moshi = RemoteConfigMoshi.instance) {
-    private val documentAdapter = moshi.adapter(RemoteConfigDocument::class.java).indent("  ")
-    private val historyAdapter = moshi.adapter(ImportHistoryStore::class.java)
+class UpdateBundleManager(
+    private val remoteConfigDao: RemoteConfigDao,
+    private val moshi: Moshi = RemoteConfigMoshi.instance
+) {
+    private val docAdapter = moshi.adapter(RemoteConfigDocument::class.java).indent("  ")
+    private val historyAdapter = moshi.adapter(ImportHistoryStore::class.java).indent("  ")
+    private val partRegex = Regex("(?i)\\bPART\\s*(\\d+)\\s*(?:/|of)\\s*(\\d+)\\b")
 
     fun extractImportedDocuments(caches: List<RemoteConfigCacheEntity>): Map<String, RemoteConfigDocument> {
         val map = LinkedHashMap<String, RemoteConfigDocument>()
         for (cache in caches) {
             if (!cache.fileName.startsWith(IMPORTED_PREFIX)) continue
-            if (cache.fileName == IMPORT_HISTORY_CACHE_KEY) continue
-            val targetFile = cache.fileName.removePrefix(IMPORTED_PREFIX)
+            val logicalFile = cache.fileName.removePrefix(IMPORTED_PREFIX)
             RemoteConfigValidator.parseAndValidate(cache.rawJson, moshi).getOrNull()?.let { doc ->
-                map[targetFile] = doc
+                map[logicalFile] = doc
             }
         }
         return map
@@ -31,7 +27,7 @@ class UpdateBundleManager(private val remoteConfigDao: RemoteConfigDao, private 
     fun extractOnlineDocuments(caches: List<RemoteConfigCacheEntity>): Map<String, RemoteConfigDocument> {
         val map = LinkedHashMap<String, RemoteConfigDocument>()
         for (cache in caches) {
-            if (cache.fileName.startsWith(IMPORTED_PREFIX)) continue
+            if (cache.fileName.startsWith(IMPORTED_PREFIX) || cache.fileName == IMPORT_HISTORY_CACHE_KEY) continue
             RemoteConfigValidator.parseAndValidate(cache.rawJson, moshi).getOrNull()?.let { doc ->
                 map[cache.fileName] = doc
             }
@@ -39,27 +35,28 @@ class UpdateBundleManager(private val remoteConfigDao: RemoteConfigDao, private 
         return map
     }
 
-    fun readHistoryCount(caches: List<RemoteConfigCacheEntity>): Int {
-        val raw = caches.firstOrNull { it.fileName == IMPORT_HISTORY_CACHE_KEY }?.rawJson ?: return 0
-        return runCatching { historyAdapter.fromJson(raw)?.entries?.size ?: 0 }.getOrDefault(0)
-    }
+    fun readHistoryCount(caches: List<RemoteConfigCacheEntity>): Int =
+        readHistoryStore(caches).entries.size
 
-    fun readLatestHistorySummary(caches: List<RemoteConfigCacheEntity>): String? {
-        val raw = caches.firstOrNull { it.fileName == IMPORT_HISTORY_CACHE_KEY }?.rawJson ?: return null
-        return runCatching { historyAdapter.fromJson(raw)?.entries?.lastOrNull()?.summaryLabel }.getOrNull()
+    fun readLatestHistorySummary(caches: List<RemoteConfigCacheEntity>): String? =
+        readHistoryStore(caches).entries.lastOrNull()?.summaryLabel
+
+    private fun readHistoryStore(caches: List<RemoteConfigCacheEntity>): ImportHistoryStore {
+        val raw = caches.firstOrNull { it.fileName == IMPORT_HISTORY_CACHE_KEY }?.rawJson ?: return ImportHistoryStore()
+        return runCatching { historyAdapter.fromJson(raw) }.getOrNull() ?: ImportHistoryStore()
     }
 
     fun detectPartInfo(fileName: String?, bundle: LoanJbUpdateBundle): BundlePartInfo? {
         val candidates = buildList {
             if (!fileName.isNullOrBlank()) add(fileName)
-            if (bundle.dataVersion.isNotBlank()) add(bundle.dataVersion)
+            if (bundle.generatedBy.isNotBlank()) add(bundle.generatedBy)
             addAll(bundle.notes)
         }
         for (text in candidates) {
-            val match = PART_REGEX.find(text) ?: continue
+            val match = partRegex.find(text) ?: continue
             val part = match.groupValues[1].toIntOrNull() ?: continue
             val total = match.groupValues[2].toIntOrNull() ?: continue
-            if (part in 1..total && total >= 2) {
+            if (part in 1..total && total >= 1) {
                 return BundlePartInfo(partNumber = part, totalParts = total)
             }
         }
@@ -68,161 +65,177 @@ class UpdateBundleManager(private val remoteConfigDao: RemoteConfigDao, private 
 
     fun buildPreview(
         rawJson: String,
-        fileName: String?,
+        fileName: String? = null,
         seedDocuments: Map<String, RemoteConfigDocument>,
         currentResolved: Map<String, ResolvedConfigItem>
-    ): Result<UpdateBundlePreview> {
-        val knownSeedItems = LinkedHashMap<String, RemoteConfigItem>()
-        for (doc in seedDocuments.values) {
+    ): Result<UpdateBundlePreview> = runCatching {
+        val knownItemsByKey = LinkedHashMap<String, RemoteConfigItem>()
+        for ((_, doc) in seedDocuments) {
             for (item in doc.items) {
-                knownSeedItems[item.key] = item
+                knownItemsByKey[item.key] = item
             }
         }
 
-        val validated = RemoteConfigValidator.parseAndValidateUpdateBundle(rawJson, knownSeedItems, moshi)
-        if (validated.isFailure) {
-            return Result.failure(validated.exceptionOrNull()!!)
-        }
-        val bundle = validated.getOrThrow()
-        val generatedOn = bundle.generatedOn.ifBlank { currentIsoDate() }
-        val dataVersion = bundle.dataVersion.ifBlank { "$generatedOn.1" }
-        val partInfo = detectPartInfo(fileName, bundle)
-
+        val bundle = RemoteConfigValidator.parseAndValidateUpdateBundle(rawJson, knownItemsByKey, moshi).getOrThrow()
         val itemChanges = mutableListOf<BundleItemChange>()
         val tableChanges = mutableListOf<BundleTableChange>()
 
-        fun collectItems(targetFile: String, section: UpdateBundleSection?) {
-            for (incoming in section?.items.orEmpty()) {
-                val existing = currentResolved[incoming.key]
-                val seedItem = knownSeedItems[incoming.key]
-                val oldVal = existing?.valueText ?: seedItem?.value?.formattedNumber() ?: "—"
-                val newVal = incoming.value.formattedNumber()
-                val label = existing?.label
-                    ?: incoming.label?.takeIf { it.isNotBlank() }
-                    ?: seedItem?.label?.takeIf { it.isNotBlank() }
+        fun collectSectionChanges(section: UpdateBundleSection?, targetFileName: String) {
+            if (section == null) return
+            for (incoming in section.items) {
+                val resolved = currentResolved[incoming.key]
+                val seedItem = knownItemsByKey[incoming.key]
+                val label = incoming.label?.takeIf { it.isNotBlank() }
+                    ?: resolved?.label
+                    ?: seedItem?.label
                     ?: incoming.key
+                val unit = incoming.unit.ifBlank { resolved?.unit ?: seedItem?.unit.orEmpty() }
+                val oldValText = resolved?.valueText ?: seedItem?.value?.formattedNumber() ?: "-"
+                val newValText = incoming.value.formattedNumber()
+                val oldDisplay = if (unit.isBlank()) oldValText else "$oldValText $unit"
+                val newDisplay = if (unit.isBlank()) newValText else "$newValText $unit"
+
+                val category = resolved?.category ?: ConfigCategory.fromWireName(incoming.category ?: seedItem?.category, incoming.key)
+                val oldNumeric = resolved?.numericValue ?: seedItem?.value?.numericValue
+                val newNumeric = incoming.value.numericValue
+                val plausibilityFlag = RemoteConfigValidator.checkPlausibilityChange(
+                    key = incoming.key,
+                    category = category,
+                    unit = unit,
+                    oldNumeric = oldNumeric,
+                    newNumeric = newNumeric
+                )
+
+                val enrichedIncoming = incoming.copy(
+                    label = label,
+                    category = incoming.category ?: seedItem?.category ?: category.name,
+                    unit = unit,
+                    asOf = incoming.asOf?.takeIf { it.isNotBlank() } ?: incoming.lastVerified,
+                    reviewBy = incoming.reviewBy?.takeIf { it.isNotBlank() }
+                        ?: DataSourceResolver.computeDefaultReviewBy(category, incoming.key, incoming.lastVerified)
+                )
+
                 itemChanges.add(
                     BundleItemChange(
                         key = incoming.key,
                         label = label,
-                        fileName = targetFile,
-                        oldValueDisplay = formatWithUnit(oldVal, incoming.unit),
-                        newValueDisplay = formatWithUnit(newVal, incoming.unit),
-                        unit = incoming.unit,
+                        fileName = targetFileName,
+                        oldValueDisplay = oldDisplay,
+                        newValueDisplay = newDisplay,
+                        unit = unit,
                         effectiveFrom = incoming.effectiveFrom,
                         sourceName = incoming.sourceName,
                         sourceUrl = incoming.sourceUrl,
                         lastVerified = incoming.lastVerified,
-                        incomingItem = incoming
+                        incomingItem = enrichedIncoming,
+                        isLargeChange = plausibilityFlag != null,
+                        plausibilityWarning = plausibilityFlag?.reason
+                    )
+                )
+            }
+
+            section.bankFdRates?.takeIf { it.isNotEmpty() }?.let { rows ->
+                tableChanges.add(
+                    BundleTableChange(
+                        id = TABLE_BANK_FD_RATES,
+                        fileName = targetFileName,
+                        label = "Bank FD Rate Table",
+                        summary = "${rows.size} banks updated",
+                        effectiveFrom = bundle.generatedOn,
+                        sourceName = "Official Bank Rate Schedules"
+                    )
+                )
+            }
+            section.taxYears?.takeIf { it.isNotEmpty() }?.let { years ->
+                tableChanges.add(
+                    BundleTableChange(
+                        id = TABLE_TAX_YEARS,
+                        fileName = targetFileName,
+                        label = "Income Tax Slabs & Deductions",
+                        summary = "${years.size} financial year(s)",
+                        effectiveFrom = years.first().effectiveFrom,
+                        sourceName = years.first().lawReference
+                    )
+                )
+            }
+            section.gstSlabs?.takeIf { it.isNotEmpty() }?.let { slabs ->
+                tableChanges.add(
+                    BundleTableChange(
+                        id = TABLE_GST_SLABS,
+                        fileName = targetFileName,
+                        label = "GST Slab Rates",
+                        summary = slabs.joinToString(", ") { "${it.toInt()}%" },
+                        effectiveFrom = bundle.generatedOn,
+                        sourceName = "CBIC GST Council"
+                    )
+                )
+            }
+            section.advanceTaxThreshold?.let { threshold ->
+                tableChanges.add(
+                    BundleTableChange(
+                        id = TABLE_ADVANCE_TAX_THRESHOLD,
+                        fileName = targetFileName,
+                        label = "Advance Tax Threshold",
+                        summary = "₹${threshold.toLong()}",
+                        effectiveFrom = bundle.generatedOn,
+                        sourceName = "Income Tax Act"
+                    )
+                )
+            }
+            section.seniorPensionSchemes?.takeIf { it.isNotEmpty() }?.let { schemes ->
+                tableChanges.add(
+                    BundleTableChange(
+                        id = TABLE_SENIOR_SCHEMES,
+                        fileName = targetFileName,
+                        label = "Senior Citizen Pension Schemes",
+                        summary = "${schemes.size} scheme rule(s)",
+                        effectiveFrom = bundle.generatedOn,
+                        sourceName = "Ministry of Finance"
+                    )
+                )
+            }
+            section.apyTable?.takeIf { it.isNotEmpty() }?.let { rows ->
+                tableChanges.add(
+                    BundleTableChange(
+                        id = TABLE_APY_TABLE,
+                        fileName = targetFileName,
+                        label = "Atal Pension Yojana (APY) Chart",
+                        summary = "${rows.size} entry-age rows",
+                        effectiveFrom = bundle.generatedOn,
+                        sourceName = "PFRDA"
+                    )
+                )
+            }
+            section.pmsymTable?.takeIf { it.isNotEmpty() }?.let { rows ->
+                tableChanges.add(
+                    BundleTableChange(
+                        id = TABLE_PMSYM_TABLE,
+                        fileName = targetFileName,
+                        label = "PM-SYM Contribution Chart",
+                        summary = "${rows.size} entry-age rows",
+                        effectiveFrom = bundle.generatedOn,
+                        sourceName = "Ministry of Labour & Employment"
                     )
                 )
             }
         }
 
-        collectItems("rates.json", bundle.rates)
-        collectItems("taxslabs.json", bundle.taxslabs)
-        collectItems("schemes.json", bundle.schemes)
+        collectSectionChanges(bundle.rates, "rates.json")
+        collectSectionChanges(bundle.taxslabs, "taxslabs.json")
+        collectSectionChanges(bundle.schemes, "schemes.json")
 
-        val defaultSource = bundle.generatedBy.ifBlank { "Update bundle" }
-        bundle.rates?.bankFdRates?.takeIf { it.isNotEmpty() }?.let { banks ->
-            tableChanges.add(
-                BundleTableChange(
-                    id = TABLE_BANK_FD_RATES,
-                    fileName = "rates.json",
-                    label = "Bank FD Rates Table",
-                    summary = "${banks.size} bank FD slab rows",
-                    effectiveFrom = generatedOn,
-                    sourceName = defaultSource
-                )
-            )
-        }
-        bundle.taxslabs?.taxYears?.takeIf { it.isNotEmpty() }?.let { years ->
-            tableChanges.add(
-                BundleTableChange(
-                    id = TABLE_TAX_YEARS,
-                    fileName = "taxslabs.json",
-                    label = "Income Tax Years & Slabs",
-                    summary = years.joinToString(", ") { it.fyCode },
-                    effectiveFrom = years.first().effectiveFrom,
-                    sourceName = defaultSource
-                )
-            )
-        }
-        bundle.taxslabs?.gstSlabs?.takeIf { it.isNotEmpty() }?.let { slabs ->
-            tableChanges.add(
-                BundleTableChange(
-                    id = TABLE_GST_SLABS,
-                    fileName = "taxslabs.json",
-                    label = "GST Rate Slabs",
-                    summary = slabs.joinToString(", ") { "${ConfigScalar(it.toString(), it).formattedNumber()}%" },
-                    effectiveFrom = generatedOn,
-                    sourceName = defaultSource
-                )
-            )
-        }
-        bundle.taxslabs?.advanceTaxThreshold?.let { threshold ->
-            tableChanges.add(
-                BundleTableChange(
-                    id = TABLE_ADVANCE_TAX_THRESHOLD,
-                    fileName = "taxslabs.json",
-                    label = "Advance Tax Threshold",
-                    summary = "₹${ConfigScalar(threshold.toString(), threshold).formattedNumber()}",
-                    effectiveFrom = generatedOn,
-                    sourceName = defaultSource
-                )
-            )
-        }
-        bundle.schemes?.seniorPensionSchemes?.takeIf { it.isNotEmpty() }?.let { schemes ->
-            tableChanges.add(
-                BundleTableChange(
-                    id = TABLE_SENIOR_SCHEMES,
-                    fileName = "schemes.json",
-                    label = "Senior Citizen Pension Schemes",
-                    summary = schemes.joinToString(", ") { it.shortName },
-                    effectiveFrom = generatedOn,
-                    sourceName = defaultSource
-                )
-            )
-        }
-        bundle.schemes?.apyTable?.takeIf { it.isNotEmpty() }?.let { rows ->
-            tableChanges.add(
-                BundleTableChange(
-                    id = TABLE_APY_TABLE,
-                    fileName = "schemes.json",
-                    label = "APY Contribution Table",
-                    summary = "${rows.size} age rows",
-                    effectiveFrom = generatedOn,
-                    sourceName = defaultSource
-                )
-            )
-        }
-        bundle.schemes?.pmsymTable?.takeIf { it.isNotEmpty() }?.let { rows ->
-            tableChanges.add(
-                BundleTableChange(
-                    id = TABLE_PMSYM_TABLE,
-                    fileName = "schemes.json",
-                    label = "PM-SYM Contribution Table",
-                    summary = "${rows.size} age rows",
-                    effectiveFrom = generatedOn,
-                    sourceName = defaultSource
-                )
-            )
-        }
-
-        return Result.success(
-            UpdateBundlePreview(
-                bundle = bundle,
-                dataVersion = dataVersion,
-                generatedOn = generatedOn,
-                generatedBy = bundle.generatedBy,
-                partInfo = partInfo,
-                itemChanges = itemChanges,
-                tableChanges = tableChanges,
-                confirmedUnchangedCount = bundle.confirmedUnchanged.size,
-                unresolved = bundle.unresolved,
-                suggestedNewKeys = bundle.suggestedNewKeys,
-                notes = bundle.notes
-            )
+        UpdateBundlePreview(
+            bundle = bundle,
+            dataVersion = bundle.dataVersion,
+            generatedOn = bundle.generatedOn,
+            generatedBy = bundle.generatedBy,
+            partInfo = detectPartInfo(fileName, bundle),
+            itemChanges = itemChanges,
+            tableChanges = tableChanges,
+            confirmedUnchangedCount = bundle.confirmedUnchanged.size,
+            unresolved = bundle.unresolved,
+            suggestedNewKeys = bundle.suggestedNewKeys,
+            notes = bundle.notes
         )
     }
 
@@ -233,278 +246,297 @@ class UpdateBundleManager(private val remoteConfigDao: RemoteConfigDao, private 
         applyConfirmedUnchanged: Boolean,
         seedDocuments: Map<String, RemoteConfigDocument>,
         nowMillis: Long = System.currentTimeMillis()
-    ): Result<Int> {
-        val bundle = preview.bundle
-        val verifiedDate = preview.generatedOn.ifBlank { currentIsoDate() }
-        val targetVersion = preview.dataVersion.ifBlank { "$verifiedDate.1" }
-        val confirmedSet = if (applyConfirmedUnchanged) bundle.confirmedUnchanged.toSet() else emptySet()
+    ): Result<Int> = runCatching {
+        val allCaches = remoteConfigDao.getAllCachesOnce()
+        val existingImportedRaw = allCaches
+            .filter { it.fileName.startsWith(IMPORTED_PREFIX) }
+            .associate { it.fileName to it.rawJson }
+        val existingImportedDocs = extractImportedDocuments(allCaches)
 
-        // 1. Capture pre-import snapshot of imported caches for Undo (keep last 5)
-        val previousSnapshot = LinkedHashMap<String, String?>()
-        for (fileName in BUNDLE_SECTION_FILES) {
-            previousSnapshot[fileName] = remoteConfigDao.getCacheByFile(importedKey(fileName))?.rawJson
+        val confirmedKeysSet = if (applyConfirmedUnchanged) {
+            preview.bundle.confirmedUnchanged.toSet()
+        } else {
+            emptySet()
         }
 
         var appliedCount = 0
 
-        suspend fun mergeSection(fileName: String, section: UpdateBundleSection?) {
-            val existingImported = remoteConfigDao.getCacheByFile(importedKey(fileName))
-            val baseDoc = existingImported?.let {
-                RemoteConfigValidator.parseAndValidate(it.rawJson, moshi).getOrNull()
-            } ?: seedDocuments[fileName] ?: return
+        for (logicalFile in listOf("rates.json", "taxslabs.json", "schemes.json")) {
+            val baseDoc = existingImportedDocs[logicalFile] ?: seedDocuments[logicalFile] ?: continue
+            val section = when (logicalFile) {
+                "rates.json" -> preview.bundle.rates
+                "taxslabs.json" -> preview.bundle.taxslabs
+                "schemes.json" -> preview.bundle.schemes
+                else -> null
+            }
 
-            val incomingByKey = section?.items.orEmpty()
-                .filter { selectedItemKeys.contains(it.key) }
+            val selectedChangesForFile = preview.itemChanges
+                .filter { it.fileName == logicalFile && selectedItemKeys.contains(it.key) }
                 .associateBy { it.key }
 
-            val hasConfirmedInFile = baseDoc.items.any { confirmedSet.contains(it.key) }
-            val hasBankFds = fileName == "rates.json" &&
-                selectedTableIds.contains(TABLE_BANK_FD_RATES) &&
-                !section?.bankFdRates.isNullOrEmpty()
-            val hasTaxYears = fileName == "taxslabs.json" &&
-                selectedTableIds.contains(TABLE_TAX_YEARS) &&
-                !section?.taxYears.isNullOrEmpty()
-            val hasGstSlabs = fileName == "taxslabs.json" &&
-                selectedTableIds.contains(TABLE_GST_SLABS) &&
-                !section?.gstSlabs.isNullOrEmpty()
-            val hasAdvanceTax = fileName == "taxslabs.json" &&
-                selectedTableIds.contains(TABLE_ADVANCE_TAX_THRESHOLD) &&
-                section?.advanceTaxThreshold != null
-            val hasSenior = fileName == "schemes.json" &&
-                selectedTableIds.contains(TABLE_SENIOR_SCHEMES) &&
-                !section?.seniorPensionSchemes.isNullOrEmpty()
-            val hasApy = fileName == "schemes.json" &&
-                selectedTableIds.contains(TABLE_APY_TABLE) &&
-                !section?.apyTable.isNullOrEmpty()
-            val hasPmsym = fileName == "schemes.json" &&
-                selectedTableIds.contains(TABLE_PMSYM_TABLE) &&
-                !section?.pmsymTable.isNullOrEmpty()
-
-            val fileTouched = incomingByKey.isNotEmpty() ||
-                hasConfirmedInFile ||
-                hasBankFds ||
-                hasTaxYears ||
-                hasGstSlabs ||
-                hasAdvanceTax ||
-                hasSenior ||
-                hasApy ||
-                hasPmsym
-
-            if (!fileTouched) return
-
-            val mergedItems = baseDoc.items.map { existing ->
-                val incoming = incomingByKey[existing.key]
+            var fileTouched = false
+            val mergedItems = baseDoc.items.map { existingItem ->
+                val incomingChange = selectedChangesForFile[existingItem.key]
                 when {
-                    incoming != null -> {
+                    incomingChange != null -> {
+                        fileTouched = true
                         appliedCount++
-                        existing.copy(
-                            value = incoming.value,
-                            unit = incoming.unit,
-                            effectiveFrom = incoming.effectiveFrom,
-                            sourceName = incoming.sourceName,
-                            sourceUrl = incoming.sourceUrl,
-                            lastVerified = incoming.lastVerified,
-                            previousValue = incoming.previousValue ?: existing.value.numericValue ?: existing.previousValue
+                        incomingChange.incomingItem.copy(
+                            previousValue = existingItem.value.numericValue ?: existingItem.previousValue
                         )
                     }
-                    confirmedSet.contains(existing.key) -> {
-                        existing.copy(lastVerified = verifiedDate)
+                    confirmedKeysSet.contains(existingItem.key) -> {
+                        fileTouched = true
+                        appliedCount++
+                        val cat = ConfigCategory.fromWireName(existingItem.category, existingItem.key)
+                        existingItem.copy(
+                            lastVerified = preview.generatedOn,
+                            asOf = preview.generatedOn,
+                            reviewBy = DataSourceResolver.computeDefaultReviewBy(cat, existingItem.key, preview.generatedOn)
+                        )
                     }
-                    else -> existing
+                    else -> existingItem
+                }
+            }.toMutableList()
+
+            // Append any selected items that weren't in baseDoc.items yet
+            val existingKeysSet = baseDoc.items.map { it.key }.toSet()
+            for ((key, change) in selectedChangesForFile) {
+                if (!existingKeysSet.contains(key)) {
+                    mergedItems.add(change.incomingItem)
+                    fileTouched = true
+                    appliedCount++
                 }
             }
 
-            val updatedBankFds = if (hasBankFds) {
-                appliedCount += section!!.bankFdRates!!.size
-                section.bankFdRates
-            } else {
-                baseDoc.bankFdRates
-            }
-            val updatedTaxYears = if (hasTaxYears) {
-                appliedCount += section!!.taxYears!!.size
-                section.taxYears
-            } else {
-                baseDoc.taxYears
-            }
-            val updatedGstSlabs = if (hasGstSlabs) {
-                appliedCount += 1
-                section!!.gstSlabs
-            } else {
-                baseDoc.gstSlabs
-            }
-            val updatedAdvanceTax = if (hasAdvanceTax) {
-                appliedCount += 1
-                section!!.advanceTaxThreshold
-            } else {
-                baseDoc.advanceTaxThreshold
-            }
-            val updatedSenior = if (hasSenior) {
-                appliedCount += section!!.seniorPensionSchemes!!.size
-                section.seniorPensionSchemes
-            } else {
-                baseDoc.seniorPensionSchemes
-            }
-            val updatedApy = if (hasApy) {
-                appliedCount += 1
-                section!!.apyTable
-            } else {
-                baseDoc.apyTable
-            }
-            val updatedPmsym = if (hasPmsym) {
-                appliedCount += 1
-                section!!.pmsymTable
-            } else {
-                baseDoc.pmsymTable
+            var updatedBankFdRates = baseDoc.bankFdRates
+            var updatedTaxYears = baseDoc.taxYears
+            var updatedGstSlabs = baseDoc.gstSlabs
+            var updatedAdvanceTaxThreshold = baseDoc.advanceTaxThreshold
+            var updatedSeniorSchemes = baseDoc.seniorPensionSchemes
+            var updatedApyTable = baseDoc.apyTable
+            var updatedPmsymTable = baseDoc.pmsymTable
+
+            if (section != null) {
+                if (logicalFile == "rates.json" && selectedTableIds.contains(TABLE_BANK_FD_RATES) && !section.bankFdRates.isNullOrEmpty()) {
+                    updatedBankFdRates = mergeBankFdRates(baseDoc.bankFdRates.orEmpty(), section.bankFdRates)
+                    fileTouched = true
+                    appliedCount++
+                }
+                if (logicalFile == "taxslabs.json") {
+                    if (selectedTableIds.contains(TABLE_TAX_YEARS) && !section.taxYears.isNullOrEmpty()) {
+                        updatedTaxYears = section.taxYears
+                        fileTouched = true
+                        appliedCount++
+                    }
+                    if (selectedTableIds.contains(TABLE_GST_SLABS) && !section.gstSlabs.isNullOrEmpty()) {
+                        updatedGstSlabs = section.gstSlabs
+                        fileTouched = true
+                        appliedCount++
+                    }
+                    if (selectedTableIds.contains(TABLE_ADVANCE_TAX_THRESHOLD) && section.advanceTaxThreshold != null) {
+                        updatedAdvanceTaxThreshold = section.advanceTaxThreshold
+                        fileTouched = true
+                        appliedCount++
+                    }
+                }
+                if (logicalFile == "schemes.json") {
+                    if (selectedTableIds.contains(TABLE_SENIOR_SCHEMES) && !section.seniorPensionSchemes.isNullOrEmpty()) {
+                        updatedSeniorSchemes = section.seniorPensionSchemes
+                        fileTouched = true
+                        appliedCount++
+                    }
+                    if (selectedTableIds.contains(TABLE_APY_TABLE) && !section.apyTable.isNullOrEmpty()) {
+                        updatedApyTable = section.apyTable
+                        fileTouched = true
+                        appliedCount++
+                    }
+                    if (selectedTableIds.contains(TABLE_PMSYM_TABLE) && !section.pmsymTable.isNullOrEmpty()) {
+                        updatedPmsymTable = section.pmsymTable
+                        fileTouched = true
+                        appliedCount++
+                    }
+                }
             }
 
-            // Preserve the higher dataVersion when applying multi-part updates
-            val mergedVersion = if (
-                existingImported != null &&
-                DataSourceResolver.compareDataVersions(baseDoc.dataVersion, targetVersion) > 0
-            ) {
-                baseDoc.dataVersion
-            } else {
-                targetVersion
-            }
-
-            val mergedDoc = baseDoc.copy(
-                dataVersion = mergedVersion,
-                publishedOn = verifiedDate,
-                items = mergedItems,
-                bankFdRates = updatedBankFds,
-                taxYears = updatedTaxYears,
-                gstSlabs = updatedGstSlabs,
-                advanceTaxThreshold = updatedAdvanceTax,
-                seniorPensionSchemes = updatedSenior,
-                apyTable = updatedApy,
-                pmsymTable = updatedPmsym
-            )
-
-            val serialized = documentAdapter.toJson(mergedDoc)
-            val revalidated = RemoteConfigValidator.parseAndValidate(serialized, moshi)
-            if (revalidated.isFailure) {
-                throw revalidated.exceptionOrNull()!!
-            }
-
-            remoteConfigDao.upsertCache(
-                RemoteConfigCacheEntity(
-                    fileName = importedKey(fileName),
-                    rawJson = serialized,
-                    etag = null,
-                    dataVersion = mergedDoc.dataVersion,
-                    publishedOn = mergedDoc.publishedOn,
-                    fetchedAtMillis = nowMillis
+            if (fileTouched) {
+                val mergedVersion = if (DataSourceResolver.compareDataVersions(preview.dataVersion, baseDoc.dataVersion) >= 0) {
+                    preview.dataVersion
+                } else {
+                    baseDoc.dataVersion
+                }
+                val mergedPublishedOn = maxOf(preview.generatedOn, baseDoc.publishedOn)
+                val updatedDoc = baseDoc.copy(
+                    dataVersion = mergedVersion,
+                    publishedOn = mergedPublishedOn,
+                    items = mergedItems,
+                    bankFdRates = updatedBankFdRates,
+                    taxYears = updatedTaxYears,
+                    gstSlabs = updatedGstSlabs,
+                    advanceTaxThreshold = updatedAdvanceTaxThreshold,
+                    seniorPensionSchemes = updatedSeniorSchemes,
+                    apyTable = updatedApyTable,
+                    pmsymTable = updatedPmsymTable
                 )
-            )
-        }
-
-        val mergeResult = runCatching {
-            mergeSection("rates.json", bundle.rates)
-            mergeSection("taxslabs.json", bundle.taxslabs)
-            mergeSection("schemes.json", bundle.schemes)
-        }
-        if (mergeResult.isFailure) {
-            return Result.failure(mergeResult.exceptionOrNull()!!)
-        }
-
-        val partSuffix = preview.partInfo?.let { " (${it.label})" }.orEmpty()
-        pushHistoryEntry(
-            ImportHistoryEntry(
-                importedAtMillis = nowMillis,
-                dataVersion = targetVersion,
-                summaryLabel = "$targetVersion$partSuffix",
-                previousImportedCaches = previousSnapshot
-            ),
-            nowMillis
-        )
-
-        return Result.success(appliedCount)
-    }
-
-    suspend fun undoLastImport(nowMillis: Long = System.currentTimeMillis()): Result<String> {
-        val currentHistory = loadHistoryStore()
-        if (currentHistory.entries.isEmpty()) {
-            return Result.failure(IllegalStateException("No previous import to undo."))
-        }
-
-        val popped = currentHistory.entries.last()
-        val remaining = currentHistory.entries.dropLast(1)
-
-        for (fileName in BUNDLE_SECTION_FILES) {
-            val prevJson = popped.previousImportedCaches[fileName]
-            if (prevJson == null) {
-                remoteConfigDao.deleteCacheByFile(importedKey(fileName))
-            } else {
-                val parsed = RemoteConfigValidator.parseAndValidate(prevJson, moshi).getOrNull()
+                val serialized = docAdapter.toJson(updatedDoc)
                 remoteConfigDao.upsertCache(
                     RemoteConfigCacheEntity(
-                        fileName = importedKey(fileName),
-                        rawJson = prevJson,
+                        fileName = "$IMPORTED_PREFIX$logicalFile",
+                        rawJson = serialized,
                         etag = null,
-                        dataVersion = parsed?.dataVersion.orEmpty(),
-                        publishedOn = parsed?.publishedOn.orEmpty(),
+                        dataVersion = updatedDoc.dataVersion,
+                        publishedOn = updatedDoc.publishedOn,
                         fetchedAtMillis = nowMillis
                     )
                 )
             }
         }
 
-        saveHistoryStore(ImportHistoryStore(entries = remaining), nowMillis)
-        return Result.success(popped.summaryLabel)
-    }
-
-    private suspend fun loadHistoryStore(): ImportHistoryStore {
-        val raw = remoteConfigDao.getCacheByFile(IMPORT_HISTORY_CACHE_KEY)?.rawJson ?: return ImportHistoryStore()
-        return runCatching { historyAdapter.fromJson(raw) }.getOrNull() ?: ImportHistoryStore()
-    }
-
-    private suspend fun pushHistoryEntry(entry: ImportHistoryEntry, nowMillis: Long) {
-        val current = loadHistoryStore()
-        val updated = (current.entries + entry).takeLast(MAX_IMPORT_HISTORY)
-        saveHistoryStore(ImportHistoryStore(entries = updated), nowMillis)
-    }
-
-    private suspend fun saveHistoryStore(store: ImportHistoryStore, nowMillis: Long) {
-        val json = historyAdapter.toJson(store)
-        remoteConfigDao.upsertCache(
-            RemoteConfigCacheEntity(
-                fileName = IMPORT_HISTORY_CACHE_KEY,
-                rawJson = json,
-                etag = null,
-                dataVersion = "history",
-                publishedOn = currentIsoDate(),
-                fetchedAtMillis = nowMillis
+        if (appliedCount > 0) {
+            val prevStore = readHistoryStore(allCaches)
+            val partSuffix = preview.partInfo?.let { " (${it.label})" }.orEmpty()
+            val entry = ImportHistoryEntry(
+                importedAtMillis = nowMillis,
+                dataVersion = preview.dataVersion,
+                summaryLabel = "${preview.dataVersion}$partSuffix • ${DataSourceResolver.formatToCompactDate(preview.generatedOn)}",
+                previousImportedCaches = existingImportedRaw
             )
+            val updatedEntries = (prevStore.entries + entry).takeLast(MAX_IMPORT_HISTORY)
+            remoteConfigDao.upsertCache(
+                RemoteConfigCacheEntity(
+                    fileName = IMPORT_HISTORY_CACHE_KEY,
+                    rawJson = historyAdapter.toJson(ImportHistoryStore(updatedEntries)),
+                    etag = null,
+                    dataVersion = preview.dataVersion,
+                    publishedOn = preview.generatedOn,
+                    fetchedAtMillis = nowMillis
+                )
+            )
+        }
+
+        appliedCount
+    }
+
+    fun buildChangeReport(
+        preview: UpdateBundlePreview,
+        selectedItemKeys: Set<String>,
+        selectedTableIds: Set<String>,
+        applyConfirmedUnchanged: Boolean
+    ): ImportChangeReport {
+        val appliedItems = preview.itemChanges.filter { selectedItemKeys.contains(it.key) }
+        val appliedTables = preview.tableChanges.filter { selectedTableIds.contains(it.id) }
+        val changedCount = appliedItems.size + appliedTables.size
+        val confirmedCount = if (applyConfirmedUnchanged) preview.confirmedUnchangedCount else 0
+        val unresolvedCount = preview.unresolved.size
+
+        val sb = StringBuilder()
+        sb.appendLine("LoanJB Update Bundle Report (${preview.dataVersion} • ${preview.generatedOn})")
+        sb.appendLine("$changedCount changed, $confirmedCount confirmed unchanged, $unresolvedCount unresolved")
+        if (appliedItems.isNotEmpty()) {
+            sb.appendLine()
+            sb.appendLine("Changed values (${appliedItems.size}):")
+            appliedItems.forEach { change ->
+                sb.appendLine("- ${change.label} (${change.key}): ${change.oldValueDisplay} -> ${change.newValueDisplay}")
+            }
+        }
+        if (appliedTables.isNotEmpty()) {
+            sb.appendLine()
+            sb.appendLine("Updated tables (${appliedTables.size}):")
+            appliedTables.forEach { table ->
+                sb.appendLine("- ${table.label}: ${table.summary}")
+            }
+        }
+        if (preview.unresolved.isNotEmpty()) {
+            sb.appendLine()
+            sb.appendLine("Unresolved (${preview.unresolved.size}):")
+            preview.unresolved.forEach { note ->
+                sb.appendLine("- ${note.key}: ${note.reason}")
+            }
+        }
+
+        return ImportChangeReport(
+            dataVersion = preview.dataVersion,
+            generatedOn = preview.generatedOn,
+            changedCount = changedCount,
+            confirmedUnchangedCount = confirmedCount,
+            unresolvedCount = unresolvedCount,
+            detailsText = sb.toString().trim()
         )
     }
 
-    private fun formatWithUnit(valueText: String, unit: String): String {
-        val trimmedUnit = unit.trim()
-        return if (trimmedUnit.equals("text", ignoreCase = true) || trimmedUnit.isEmpty()) {
-            valueText
-        } else {
-            "$valueText $trimmedUnit"
+    suspend fun undoLastImport(nowMillis: Long = System.currentTimeMillis()): Result<String> = runCatching {
+        val allCaches = remoteConfigDao.getAllCachesOnce()
+        val store = readHistoryStore(allCaches)
+        require(store.entries.isNotEmpty()) { "No import history available to undo." }
+
+        val lastEntry = store.entries.last()
+        val remainingEntries = store.entries.dropLast(1)
+
+        // Remove any current imported:* cache that wasn't present in previousImportedCaches
+        val currentImportedFiles = allCaches
+            .map { it.fileName }
+            .filter { it.startsWith(IMPORTED_PREFIX) }
+
+        for (fileName in currentImportedFiles) {
+            if (!lastEntry.previousImportedCaches.containsKey(fileName)) {
+                remoteConfigDao.deleteCacheByFile(fileName)
+            }
         }
+
+        // Restore previous imported:* caches
+        for ((fileName, rawJson) in lastEntry.previousImportedCaches) {
+            val doc = RemoteConfigValidator.parseAndValidate(rawJson, moshi).getOrNull()
+            remoteConfigDao.upsertCache(
+                RemoteConfigCacheEntity(
+                    fileName = fileName,
+                    rawJson = rawJson,
+                    etag = null,
+                    dataVersion = doc?.dataVersion ?: lastEntry.dataVersion,
+                    publishedOn = doc?.publishedOn ?: "2026-12-07",
+                    fetchedAtMillis = nowMillis
+                )
+            )
+        }
+
+        if (remainingEntries.isEmpty()) {
+            remoteConfigDao.deleteCacheByFile(IMPORT_HISTORY_CACHE_KEY)
+        } else {
+            remoteConfigDao.upsertCache(
+                RemoteConfigCacheEntity(
+                    fileName = IMPORT_HISTORY_CACHE_KEY,
+                    rawJson = historyAdapter.toJson(ImportHistoryStore(remainingEntries)),
+                    etag = null,
+                    dataVersion = remainingEntries.last().dataVersion,
+                    publishedOn = "2026-12-07",
+                    fetchedAtMillis = nowMillis
+                )
+            )
+        }
+
+        lastEntry.summaryLabel
     }
 
-    private fun currentIsoDate(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+    private fun mergeBankFdRates(
+        existing: List<BankFdRateSeed>,
+        incoming: List<BankFdRateSeed>
+    ): List<BankFdRateSeed> {
+        val byId = LinkedHashMap<String, BankFdRateSeed>()
+        existing.forEach { byId[it.bankId] = it }
+        incoming.forEach { byId[it.bankId] = it }
+        return byId.values.toList()
+    }
 
     companion object {
         const val IMPORTED_PREFIX = "imported:"
-        const val IMPORT_HISTORY_CACHE_KEY = "imported:history_v1"
+        const val IMPORT_HISTORY_CACHE_KEY = "__import_history__"
         const val MAX_IMPORT_HISTORY = 5
 
-        const val TABLE_BANK_FD_RATES = "table_bank_fd_rates"
-        const val TABLE_TAX_YEARS = "table_tax_years"
-        const val TABLE_GST_SLABS = "table_gst_slabs"
-        const val TABLE_ADVANCE_TAX_THRESHOLD = "table_advance_tax_threshold"
-        const val TABLE_SENIOR_SCHEMES = "table_senior_schemes"
-        const val TABLE_APY_TABLE = "table_apy_table"
-        const val TABLE_PMSYM_TABLE = "table_pmsym_table"
-
-        private val BUNDLE_SECTION_FILES = listOf("rates.json", "taxslabs.json", "schemes.json")
-        private val PART_REGEX = Regex("(?i)\\bPART\\s*(\\d+)\\s*(?:/|of)\\s*(\\d+)\\b")
-
-        fun importedKey(fileName: String): String = "$IMPORTED_PREFIX$fileName"
+        const val TABLE_BANK_FD_RATES = "rates:bankFdRates"
+        const val TABLE_TAX_YEARS = "taxslabs:taxYears"
+        const val TABLE_GST_SLABS = "taxslabs:gstSlabs"
+        const val TABLE_ADVANCE_TAX_THRESHOLD = "taxslabs:advanceTaxThreshold"
+        const val TABLE_SENIOR_SCHEMES = "schemes:seniorPensionSchemes"
+        const val TABLE_APY_TABLE = "schemes:apyTable"
+        const val TABLE_PMSYM_TABLE = "schemes:pmsymTable"
     }
 }

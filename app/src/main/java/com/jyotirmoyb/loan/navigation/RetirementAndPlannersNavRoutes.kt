@@ -105,7 +105,10 @@ internal fun NavGraphBuilder.addRetirementAndPlannersRoutes(
                 vm.applyPendingBundle(items, tables, applyUnchanged)
             },
             onDismissBundlePreview = { vm.dismissBundlePreview() },
-            onUndoLastImport = { vm.undoLastImport() }
+            onUndoLastImport = { vm.undoLastImport() },
+            onToggleNeedsReviewFilter = { vm.toggleNeedsReviewFilter() },
+            generateAiUpdateBrief = { vm.generateAiUpdateBrief() },
+            onDismissImportReport = { vm.dismissImportReport() }
         )
     }
 

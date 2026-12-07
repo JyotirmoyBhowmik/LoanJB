@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="shortcut_emi"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_emi_short"
+        android:shortcutLongLabel="@string/shortcut_emi_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.jyotirmoyb.loan"
+            android:targetClass="com.jyotirmoyb.loan.MainActivity"
+            android:data="loanjb://calculator/loan_emi" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="shortcut_sip"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_sip_short"
+        android:shortcutLongLabel="@string/shortcut_sip_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.jyotirmoyb.loan"
+            android:targetClass="com.jyotirmoyb.loan.MainActivity"
+            android:data="loanjb://calculator/sip" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="shortcut_income_tax"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_tax_short"
+        android:shortcutLongLabel="@string/shortcut_tax_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.jyotirmoyb.loan"
+            android:targetClass="com.jyotirmoyb.loan.MainActivity"
+            android:data="loanjb://calculator/income_tax" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="shortcut_compare"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_compare_short"
+        android:shortcutLongLabel="@string/shortcut_compare_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.jyotirmoyb.loan"
+            android:targetClass="com.jyotirmoyb.loan.MainActivity"
+            android:data="loanjb://calculator/loan_comparison" />
+    </shortcut>
+</shortcuts>

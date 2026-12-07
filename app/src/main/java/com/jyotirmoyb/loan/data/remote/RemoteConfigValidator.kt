@@ -1,465 +1,473 @@
 package com.jyotirmoyb.loan.data.remote
 
 import com.squareup.moshi.Moshi
+import java.net.URI
 import java.text.SimpleDateFormat
 import java.util.Locale
+import java.util.TimeZone
+import kotlin.math.abs
 
-/**
- * Validates remote-config JSON documents and user-imported update bundles strictly
- * before accepting or caching any external payload.
- */
+data class PlausibilityFlag(
+    val key: String,
+    val reason: String
+)
+
 object RemoteConfigValidator {
 
-    private const val MAX_PAYLOAD_BYTES = 512 * 1024 // 512 KB cap for single remote-config file
-    const val MAX_UPDATE_BUNDLE_BYTES = 1024 * 1024 // 1 MB cap for update bundles
-    private val ISO_DATE_REGEX = Regex("^\\d{4}-\\d{2}-\\d{2}$")
-    private val KEY_REGEX = Regex("^[a-z0-9._-]{2,80}$")
+    private const val MAX_PAYLOAD_BYTES = 2 * 1024 * 1024
+    const val MAX_UPDATE_BUNDLE_BYTES = 1024 * 1024
 
-    fun isValidIsoCalendarDate(value: String): Boolean {
-        if (!ISO_DATE_REGEX.matches(value)) return false
+    private val ISO_DATE_REGEX = Regex("^\\d{4}-\\d{2}-\\d{2}$")
+    private val KEY_REGEX = Regex("^[a-z0-9_.]+$")
+
+    fun isValidIsoCalendarDate(dateStr: String): Boolean {
+        if (!ISO_DATE_REGEX.matches(dateStr)) return false
         return runCatching {
-            val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { isLenient = false }
-            val parsed = sdf.parse(value) ?: return false
-            sdf.format(parsed) == value
+            val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+                timeZone = TimeZone.getTimeZone("UTC")
+                isLenient = false
+            }
+            val parsed = sdf.parse(dateStr) ?: return@runCatching false
+            sdf.format(parsed) == dateStr
         }.getOrDefault(false)
     }
 
-    fun isValidHttpsUrl(url: String): Boolean {
+    /**
+     * Validates an HTTPS source URL.
+     * When [requireNonRootPath] is true (default for verified items), rejects bare homepages
+     * where the path is empty or "/" only.
+     */
+    fun isValidHttpsUrl(url: String, requireNonRootPath: Boolean = true): Boolean = runCatching {
         val trimmed = url.trim()
-        if (!trimmed.startsWith("https://")) return false
-        val rest = trimmed.removePrefix("https://")
-        val host = rest.substringBefore('/').substringBefore('?').substringBefore('#')
-        return host.isNotBlank() && host.contains('.') && !host.any { it.isWhitespace() }
-    }
-
-    fun parseAndValidate(rawJson: String, moshi: Moshi = RemoteConfigMoshi.instance): Result<RemoteConfigDocument> {
-        if (rawJson.isBlank()) {
-            return Result.failure(IllegalArgumentException("Remote config payload is empty."))
+        if (trimmed.isEmpty()) return@runCatching false
+        val uri = URI(trimmed)
+        if (!uri.scheme.equals("https", ignoreCase = true) || uri.host.isNullOrBlank()) {
+            return@runCatching false
         }
-        if (rawJson.toByteArray(Charsets.UTF_8).size > MAX_PAYLOAD_BYTES) {
-            return Result.failure(IllegalArgumentException("Remote config payload exceeds size limit."))
+        if (requireNonRootPath) {
+            val path = uri.path?.trim().orEmpty()
+            if (path.isEmpty() || path == "/") {
+                return@runCatching false
+            }
         }
+        true
+    }.getOrDefault(false)
 
+    fun extractHttpsHost(url: String): String? = runCatching {
+        val trimmed = url.trim()
+        if (trimmed.isEmpty()) return null
+        val uri = URI(trimmed)
+        if (!uri.scheme.equals("https", ignoreCase = true)) return null
+        val host = uri.host?.lowercase(Locale.US) ?: return null
+        host.removePrefix("www.")
+    }.getOrNull()
+
+    fun parseAndValidate(
+        rawJson: String,
+        moshi: Moshi = RemoteConfigMoshi.instance
+    ): Result<RemoteConfigDocument> = runCatching {
+        require(rawJson.isNotBlank()) { "Remote config JSON cannot be empty." }
+        require(rawJson.toByteArray(Charsets.UTF_8).size <= MAX_PAYLOAD_BYTES) {
+            "Remote config JSON exceeds maximum size limit."
+        }
         val adapter = moshi.adapter(RemoteConfigDocument::class.java)
-        val parsed = runCatching { adapter.fromJson(rawJson) }.getOrElse { err ->
-            return Result.failure(IllegalArgumentException("Malformed JSON: ${err.message}", err))
-        } ?: return Result.failure(IllegalArgumentException("Remote config document decoded to null."))
-
-        return validateDocument(parsed)
+        val doc = adapter.fromJson(rawJson)
+            ?: throw IllegalArgumentException("Failed to deserialize RemoteConfigDocument.")
+        validateDocument(doc).getOrThrow()
+        doc
     }
 
-    fun validateDocument(doc: RemoteConfigDocument): Result<RemoteConfigDocument> {
-        if (doc.schemaVersion < 1) {
-            return Result.failure(IllegalArgumentException("Unsupported schemaVersion: ${doc.schemaVersion}"))
+    fun validateDocument(doc: RemoteConfigDocument): Result<Unit> = runCatching {
+        require(doc.schemaVersion == 1) {
+            "Unsupported schemaVersion=${doc.schemaVersion} (expected 1)."
         }
-        if (doc.dataVersion.isBlank()) {
-            return Result.failure(IllegalArgumentException("dataVersion must not be blank."))
+        require(doc.dataVersion.isNotBlank()) { "dataVersion cannot be blank." }
+        require(isValidIsoCalendarDate(doc.publishedOn)) {
+            "Invalid publishedOn date '${doc.publishedOn}' (expected YYYY-MM-DD)."
         }
-        if (!isValidIsoCalendarDate(doc.publishedOn)) {
-            return Result.failure(IllegalArgumentException("publishedOn must be YYYY-MM-DD, got: ${doc.publishedOn}"))
-        }
-        if (doc.items.isEmpty()) {
-            return Result.failure(IllegalArgumentException("items array must not be empty."))
-        }
+        val hasContent = doc.items.isNotEmpty() || !doc.articles.isNullOrEmpty()
+        require(hasContent) { "RemoteConfigDocument must contain at least one item or article." }
 
         val seenKeys = HashSet<String>(doc.items.size)
-        for ((index, item) in doc.items.withIndex()) {
-            if (!KEY_REGEX.matches(item.key)) {
-                return Result.failure(
-                    IllegalArgumentException("Invalid item[$index].key '${item.key}'")
-                )
+        for (item in doc.items) {
+            require(KEY_REGEX.matches(item.key)) { "Invalid item key '${item.key}'." }
+            require(seenKeys.add(item.key)) { "Duplicate item key '${item.key}'." }
+            require(isValidIsoCalendarDate(item.effectiveFrom)) {
+                "Invalid effectiveFrom '${item.effectiveFrom}' for key '${item.key}'."
             }
-            if (!seenKeys.add(item.key)) {
-                return Result.failure(
-                    IllegalArgumentException("Duplicate key '${item.key}' in config document.")
-                )
+            val isUnverified = item.lastVerified.equals(UNVERIFIED_MARKER, ignoreCase = true)
+            require(isUnverified || isValidIsoCalendarDate(item.lastVerified)) {
+                "Invalid lastVerified '${item.lastVerified}' for key '${item.key}'."
             }
-            if (item.unit.isBlank()) {
-                return Result.failure(IllegalArgumentException("Item '${item.key}' has blank unit."))
+            item.asOf?.takeIf { it.isNotBlank() }?.let { asOfDate ->
+                require(isValidIsoCalendarDate(asOfDate)) {
+                    "Invalid asOf '$asOfDate' for key '${item.key}'."
+                }
             }
-            if (!isValidIsoCalendarDate(item.effectiveFrom)) {
-                return Result.failure(
-                    IllegalArgumentException("Item '${item.key}' has invalid effectiveFrom '${item.effectiveFrom}'.")
-                )
+            item.reviewBy?.takeIf { it.isNotBlank() }?.let { reviewByDate ->
+                require(isValidIsoCalendarDate(reviewByDate)) {
+                    "Invalid reviewBy '$reviewByDate' for key '${item.key}'."
+                }
             }
-            if (item.sourceName.isBlank()) {
-                return Result.failure(IllegalArgumentException("Item '${item.key}' has blank sourceName."))
+            require(item.sourceName.isNotBlank()) {
+                "sourceName cannot be blank for key '${item.key}'."
             }
-            if (item.sourceUrl.isNotBlank() && !isValidHttpsUrl(item.sourceUrl)) {
-                return Result.failure(
-                    IllegalArgumentException("Item '${item.key}' has non-HTTPS sourceUrl '${item.sourceUrl}'.")
-                )
+            if (item.sourceUrl.isNotBlank()) {
+                // Reject bare homepage "/" for verified items
+                val requireDeepPath = !isUnverified
+                require(isValidHttpsUrl(item.sourceUrl, requireNonRootPath = requireDeepPath)) {
+                    "Invalid sourceUrl '${item.sourceUrl}' for key '${item.key}': verified items require an https:// URL with a non-root path (bare homepage '/' is rejected)."
+                }
             }
-            val validLastVerified = item.lastVerified == UNVERIFIED_MARKER ||
-                isValidIsoCalendarDate(item.lastVerified)
-            if (!validLastVerified) {
-                return Result.failure(
-                    IllegalArgumentException("Item '${item.key}' has invalid lastVerified '${item.lastVerified}'.")
-                )
-            }
-            if (item.asOf != null && !isValidIsoCalendarDate(item.asOf)) {
-                return Result.failure(
-                    IllegalArgumentException("Item '${item.key}' has invalid asOf '${item.asOf}'.")
-                )
-            }
-            val numeric = item.value.numericValue
-            if (numeric != null && (!numeric.isFinite() || numeric < 0.0)) {
-                return Result.failure(
-                    IllegalArgumentException("Item '${item.key}' has invalid numeric value: $numeric")
-                )
+            validateHardBounds(item.key, item.value.numericValue, item.unit)?.let { boundErr ->
+                throw IllegalArgumentException(boundErr)
             }
         }
 
-        doc.taxYears?.let { years ->
-            val fyValidation = validateTaxYears(years)
-            if (fyValidation.isFailure) return Result.failure(fyValidation.exceptionOrNull()!!)
-        }
-        doc.gstSlabs?.let { slabs ->
-            val res = validateGstSlabs(slabs)
-            if (res.isFailure) return Result.failure(res.exceptionOrNull()!!)
-        }
-        doc.advanceTaxThreshold?.let { threshold ->
-            if (!threshold.isFinite() || threshold < 0.0) {
-                return Result.failure(IllegalArgumentException("Invalid advanceTaxThreshold: $threshold"))
-            }
-        }
-        doc.advanceTaxSchedule?.let { schedule ->
-            if (schedule.isEmpty() || schedule.any { it.cumulativePercent <= 0.0 || it.cumulativePercent > 100.0 }) {
-                return Result.failure(IllegalArgumentException("Invalid advanceTaxSchedule entries."))
-            }
-        }
-        doc.apyTable?.let { rows ->
-            val res = validateApyTable(rows)
-            if (res.isFailure) return Result.failure(res.exceptionOrNull()!!)
-        }
-        doc.pmsymTable?.let { rows ->
-            val res = validatePmsymTable(rows)
-            if (res.isFailure) return Result.failure(res.exceptionOrNull()!!)
-        }
-        doc.seniorPensionSchemes?.let { schemes ->
-            val res = validateSeniorPensionSchemes(schemes)
-            if (res.isFailure) return Result.failure(res.exceptionOrNull()!!)
-        }
-        doc.assetAllocationMatrix?.let { matrix ->
-            if (matrix.isEmpty() ||
-                matrix.any { row ->
-                    val sum = row.equityPercent + row.debtPercent + row.goldPercent + row.cashLiquidPercent
-                    row.ageMin < 0 || row.ageMax < row.ageMin || kotlin.math.abs(sum - 100.0) > 0.5
-                }
-            ) {
-                return Result.failure(IllegalArgumentException("Invalid assetAllocationMatrix entries (allocations must sum to 100%)."))
-            }
-        }
-        doc.bankFdRates?.let { banks ->
-            val res = validateBankFdRates(banks)
-            if (res.isFailure) return Result.failure(res.exceptionOrNull()!!)
-        }
-        doc.articles?.let { list ->
-            if (list.any {
-                    it.id.isBlank() ||
-                        it.title.isBlank() ||
-                        it.category.isBlank() ||
-                        !isValidIsoCalendarDate(it.lastReviewed)
-                }
-            ) {
-                return Result.failure(IllegalArgumentException("Invalid articles entries in articles config."))
-            }
-        }
-
-        return Result.success(doc)
+        doc.gstSlabs?.let { validateGstSlabs(it).getOrThrow() }
+        doc.bankFdRates?.let { validateBankFdRates(it).getOrThrow() }
+        doc.apyTable?.let { validateApyTable(it).getOrThrow() }
+        doc.pmsymTable?.let { validatePmsymTable(it).getOrThrow() }
+        doc.seniorPensionSchemes?.let { validateSeniorPensionSchemes(it).getOrThrow() }
+        doc.taxYears?.let { validateTaxYears(it).getOrThrow() }
     }
 
-    /**
-     * Strictly validates a user-imported LoanJB update bundle (max 1 MB):
-     * - Rejects malformed JSON, oversized payloads (> 1 MB), unsupported bundleVersion.
-     * - Rejects unknown keys, non-numeric values for numeric keys, unit mismatches,
-     *   non-HTTPS sourceUrl, lastVerified != YYYY-MM-DD or still "UNVERIFIED",
-     *   invalid effectiveFrom dates, and malformed taxYears/tables.
-     */
     fun parseAndValidateUpdateBundle(
         rawJson: String,
-        knownSeedItems: Map<String, RemoteConfigItem>,
+        knownItemsByKey: Map<String, RemoteConfigItem>,
         moshi: Moshi = RemoteConfigMoshi.instance
-    ): Result<LoanJbUpdateBundle> {
-        if (rawJson.isBlank()) {
-            return Result.failure(IllegalArgumentException("Update bundle file is empty."))
+    ): Result<LoanJbUpdateBundle> = runCatching {
+        require(rawJson.isNotBlank()) { "Update bundle JSON cannot be empty." }
+        val byteLen = rawJson.toByteArray(Charsets.UTF_8).size
+        require(byteLen <= MAX_UPDATE_BUNDLE_BYTES) {
+            "Update bundle exceeds the 1 MB size limit ($byteLen bytes)."
         }
-        if (rawJson.toByteArray(Charsets.UTF_8).size > MAX_UPDATE_BUNDLE_BYTES) {
-            return Result.failure(IllegalArgumentException("Update bundle exceeds the 1 MB file size limit."))
-        }
-
         val adapter = moshi.adapter(LoanJbUpdateBundle::class.java)
-        val bundle = runCatching { adapter.fromJson(rawJson) }.getOrElse { err ->
-            return Result.failure(IllegalArgumentException("Malformed JSON: ${err.message}", err))
-        } ?: return Result.failure(IllegalArgumentException("Update bundle decoded to null."))
-
-        return validateUpdateBundle(bundle, knownSeedItems)
+        val bundle = adapter.fromJson(rawJson)
+            ?: throw IllegalArgumentException("Failed to parse LoanJbUpdateBundle JSON.")
+        validateUpdateBundle(bundle, knownItemsByKey).getOrThrow()
+        bundle
     }
 
-    fun validateUpdateBundle(bundle: LoanJbUpdateBundle, knownSeedItems: Map<String, RemoteConfigItem>): Result<LoanJbUpdateBundle> {
-        if (bundle.bundleVersion != 1) {
-            return Result.failure(IllegalArgumentException("Unsupported bundleVersion: ${bundle.bundleVersion}"))
+    fun validateUpdateBundle(
+        bundle: LoanJbUpdateBundle,
+        knownItemsByKey: Map<String, RemoteConfigItem>
+    ): Result<Unit> = runCatching {
+        require(bundle.bundleVersion == 1) {
+            "Unsupported bundleVersion=${bundle.bundleVersion} (expected 1)."
         }
-        if (bundle.generatedOn.isNotBlank() && !isValidIsoCalendarDate(bundle.generatedOn)) {
-            return Result.failure(IllegalArgumentException("Invalid generatedOn date '${bundle.generatedOn}'. Expected YYYY-MM-DD."))
+        require(isValidIsoCalendarDate(bundle.generatedOn)) {
+            "Invalid generatedOn date '${bundle.generatedOn}'."
+        }
+        require(bundle.dataVersion.isNotBlank()) {
+            "Bundle dataVersion cannot be blank."
         }
 
-        val seenKeys = HashSet<String>()
-        val sections = listOf(
-            "rates" to bundle.rates,
-            "taxslabs" to bundle.taxslabs,
-            "schemes" to bundle.schemes
-        )
-
-        for ((sectionName, section) in sections) {
-            if (section == null) continue
-            for (item in section.items.orEmpty()) {
-                val seedItem = knownSeedItems[item.key]
-                    ?: return Result.failure(
-                        IllegalArgumentException("Unknown key '${item.key}' in $sectionName section.")
-                    )
-                if (!seenKeys.add(item.key)) {
-                    return Result.failure(
-                        IllegalArgumentException("Duplicate key '${item.key}' in update bundle.")
-                    )
+        fun validateSectionItems(section: UpdateBundleSection?, sectionLabel: String) {
+            if (section == null) return
+            val seen = HashSet<String>()
+            for (item in section.items) {
+                require(seen.add(item.key)) {
+                    "Duplicate key '${item.key}' in $sectionLabel."
                 }
-                if (seedItem.value.isNumeric) {
-                    val num = item.value.numericValue
-                        ?: return Result.failure(
-                            IllegalArgumentException("Key '${item.key}' expects a numeric value, got '${item.value.textValue}'.")
-                        )
-                    if (!num.isFinite() || num < 0.0) {
-                        return Result.failure(
-                            IllegalArgumentException("Key '${item.key}' has invalid numeric value: $num.")
-                        )
+                val known = knownItemsByKey[item.key]
+                    ?: throw IllegalArgumentException("Unknown key '${item.key}' in $sectionLabel.")
+                if (known.value.isNumeric) {
+                    require(item.value.isNumeric) {
+                        "Key '${item.key}' expects a numeric value."
                     }
-                } else if (item.value.textValue.isBlank()) {
-                    return Result.failure(
-                        IllegalArgumentException("Key '${item.key}' must not be blank.")
-                    )
                 }
-                if (item.unit.isBlank() || !item.unit.trim().equals(seedItem.unit.trim(), ignoreCase = true)) {
-                    return Result.failure(
-                        IllegalArgumentException(
-                            "Unit mismatch for '${item.key}': expected '${seedItem.unit}', got '${item.unit}'."
-                        )
-                    )
+                if (known.unit.isNotBlank() && item.unit.isNotBlank()) {
+                    require(known.unit == item.unit) {
+                        "Unit mismatch for key '${item.key}': expected '${known.unit}', got '${item.unit}'."
+                    }
                 }
-                if (!isValidIsoCalendarDate(item.effectiveFrom)) {
-                    return Result.failure(
-                        IllegalArgumentException("Item '${item.key}' has invalid effectiveFrom '${item.effectiveFrom}'.")
-                    )
+                require(isValidIsoCalendarDate(item.effectiveFrom)) {
+                    "Invalid effectiveFrom '${item.effectiveFrom}' on '${item.key}'."
                 }
-                if (item.sourceName.isBlank()) {
-                    return Result.failure(
-                        IllegalArgumentException("Item '${item.key}' has blank sourceName.")
-                    )
+                require(!item.lastVerified.equals(UNVERIFIED_MARKER, ignoreCase = true) && isValidIsoCalendarDate(item.lastVerified)) {
+                    "Update bundle item '${item.key}' must have a valid ISO lastVerified date (cannot be UNVERIFIED)."
                 }
-                if (!isValidHttpsUrl(item.sourceUrl)) {
-                    return Result.failure(
-                        IllegalArgumentException("Item '${item.key}' must have a valid https:// sourceUrl, got '${item.sourceUrl}'.")
-                    )
+                item.asOf?.takeIf { it.isNotBlank() }?.let { asOfDate ->
+                    require(isValidIsoCalendarDate(asOfDate)) {
+                        "Invalid asOf '$asOfDate' on '${item.key}'."
+                    }
                 }
-                if (item.lastVerified.equals(UNVERIFIED_MARKER, ignoreCase = true) ||
-                    !isValidIsoCalendarDate(item.lastVerified)
-                ) {
-                    return Result.failure(
-                        IllegalArgumentException(
-                            "Item '${item.key}' has invalid or UNVERIFIED lastVerified '${item.lastVerified}'. Expected YYYY-MM-DD."
-                        )
-                    )
+                item.reviewBy?.takeIf { it.isNotBlank() }?.let { reviewByDate ->
+                    require(isValidIsoCalendarDate(reviewByDate)) {
+                        "Invalid reviewBy '$reviewByDate' on '${item.key}'."
+                    }
+                }
+                require(item.sourceName.isNotBlank()) {
+                    "sourceName cannot be blank on '${item.key}'."
+                }
+                require(item.sourceUrl.isNotBlank() && isValidHttpsUrl(item.sourceUrl, requireNonRootPath = true)) {
+                    "Invalid sourceUrl '${item.sourceUrl}' on '${item.key}': must be https:// with a non-root path (bare homepage '/' is not allowed)."
+                }
+                val effectiveUnit = item.unit.ifBlank { known.unit }
+                validateHardBounds(item.key, item.value.numericValue, effectiveUnit)?.let { boundErr ->
+                    throw IllegalArgumentException(boundErr)
                 }
             }
 
-            section.bankFdRates?.takeIf { it.isNotEmpty() }?.let { banks ->
-                validateBankFdRates(banks).onFailure { return Result.failure(it) }
+            section.gstSlabs?.let { validateGstSlabs(it).getOrThrow() }
+            section.bankFdRates?.let { validateBankFdRates(it).getOrThrow() }
+            section.apyTable?.let { validateApyTable(it).getOrThrow() }
+            section.pmsymTable?.let { validatePmsymTable(it).getOrThrow() }
+            section.seniorPensionSchemes?.let { validateSeniorPensionSchemes(it).getOrThrow() }
+            section.taxYears?.let { validateTaxYears(it).getOrThrow() }
+        }
+
+        validateSectionItems(bundle.rates, "rates")
+        validateSectionItems(bundle.taxslabs, "taxslabs")
+        validateSectionItems(bundle.schemes, "schemes")
+
+        for (unchangedKey in bundle.confirmedUnchanged) {
+            require(knownItemsByKey.containsKey(unchangedKey)) {
+                "Unknown key '$unchangedKey' in confirmedUnchanged."
             }
-            section.taxYears?.takeIf { it.isNotEmpty() }?.let { years ->
-                validateTaxYears(years).onFailure { return Result.failure(it) }
+        }
+    }
+
+    /**
+     * Enforces hard bounds on numeric values:
+     * - Interest rates (`% p.a.` or `.rate` / `repo_rate` / `rate_min` / `rate_max`): `0.0..40.0`
+     * - Percentages (`%`, `% of Basic`, etc.): `0.0..100.0`
+     * - Market prices / quotes (`INR/10g`, `INR/kg`, `INR/USD`, `pts`, `market.*` prices): `> 0.0`
+     */
+    fun validateHardBounds(key: String, numericValue: Double?, unit: String): String? {
+        val num = numericValue ?: return null
+        if (!num.isFinite()) {
+            return "Value for '$key' must be a finite number."
+        }
+
+        val normalizedUnit = unit.trim()
+        val lowerKey = key.lowercase(Locale.US)
+
+        val isInterestRate = normalizedUnit.contains("% p.a.", ignoreCase = true) ||
+            (normalizedUnit.contains("%") && (
+                lowerKey.endsWith(".rate") ||
+                    lowerKey.contains(".rate_") ||
+                    lowerKey.endsWith("_min") ||
+                    lowerKey.endsWith("_max") ||
+                    lowerKey.contains("repo_rate") ||
+                    lowerKey.contains("sdf_rate") ||
+                    lowerKey.contains("msf_rate") ||
+                    lowerKey.contains("bank_staff.") ||
+                    lowerKey.contains("gsec_10y_yield") ||
+                    lowerKey.contains("cpi_inflation") ||
+                    lowerKey.contains("expected_return") ||
+                    lowerKey.contains("default_rate") ||
+                    lowerKey.contains("annuity_rate") ||
+                    lowerKey.contains("pre_return") ||
+                    lowerKey.contains("post_return") ||
+                    lowerKey.contains("default_inflation")
+                ))
+
+        if (isInterestRate) {
+            if (num < 0.0 || num > 40.0) {
+                return "Interest rate '$key' ($num $unit) is outside hard bounds (0% to 40%)."
             }
-            section.gstSlabs?.takeIf { it.isNotEmpty() }?.let { slabs ->
-                validateGstSlabs(slabs).onFailure { return Result.failure(it) }
+            return null
+        }
+
+        val isPercentage = normalizedUnit == "%" ||
+            normalizedUnit.startsWith("% ") ||
+            normalizedUnit.endsWith("%") ||
+            lowerKey.endsWith("_percent") ||
+            lowerKey.endsWith("_ltv") ||
+            lowerKey.endsWith("_ltv_cap") ||
+            lowerKey.startsWith("tco.stamp_duty.") ||
+            lowerKey.startsWith("tco.registration.")
+
+        if (isPercentage) {
+            if (num < 0.0 || num > 100.0) {
+                return "Percentage '$key' ($num $unit) is outside hard bounds (0% to 100%)."
             }
-            section.advanceTaxThreshold?.let { threshold ->
-                if (!threshold.isFinite() || threshold < 0.0) {
-                    return Result.failure(IllegalArgumentException("Invalid advanceTaxThreshold: $threshold"))
-                }
-            }
-            section.seniorPensionSchemes?.takeIf { it.isNotEmpty() }?.let { schemes ->
-                validateSeniorPensionSchemes(schemes).onFailure { return Result.failure(it) }
-            }
-            section.apyTable?.takeIf { it.isNotEmpty() }?.let { rows ->
-                validateApyTable(rows).onFailure { return Result.failure(it) }
-            }
-            section.pmsymTable?.takeIf { it.isNotEmpty() }?.let { rows ->
-                validatePmsymTable(rows).onFailure { return Result.failure(it) }
+            return null
+        }
+
+        val isPriceOrQuote = normalizedUnit.equals("INR/10g", ignoreCase = true) ||
+            normalizedUnit.equals("INR/kg", ignoreCase = true) ||
+            normalizedUnit.equals("INR/USD", ignoreCase = true) ||
+            normalizedUnit.equals("pts", ignoreCase = true) ||
+            lowerKey.startsWith("market.gold") ||
+            lowerKey.startsWith("market.silver") ||
+            lowerKey == "market.usd_inr" ||
+            lowerKey == "market.sensex" ||
+            lowerKey == "market.nifty_50"
+
+        if (isPriceOrQuote) {
+            if (num <= 0.0) {
+                return "Market price/quote '$key' ($num $unit) must be greater than 0."
             }
         }
 
-        for (key in bundle.confirmedUnchanged) {
-            if (!knownSeedItems.containsKey(key)) {
-                return Result.failure(
-                    IllegalArgumentException("Unknown key '$key' in confirmedUnchanged.")
+        return null
+    }
+
+    /**
+     * Checks whether a proposed change from [oldNumeric] to [newNumeric] exceeds the per-key
+     * plausibility tolerance and must be flagged as "Large change — please confirm":
+     * - Tax slab limits / deductions / tax rules (`tax.*` or `TAX_SLABS`): any change
+     * - Repo / loan / deposit / scheme interest rates: move > 1.0 percentage point
+     * - Gold, silver, FX, indices & numeric caps/prices: relative move > 15%
+     */
+    fun checkPlausibilityChange(
+        key: String,
+        category: ConfigCategory,
+        unit: String,
+        oldNumeric: Double?,
+        newNumeric: Double?
+    ): PlausibilityFlag? {
+        val oldNum = oldNumeric ?: return null
+        val newNum = newNumeric ?: return null
+        val diff = abs(newNum - oldNum)
+        if (diff <= 1e-6) return null
+
+        val lowerKey = key.lowercase(Locale.US)
+        val normalizedUnit = unit.trim()
+
+        if (category == ConfigCategory.TAX_SLABS || lowerKey.startsWith("tax.")) {
+            return PlausibilityFlag(
+                key = key,
+                reason = "Large change — please confirm (tax rule/slab changed)"
+            )
+        }
+
+        val isRate = normalizedUnit.contains("% p.a.", ignoreCase = true) ||
+            lowerKey.contains("repo_rate") ||
+            lowerKey.contains("sdf_rate") ||
+            lowerKey.contains("msf_rate") ||
+            lowerKey.contains("rbi_crr") ||
+            lowerKey.endsWith(".rate") ||
+            lowerKey.contains(".rate_") ||
+            (category in setOf(ConfigCategory.LOAN_RATES, ConfigCategory.DEPOSIT_RATES, ConfigCategory.SCHEME_RATES) &&
+                normalizedUnit.contains("%"))
+
+        if (isRate) {
+            if (diff > 1.0) {
+                return PlausibilityFlag(
+                    key = key,
+                    reason = "Large change — please confirm (moved by ${String.format(Locale.US, "%.2f", diff)} pts > 1.0 pt)"
+                )
+            }
+            return null
+        }
+
+        if (oldNum != 0.0) {
+            val pctMove = diff / abs(oldNum)
+            if (pctMove > 0.15) {
+                return PlausibilityFlag(
+                    key = key,
+                    reason = "Large change — please confirm (moved by ${String.format(Locale.US, "%.1f%%", pctMove * 100.0)} > 15%)"
                 )
             }
         }
 
-        return Result.success(bundle)
+        return null
     }
 
-    private fun validateGstSlabs(slabs: List<Double>): Result<Unit> {
-        if (slabs.isEmpty() || slabs.any { !it.isFinite() || it < 0.0 || it > 100.0 }) {
-            return Result.failure(IllegalArgumentException("Invalid gstSlabs values in tax config."))
+    private fun validateGstSlabs(slabs: List<Double>): Result<Unit> = runCatching {
+        require(slabs.isNotEmpty()) { "gstSlabs cannot be empty." }
+        for (rate in slabs) {
+            require(rate in 0.0..100.0) { "GST slab rate $rate out of bounds (0..100)." }
         }
-        return Result.success(Unit)
     }
 
-    private fun validateBankFdRates(banks: List<BankFdRateSeed>): Result<Unit> {
-        if (banks.isEmpty() ||
-            banks.any {
-                it.bankId.isBlank() ||
-                    it.bankName.isBlank() ||
-                    !it.generalRate.isFinite() ||
-                    it.generalRate < 0.0 ||
-                    it.generalRate > 25.0 ||
-                    !it.seniorRate.isFinite() ||
-                    it.seniorRate < 0.0 ||
-                    it.seniorRate > 25.0
+    private fun validateBankFdRates(rates: List<BankFdRateSeed>): Result<Unit> = runCatching {
+        for (row in rates) {
+            require(row.bankId.isNotBlank() && row.bankName.isNotBlank()) {
+                "BankFdRateSeed must have non-blank bankId and bankName."
             }
-        ) {
-            return Result.failure(IllegalArgumentException("Invalid bankFdRates entries in rates config."))
-        }
-        return Result.success(Unit)
-    }
-
-    private fun validateApyTable(rows: List<ApyContributionRow>): Result<Unit> {
-        if (rows.isEmpty() || rows.any { it.entryAge !in 18..40 || it.pension1000 <= 0.0 || it.pension5000 <= 0.0 }) {
-            return Result.failure(IllegalArgumentException("Invalid apyTable entries in schemes config."))
-        }
-        return Result.success(Unit)
-    }
-
-    private fun validatePmsymTable(rows: List<PmsymContributionRow>): Result<Unit> {
-        if (rows.isEmpty() || rows.any { it.entryAge !in 18..40 || it.monthlyContribution <= 0.0 }) {
-            return Result.failure(IllegalArgumentException("Invalid pmsymTable entries in schemes config."))
-        }
-        return Result.success(Unit)
-    }
-
-    private fun validateSeniorPensionSchemes(schemes: List<SeniorSchemeStatusRule>): Result<Unit> {
-        if (schemes.isEmpty() ||
-            schemes.any {
-                it.id.isBlank() ||
-                    it.name.isBlank() ||
-                    !it.ratePercent.isFinite() ||
-                    it.ratePercent < 0.0 ||
-                    it.ratePercent > 50.0
-            }
-        ) {
-            return Result.failure(IllegalArgumentException("Invalid seniorPensionSchemes entries in schemes config."))
-        }
-        return Result.success(Unit)
-    }
-
-    private fun validateTaxYears(years: List<TaxYearRules>): Result<Unit> {
-        if (years.isEmpty()) {
-            return Result.failure(IllegalArgumentException("taxYears must not be empty when present."))
-        }
-        val seenFy = HashSet<String>(years.size)
-        for (fy in years) {
-            if (fy.fyCode.isBlank() || !seenFy.add(fy.fyCode)) {
-                return Result.failure(IllegalArgumentException("Invalid or duplicate fyCode '${fy.fyCode}'."))
-            }
-            if (!isValidIsoCalendarDate(fy.effectiveFrom)) {
-                return Result.failure(IllegalArgumentException("Invalid effectiveFrom '${fy.effectiveFrom}' for ${fy.fyCode}."))
-            }
-            if (!fy.cessPercent.isFinite() || fy.cessPercent < 0.0 || fy.cessPercent > 25.0) {
-                return Result.failure(IllegalArgumentException("Invalid cessPercent ${fy.cessPercent} for ${fy.fyCode}."))
-            }
-            listOf(fy.newRegime, fy.oldRegime).forEach { regime ->
-                validateSlabList(regime.slabsGeneral, "${fy.fyCode} ${regime.regimeId} general")
-                    .onFailure { return Result.failure(it) }
-                regime.slabsSenior?.let {
-                    validateSlabList(it, "${fy.fyCode} ${regime.regimeId} senior")
-                        .onFailure { err -> return Result.failure(err) }
-                }
-                regime.slabsSuperSenior?.let {
-                    validateSlabList(it, "${fy.fyCode} ${regime.regimeId} superSenior")
-                        .onFailure { err -> return Result.failure(err) }
-                }
-                if (regime.rebateIncomeLimit < 0.0 || regime.maxRebateAmount < 0.0 || regime.standardDeductionSalaried < 0.0) {
-                    return Result.failure(IllegalArgumentException("Negative regime limit in ${fy.fyCode} ${regime.regimeId}."))
-                }
+            require(row.generalRate in 0.0..40.0 && row.seniorRate in 0.0..40.0) {
+                "Bank FD rate out of bounds (0..40%) for ${row.bankId}."
             }
         }
-        return Result.success(Unit)
     }
 
-    private fun validateSlabList(slabs: List<TaxSlabBand>, label: String): Result<Unit> {
-        if (slabs.isEmpty()) {
-            return Result.failure(IllegalArgumentException("Empty slabs for $label."))
+    private fun validateApyTable(rows: List<ApyContributionRow>): Result<Unit> = runCatching {
+        for (row in rows) {
+            require(row.entryAge in 18..40) { "APY entryAge ${row.entryAge} must be between 18 and 40." }
+            require(row.pension1000 > 0 && row.pension5000 >= row.pension1000) {
+                "Invalid APY contribution values for age ${row.entryAge}."
+            }
         }
-        var previousUpTo = 0.0
-        for ((index, band) in slabs.withIndex()) {
-            if (!band.ratePercent.isFinite() || band.ratePercent < 0.0 || band.ratePercent > 100.0) {
-                return Result.failure(IllegalArgumentException("Invalid slab rate ${band.ratePercent} in $label."))
+    }
+
+    private fun validatePmsymTable(rows: List<PmsymContributionRow>): Result<Unit> = runCatching {
+        for (row in rows) {
+            require(row.entryAge in 18..40) { "PM-SYM entryAge ${row.entryAge} must be between 18 and 40." }
+            require(row.monthlyContribution > 0) { "PM-SYM contribution must be > 0." }
+        }
+    }
+
+    private fun validateSeniorPensionSchemes(schemes: List<SeniorSchemeStatusRule>): Result<Unit> = runCatching {
+        for (scheme in schemes) {
+            require(scheme.id.isNotBlank() && scheme.name.isNotBlank()) {
+                "Senior pension scheme id/name cannot be blank."
+            }
+            require(scheme.ratePercent in 0.0..40.0) {
+                "Senior pension scheme '${scheme.id}' rate ${scheme.ratePercent} out of bounds (0..40%)."
+            }
+        }
+    }
+
+    private fun validateTaxYears(taxYears: List<TaxYearRules>): Result<Unit> = runCatching {
+        require(taxYears.isNotEmpty()) { "taxYears cannot be empty." }
+        for (fy in taxYears) {
+            require(fy.fyCode.isNotBlank()) { "fyCode cannot be blank." }
+            require(isValidIsoCalendarDate(fy.effectiveFrom)) {
+                "Invalid effectiveFrom '${fy.effectiveFrom}' on ${fy.fyCode}."
+            }
+            require(fy.cessPercent in 0.0..100.0) {
+                "cessPercent ${fy.cessPercent} out of bounds on ${fy.fyCode}."
+            }
+            validateSlabList(fy.newRegime.slabsGeneral, "${fy.fyCode} newRegime.slabsGeneral").getOrThrow()
+            validateSlabList(fy.oldRegime.slabsGeneral, "${fy.fyCode} oldRegime.slabsGeneral").getOrThrow()
+            fy.oldRegime.slabsSenior?.let {
+                validateSlabList(it, "${fy.fyCode} oldRegime.slabsSenior").getOrThrow()
+            }
+            fy.oldRegime.slabsSuperSenior?.let {
+                validateSlabList(it, "${fy.fyCode} oldRegime.slabsSuperSenior").getOrThrow()
+            }
+        }
+    }
+
+    private fun validateSlabList(slabs: List<TaxSlabBand>, contextLabel: String): Result<Unit> = runCatching {
+        require(slabs.isNotEmpty()) { "$contextLabel cannot be empty." }
+        var prevUpTo = -1.0
+        for ((idx, band) in slabs.withIndex()) {
+            require(band.ratePercent in 0.0..100.0) {
+                "Invalid tax slab rate ${band.ratePercent}% in $contextLabel."
             }
             val upTo = band.upTo
-            if (upTo == null) {
-                if (index != slabs.lastIndex) {
-                    return Result.failure(
-                        IllegalArgumentException("Unbounded slab (upTo = null) must be last in $label.")
-                    )
+            if (upTo != null) {
+                require(upTo > prevUpTo) {
+                    "Tax slabs in $contextLabel must be in strictly ascending order of upTo ($upTo <= $prevUpTo)."
                 }
+                prevUpTo = upTo
             } else {
-                if (!upTo.isFinite() || upTo <= previousUpTo) {
-                    return Result.failure(
-                        IllegalArgumentException("Tax slabs must be in strictly ascending order in $label (got $upTo after $previousUpTo).")
-                    )
+                require(idx == slabs.lastIndex) {
+                    "Null upTo (top slab) is only allowed on the final slab in $contextLabel."
                 }
-                previousUpTo = upTo
             }
         }
-        return Result.success(Unit)
     }
 
-    /**
-     * Validates a manual user override value against sensible financial bounds based on unit.
-     */
-    fun validateManualOverride(item: ResolvedConfigItem, rawInput: String): Result<String> {
-        val trimmed = rawInput.trim()
-        if (trimmed.isEmpty()) {
-            return Result.failure(IllegalArgumentException("Value cannot be empty."))
-        }
-        if (!item.isEditableNumeric) {
-            if (trimmed.length > 500) {
-                return Result.failure(IllegalArgumentException("Text must be 500 characters or fewer."))
+    fun validateManualOverride(item: ResolvedConfigItem, rawValue: String): Result<String> = runCatching {
+        val trimmed = rawValue.trim()
+        require(trimmed.isNotEmpty()) { "Value cannot be empty." }
+        if (item.isEditableNumeric) {
+            val parsed = trimmed.toDoubleOrNull()
+                ?: throw IllegalArgumentException("Please enter a valid number.")
+            require(parsed.isFinite() && parsed >= 0.0) { "Value must be a non-negative number." }
+            validateHardBounds(item.key, parsed, item.unit)?.let { boundErr ->
+                throw IllegalArgumentException(boundErr)
             }
-            return Result.success(trimmed)
+            ConfigScalar(trimmed, parsed).formattedNumber()
+        } else {
+            trimmed
         }
-        val parsed = trimmed.toDoubleOrNull()
-            ?: return Result.failure(IllegalArgumentException("Enter a valid number."))
-        if (!parsed.isFinite() || parsed < 0.0) {
-            return Result.failure(IllegalArgumentException("Value must be zero or positive."))
-        }
-        val lowerUnit = item.unit.lowercase()
-        when {
-            lowerUnit.contains("%") -> {
-                if (parsed > 100.0) {
-                    return Result.failure(IllegalArgumentException("Percentage must be between 0% and 100%."))
-                }
-            }
-            lowerUnit.contains("year") -> {
-                if (parsed > 100.0) {
-                    return Result.failure(IllegalArgumentException("Years must be between 0 and 100."))
-                }
-            }
-            else -> {
-                if (parsed > 1_000_000_000.0) {
-                    return Result.failure(IllegalArgumentException("Amount exceeds supported maximum."))
-                }
-            }
-        }
-        return Result.success(ConfigScalar(trimmed, parsed).formattedNumber())
     }
 }

@@ -3,21 +3,6 @@ package com.jyotirmoyb.loan.data.remote
 import com.squareup.moshi.JsonClass
 
 @JsonClass(generateAdapter = true)
-data class UpdateBundleSection(
-    val items: List<RemoteConfigItem>? = null,
-    val bankFdRates: List<BankFdRateSeed>? = null,
-    val taxYears: List<TaxYearRules>? = null,
-    val gstSlabs: List<Double>? = null,
-    val advanceTaxThreshold: Double? = null,
-    val seniorPensionSchemes: List<SeniorSchemeStatusRule>? = null,
-    val apyTable: List<ApyContributionRow>? = null,
-    val pmsymTable: List<PmsymContributionRow>? = null
-)
-
-@JsonClass(generateAdapter = true)
-data class UnresolvedItemNote(val key: String, val reason: String)
-
-@JsonClass(generateAdapter = true)
 data class LoanJbUpdateBundle(
     val bundleVersion: Int = 1,
     val generatedOn: String = "",
@@ -33,18 +18,23 @@ data class LoanJbUpdateBundle(
 )
 
 @JsonClass(generateAdapter = true)
-data class ImportHistoryEntry(
-    val importedAtMillis: Long,
-    val dataVersion: String,
-    val summaryLabel: String,
-    val previousImportedCaches: Map<String, String?> = emptyMap()
+data class UpdateBundleSection(
+    val items: List<RemoteConfigItem> = emptyList(),
+    val bankFdRates: List<BankFdRateSeed>? = null,
+    val taxYears: List<TaxYearRules>? = null,
+    val gstSlabs: List<Double>? = null,
+    val advanceTaxThreshold: Double? = null,
+    val seniorPensionSchemes: List<SeniorSchemeStatusRule>? = null,
+    val apyTable: List<ApyContributionRow>? = null,
+    val pmsymTable: List<PmsymContributionRow>? = null
 )
 
 @JsonClass(generateAdapter = true)
-data class ImportHistoryStore(val entries: List<ImportHistoryEntry> = emptyList())
+data class UnresolvedItemNote(val key: String, val reason: String)
 
 data class BundlePartInfo(val partNumber: Int, val totalParts: Int) {
-    val label: String get() = "PART $partNumber/$totalParts"
+    val label: String
+        get() = "Part $partNumber of $totalParts"
 }
 
 data class BundleItemChange(
@@ -58,7 +48,9 @@ data class BundleItemChange(
     val sourceName: String,
     val sourceUrl: String,
     val lastVerified: String,
-    val incomingItem: RemoteConfigItem
+    val incomingItem: RemoteConfigItem,
+    val isLargeChange: Boolean = false,
+    val plausibilityWarning: String? = null
 )
 
 data class BundleTableChange(
@@ -85,4 +77,30 @@ data class UpdateBundlePreview(
 ) {
     val totalChangeCount: Int
         get() = itemChanges.size + tableChanges.size
+
+    val largeChanges: List<BundleItemChange>
+        get() = itemChanges.filter { it.isLargeChange }
 }
+
+@JsonClass(generateAdapter = true)
+data class ImportHistoryEntry(
+    val importedAtMillis: Long,
+    val dataVersion: String,
+    val summaryLabel: String,
+    val previousImportedCaches: Map<String, String>
+)
+
+@JsonClass(generateAdapter = true)
+data class ImportHistoryStore(val entries: List<ImportHistoryEntry> = emptyList())
+
+/**
+ * Post-import summary report shown after applying an Update Bundle (A.5).
+ */
+data class ImportChangeReport(
+    val dataVersion: String,
+    val generatedOn: String,
+    val changedCount: Int,
+    val confirmedUnchangedCount: Int,
+    val unresolvedCount: Int,
+    val detailsText: String
+)

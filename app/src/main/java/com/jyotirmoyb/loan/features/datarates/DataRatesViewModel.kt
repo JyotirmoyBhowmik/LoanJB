@@ -9,6 +9,8 @@ import com.jyotirmoyb.loan.data.UserPreferences
 import com.jyotirmoyb.loan.data.market.ApiKeyStatusSnapshot
 import com.jyotirmoyb.loan.data.market.MarketApiProviderSlot
 import com.jyotirmoyb.loan.data.remote.ConfigCategory
+import com.jyotirmoyb.loan.data.remote.DataSourceResolver
+import com.jyotirmoyb.loan.data.remote.ImportChangeReport
 import com.jyotirmoyb.loan.data.remote.ResolvedConfigItem
 import com.jyotirmoyb.loan.data.remote.SyncStatus
 import com.jyotirmoyb.loan.data.remote.UpdateBundlePreview
@@ -22,6 +24,8 @@ import kotlinx.coroutines.launch
 data class DataRatesUiState(
     val items: List<ResolvedConfigItem> = emptyList(),
     val selectedCategory: ConfigCategory? = null,
+    val filterNeedsReviewOnly: Boolean = false,
+    val reviewDueCount: Int = 0,
     val useOnlineData: Boolean = true,
     val syncStatus: SyncStatus = SyncStatus(),
     val overrideCount: Int = 0,
@@ -31,11 +35,17 @@ data class DataRatesUiState(
     val importHistoryCount: Int = 0,
     val latestImportSummary: String? = null,
     val pendingBundlePreview: UpdateBundlePreview? = null,
+    val lastImportReport: ImportChangeReport? = null,
     val snackbarMessage: String? = null
 ) {
     val groupedItems: Map<ConfigCategory, List<ResolvedConfigItem>>
         get() {
-            val filtered = if (selectedCategory == null) items else items.filter { it.category == selectedCategory }
+            val baseFiltered = if (filterNeedsReviewOnly) {
+                items.filter { it.isReviewDue() }
+            } else {
+                items
+            }
+            val filtered = if (selectedCategory == null) baseFiltered else baseFiltered.filter { it.category == selectedCategory }
             return ConfigCategory.entries.mapNotNull { cat ->
                 val list = filtered.filter { it.category == cat }
                 if (list.isEmpty()) null else cat to list
@@ -51,8 +61,10 @@ class DataRatesViewModel(application: Application) : AndroidViewModel(applicatio
     private val secureApiKeyStore = AppContainer.provideSecureApiKeyStore(application)
 
     private val _selectedCategory = MutableStateFlow<ConfigCategory?>(null)
+    private val _filterNeedsReviewOnly = MutableStateFlow(false)
     private val _snackbar = MutableStateFlow<String?>(null)
     private val _pendingBundlePreview = MutableStateFlow<UpdateBundlePreview?>(null)
+    private val _lastImportReport = MutableStateFlow<ImportChangeReport?>(null)
 
     val uiState: StateFlow<DataRatesUiState> = combine(
         ratesRepository.resolvedItemsFlow,
@@ -62,7 +74,9 @@ class DataRatesViewModel(application: Application) : AndroidViewModel(applicatio
         ratesRepository.importHistoryCountFlow,
         ratesRepository.latestImportSummaryFlow,
         _selectedCategory,
+        _filterNeedsReviewOnly,
         _pendingBundlePreview,
+        _lastImportReport,
         _snackbar
     ) { args ->
         @Suppress("UNCHECKED_CAST")
@@ -73,12 +87,16 @@ class DataRatesViewModel(application: Application) : AndroidViewModel(applicatio
         val historyCount = args[4] as Int
         val latestSummary = args[5] as String?
         val selectedCat = args[6] as ConfigCategory?
-        val preview = args[7] as UpdateBundlePreview?
-        val snackbar = args[8] as String?
+        val needsReviewOnly = args[7] as Boolean
+        val preview = args[8] as UpdateBundlePreview?
+        val report = args[9] as ImportChangeReport?
+        val snackbar = args[10] as String?
 
         DataRatesUiState(
             items = items,
             selectedCategory = selectedCat,
+            filterNeedsReviewOnly = needsReviewOnly,
+            reviewDueCount = DataSourceResolver.countReviewDueItems(items),
             useOnlineData = prefs.useOnlineData,
             syncStatus = syncStatus,
             overrideCount = items.count { it.isOverridden },
@@ -88,12 +106,17 @@ class DataRatesViewModel(application: Application) : AndroidViewModel(applicatio
             importHistoryCount = historyCount,
             latestImportSummary = latestSummary,
             pendingBundlePreview = preview,
+            lastImportReport = report,
             snackbarMessage = snackbar
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DataRatesUiState())
 
     fun selectCategory(category: ConfigCategory?) {
         _selectedCategory.value = category
+    }
+
+    fun toggleNeedsReviewFilter() {
+        _filterNeedsReviewOnly.value = !_filterNeedsReviewOnly.value
     }
 
     fun setUseOnlineData(enabled: Boolean) {
@@ -174,6 +197,8 @@ class DataRatesViewModel(application: Application) : AndroidViewModel(applicatio
 
     suspend fun exportOverridesJson(): String = ratesRepository.exportOverridesJson()
 
+    suspend fun generateAiUpdateBrief(): String = ratesRepository.generateAiUpdateBrief()
+
     /**
      * Handles either a LoanJB Update Bundle (opens Preview before anything is saved)
      * or a legacy ManualOverridesExport file.
@@ -206,17 +231,29 @@ class DataRatesViewModel(application: Application) : AndroidViewModel(applicatio
                 applyConfirmedUnchanged = applyConfirmedUnchanged
             )
             _pendingBundlePreview.value = null
-            _snackbar.value = res.fold(
+            res.fold(
                 onSuccess = { count ->
-                    appContext.getString(R.string.bundle_applied_summary, count, preview.dataVersion)
+                    _lastImportReport.value = ratesRepository.buildImportChangeReport(
+                        preview = preview,
+                        selectedItemKeys = selectedItemKeys,
+                        selectedTableIds = selectedTableIds,
+                        applyConfirmedUnchanged = applyConfirmedUnchanged
+                    )
+                    _snackbar.value = appContext.getString(R.string.bundle_applied_summary, count, preview.dataVersion)
                 },
-                onFailure = { err -> err.message ?: "Apply failed" }
+                onFailure = { err ->
+                    _snackbar.value = err.message ?: "Apply failed"
+                }
             )
         }
     }
 
     fun dismissBundlePreview() {
         _pendingBundlePreview.value = null
+    }
+
+    fun dismissImportReport() {
+        _lastImportReport.value = null
     }
 
     fun undoLastImport() {

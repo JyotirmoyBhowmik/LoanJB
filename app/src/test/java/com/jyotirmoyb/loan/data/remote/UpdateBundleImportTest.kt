@@ -30,7 +30,7 @@ import org.robolectric.annotation.Config
 import retrofit2.Response
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+@Config(sdk = [36])
 class UpdateBundleImportTest {
 
     private class InMemoryRemoteConfigDao : RemoteConfigDao {
@@ -419,7 +419,7 @@ class UpdateBundleImportTest {
               "unit": "% p.a.",
               "effectiveFrom": "2026-10-15",
               "sourceName": "SBI",
-              "sourceUrl": "https://sbi.co.in/",
+              "sourceUrl": "https://sbi.co.in/web/interest-rates",
               "lastVerified": "2026-11-27"
             }
             """.trimIndent(),
@@ -501,7 +501,7 @@ class UpdateBundleImportTest {
             effectiveFrom = "2026-04-01",
             asOfDate = "27 Nov 2026",
             sourceName = "RBI",
-            sourceUrl = "https://www.rbi.org.in",
+            sourceUrl = "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
             lastVerified = lastVerified,
             source = ConfigValueSource.BUILT_IN,
             defaultValueText = "8.5",
@@ -530,5 +530,81 @@ class UpdateBundleImportTest {
             makeItem(ConfigKeys.HOME_RATE_MIN, ConfigCategory.LOAN_RATES, UNVERIFIED_MARKER)
         )
         assertTrue(DataSourceResolver.isTaxOrLoanDataStale(unverifiedList, thresholdDays = 90, nowMillis = nowMillis))
+    }
+
+    @Test
+    fun reviewByDefaults_andBareHomepageRejection_andHardBounds_andPlausibilityGuard() = runBlocking {
+        // 1. Category reviewBy defaults: market 7d, schemes 100d, bank rates 45d, tax next 1 April
+        assertEquals(
+            "2026-12-14",
+            DataSourceResolver.computeDefaultReviewBy(ConfigCategory.MARKET_DATA, ConfigKeys.RBI_REPO_RATE, "2026-12-07")
+        )
+        assertEquals(
+            "2027-01-21",
+            DataSourceResolver.computeDefaultReviewBy(ConfigCategory.LOAN_RATES, ConfigKeys.HOME_RATE_MIN, "2026-12-07")
+        )
+        assertEquals(
+            "2027-03-17",
+            DataSourceResolver.computeDefaultReviewBy(ConfigCategory.SCHEME_RATES, ConfigKeys.SCHEME_PPF_RATE, "2026-12-07")
+        )
+        assertEquals(
+            "2027-04-01",
+            DataSourceResolver.computeDefaultReviewBy(ConfigCategory.TAX_SLABS, ConfigKeys.TAX_NEW_REBATE_LIMIT, "2026-12-07")
+        )
+
+        // 2. Bare homepage sourceUrl rejected in update bundle
+        val known = seedItems()
+        val bareUrlBundle = sampleBundleJson(sourceUrl = "https://www.rbi.org.in/")
+        assertTrue(RemoteConfigValidator.parseAndValidateUpdateBundle(bareUrlBundle, known).isFailure)
+
+        // 3. Hard bounds: rates 0-40%, percentages 0-100%, prices > 0
+        val outOfBoundsRateBundle = sampleBundleJson(key = ConfigKeys.RBI_REPO_RATE, valueJson = "45.0", unit = "% p.a.")
+        assertTrue(RemoteConfigValidator.parseAndValidateUpdateBundle(outOfBoundsRateBundle, known).isFailure)
+
+        val negativePriceBundle = sampleBundleJson(
+            key = ConfigKeys.MARKET_GOLD_24K_10G,
+            valueJson = "0.0",
+            unit = "INR/10g",
+            sourceUrl = "https://ibjarates.com/rates"
+        )
+        assertTrue(RemoteConfigValidator.parseAndValidateUpdateBundle(negativePriceBundle, known).isFailure)
+
+        // 4. Plausibility guard flags repo rate move > 1.0 pt, gold move > 15%, tax slab change
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val prefs = UserPreferencesRepository(context)
+        val dao = InMemoryRemoteConfigDao()
+        val repo = RatesRepository(dao, prefs, AssetSeedConfigProvider(context), dummyApi)
+
+        val bigJumpBundle = sampleBundleJson(
+            key = ConfigKeys.RBI_REPO_RATE,
+            valueJson = "8.50", // > 1.0 pt move from 5.50
+            extraRatesItems = """
+            {
+              "key": "${ConfigKeys.MARKET_GOLD_24K_10G}",
+              "value": 165000,
+              "unit": "INR/10g",
+              "effectiveFrom": "2026-11-27",
+              "sourceName": "IBJA",
+              "sourceUrl": "https://ibjarates.com/rates",
+              "lastVerified": "2026-11-27"
+            }
+            """.trimIndent(),
+            confirmedUnchangedJson = "[\"${ConfigKeys.SCHEME_PPF_RATE}\"]"
+        )
+        val preview = repo.previewUpdateBundle(bigJumpBundle).getOrThrow()
+        assertEquals(2, preview.largeChanges.size)
+        assertTrue(preview.itemChanges.all { it.isLargeChange && !it.plausibilityWarning.isNullOrBlank() })
+
+        // 5. Post-import change report & AI update brief generator
+        val report = repo.buildImportChangeReport(preview)
+        assertEquals(2, report.changedCount)
+        assertEquals(1, report.confirmedUnchangedCount)
+        assertEquals(1, report.unresolvedCount)
+        assertTrue(report.detailsText.contains("2 changed, 1 confirmed unchanged, 1 unresolved"))
+
+        val brief = repo.generateAiUpdateBrief(todayIso = "2026-12-20")
+        assertTrue(brief.contains("LoanJB Data Update Brief"))
+        assertTrue(brief.contains(ConfigKeys.RBI_REPO_RATE))
+        assertTrue(brief.contains("REVIEW DUE"))
     }
 }

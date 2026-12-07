@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -28,6 +29,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.outlined.CompareArrows
 import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.PictureAsPdf
 import androidx.compose.material.icons.outlined.Savings
 import androidx.compose.material.icons.outlined.Share
@@ -71,6 +73,7 @@ import com.jyotirmoyb.loan.ui.theme.MonoMediumStyle
 import com.jyotirmoyb.loan.ui.theme.MonoSmallStyle
 import com.jyotirmoyb.loan.ui.theme.PrincipalEmerald
 import com.jyotirmoyb.loan.ui.theme.SavingsGreen
+import com.jyotirmoyb.loan.util.ResultCardExporter
 import com.jyotirmoyb.loan.util.ScheduleExporter
 
 @Composable
@@ -401,16 +404,69 @@ fun EmiResultsScreen(
                     Spacer(Modifier.width(3.dp))
                     Text(stringResource(R.string.ui_txt_csv), style = MaterialTheme.typography.labelMedium)
                 }
+                val monthlyEmiMetricLabel = stringResource(R.string.results_monthly_emi)
+                val totalInterestMetricLabel = stringResource(R.string.results_total_interest)
+                val totalPaymentMetricLabel = stringResource(R.string.results_total_payment)
+                val loanFreeDateMetricLabel = stringResource(R.string.results_loan_free_date)
+                OutlinedButton(
+                    onClick = {
+                        val title = uiState.selectedCategory?.name ?: "Loan (EMI)"
+                        val metrics = listOf(
+                            monthlyEmiMetricLabel to CurrencyFormatter.format(result.monthlyEmi, currency, false),
+                            totalInterestMetricLabel to CurrencyFormatter.format(result.totalInterest, currency),
+                            totalPaymentMetricLabel to CurrencyFormatter.format(result.totalPayment, currency),
+                            loanFreeDateMetricLabel to "${result.loanFreeDateLabel} (${result.actualTenureMonths}m)"
+                        )
+                        val res = ResultCardExporter.exportResultImageAndShare(
+                            context = context,
+                            title = title,
+                            subtitle = uiState.variantSummary,
+                            metrics = metrics
+                        )
+                        if (res.isFailure) onShowMessage("Could not share result card")
+                    },
+                    shape = RoundedCornerShape(10.dp),
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+                    modifier = Modifier
+                        .weight(0.9f)
+                        .testTag("results_share_image_btn")
+                ) {
+                    Icon(
+                        Icons.Outlined.Image,
+                        contentDescription = stringResource(R.string.share_result_image),
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(Modifier.width(3.dp))
+                    Text(stringResource(R.string.share_result_image), style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                }
             }
             Spacer(Modifier.height(6.dp))
         }
 
-        // Tab Content
-        Box(modifier = Modifier.weight(1f)) {
-            when (selectedTab) {
-                0 -> YearlyScheduleTab(result = result, currency = currency)
-                1 -> MonthlyScheduleTab(result = result, currency = currency)
-                2 -> GraphTab(input = uiState.input, result = result, currency = currency)
+        // Tab Content (Adaptive: Two-Pane Schedule Table + Chart on Wide Screens >= 700.dp)
+        BoxWithConstraints(modifier = Modifier.weight(1f)) {
+            if (maxWidth >= 700.dp) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .testTag("results_two_pane_container")
+                ) {
+                    Box(modifier = Modifier.weight(1.15f)) {
+                        when (selectedTab) {
+                            0 -> YearlyScheduleTab(result = result, currency = currency)
+                            else -> MonthlyScheduleTab(result = result, currency = currency)
+                        }
+                    }
+                    Box(modifier = Modifier.weight(0.85f)) {
+                        GraphTab(input = uiState.input, result = result, currency = currency)
+                    }
+                }
+            } else {
+                when (selectedTab) {
+                    0 -> YearlyScheduleTab(result = result, currency = currency)
+                    1 -> MonthlyScheduleTab(result = result, currency = currency)
+                    2 -> GraphTab(input = uiState.input, result = result, currency = currency)
+                }
             }
         }
     }

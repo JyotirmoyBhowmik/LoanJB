@@ -62,6 +62,8 @@ fun AppLockScreen(
 ) {
     val context = LocalContext.current
     val activity = context as? FragmentActivity
+    val promptTitle = stringResource(R.string.security_lock_prompt_title)
+    val promptSubtitle = stringResource(R.string.security_lock_prompt_sub)
     var pinInput by remember { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
@@ -91,8 +93,8 @@ fun AppLockScreen(
             }
         )
         val promptInfo = BiometricPrompt.PromptInfo.Builder()
-            .setTitle(context.getString(R.string.security_lock_prompt_title))
-            .setSubtitle(context.getString(R.string.security_lock_prompt_sub))
+            .setTitle(promptTitle)
+            .setSubtitle(promptSubtitle)
             .setAllowedAuthenticators(
                 BiometricManager.Authenticators.BIOMETRIC_STRONG or
                     BiometricManager.Authenticators.DEVICE_CREDENTIAL

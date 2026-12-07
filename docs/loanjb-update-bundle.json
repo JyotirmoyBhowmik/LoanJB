@@ -16,7 +16,8 @@
         "effectiveFrom": "2026-12-04",
         "sourceName": "Reserve Bank of India — Monetary Policy Statement (Dec 2026)",
         "sourceUrl": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
-        "lastVerified": "2026-12-08"
+        "lastVerified": "2026-12-08",
+        "reviewBy": "2026-12-15"
       },
       {
         "key": "market.rbi_sdf_rate",
@@ -29,7 +30,8 @@
         "effectiveFrom": "2026-12-04",
         "sourceName": "Reserve Bank of India — Monetary Policy Statement (Dec 2026)",
         "sourceUrl": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
-        "lastVerified": "2026-12-08"
+        "lastVerified": "2026-12-08",
+        "reviewBy": "2026-12-15"
       },
       {
         "key": "market.rbi_msf_rate",
@@ -42,7 +44,8 @@
         "effectiveFrom": "2026-12-04",
         "sourceName": "Reserve Bank of India — Monetary Policy Statement (Dec 2026)",
         "sourceUrl": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
-        "lastVerified": "2026-12-08"
+        "lastVerified": "2026-12-08",
+        "reviewBy": "2026-12-15"
       },
       {
         "key": "market.rbi_crr",
@@ -54,8 +57,9 @@
         "asOf": "2026-12-04",
         "effectiveFrom": "2026-12-04",
         "sourceName": "Reserve Bank of India — Current Rates",
-        "sourceUrl": "https://www.rbi.org.in/",
-        "lastVerified": "2026-12-08"
+        "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
+        "lastVerified": "2026-12-08",
+        "reviewBy": "2026-12-15"
       }
     ],
     "bankFdRates": [

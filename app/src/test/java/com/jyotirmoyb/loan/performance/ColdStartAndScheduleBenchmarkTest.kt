@@ -35,7 +35,7 @@ import org.robolectric.annotation.Config
  *    deterministic item keys.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+@Config(sdk = [36])
 class ColdStartAndScheduleBenchmarkTest {
 
     @get:Rule
@@ -129,5 +129,26 @@ class ColdStartAndScheduleBenchmarkTest {
         composeTestRule.onNodeWithTag("results_monthly_list").assertIsDisplayed()
         composeTestRule.onNodeWithTag("results_tab_yearly").performClick()
         composeTestRule.onNodeWithTag("results_yearly_list").assertIsDisplayed()
+    }
+
+    @Test
+    fun `baseline profile and macrobenchmark module artifacts exist and cover startup and 360-row schedule`() {
+        val projectRoot = java.io.File(System.getProperty("user.dir") ?: ".")
+            .let { if (it.name == "app") it.parentFile else it }
+        val baselineProf = java.io.File(projectRoot, "app/src/main/baseline-prof.txt")
+        assertTrue("baseline-prof.txt must be committed in app/src/main/", baselineProf.exists())
+        val content = baselineProf.readText()
+        assertTrue(content.contains("HSPLcom/jyotirmoyb/loan/MainActivity;"))
+        assertTrue(content.contains("LoanScheduleGenerator;->generateSchedule"))
+        assertTrue(content.contains("MonthlyScheduleTabKt;->MonthlyScheduleTab"))
+
+        val macrobenchmarkFile = java.io.File(
+            projectRoot,
+            "baselineprofile/src/main/java/com/jyotirmoyb/loan/baselineprofile/StartupAndScheduleMacrobenchmark.kt"
+        )
+        assertTrue("Macrobenchmark generator must exist in :baselineprofile", macrobenchmarkFile.exists())
+        val macroText = macrobenchmarkFile.readText()
+        assertTrue(macroText.contains("StartupMode.COLD"))
+        assertTrue(macroText.contains("scroll360RowSchedule"))
     }
 }
