@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -11,6 +13,7 @@ import com.jyotirmoyb.loan.domain.CurrencyCode
 import com.jyotirmoyb.loan.domain.RegionCode
 import com.jyotirmoyb.loan.ui.theme.AppThemeMode
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 
 private val Context.userPrefsDataStore by preferencesDataStore(name = "loanjb_settings")
@@ -29,8 +32,19 @@ data class UserPreferences(
     val onboardingCompleted: Boolean = false,
     val useOnlineData: Boolean = true,
     val marketStaleHours: Int = 24,
-    val staleDataThresholdDays: Int = 90
-)
+    val staleDataThresholdDays: Int = 90,
+    val fontScale: Float = DEFAULT_FONT_SCALE,
+    val uiScale: Float = DEFAULT_UI_SCALE
+) {
+    companion object {
+        const val MIN_FONT_SCALE = 0.70f
+        const val MAX_FONT_SCALE = 1.30f
+        const val DEFAULT_FONT_SCALE = 0.90f
+        const val MIN_UI_SCALE = 0.70f
+        const val MAX_UI_SCALE = 1.20f
+        const val DEFAULT_UI_SCALE = 0.90f
+    }
+}
 
 class UserPreferencesRepository(private val context: Context) {
 
@@ -49,47 +63,57 @@ class UserPreferencesRepository(private val context: Context) {
         val USE_ONLINE_DATA = booleanPreferencesKey("use_online_data")
         val MARKET_STALE_HOURS = intPreferencesKey("market_stale_hours")
         val STALE_DATA_THRESHOLD_DAYS = intPreferencesKey("stale_data_threshold_days")
+        val FONT_SCALE = floatPreferencesKey("font_scale")
+        val UI_SCALE = floatPreferencesKey("ui_scale")
     }
 
-    val preferencesFlow: Flow<UserPreferences> = context.userPrefsDataStore.data.map { prefs ->
-        val region = runCatching {
-            RegionCode.valueOf(prefs[Keys.REGION] ?: RegionCode.IN.name)
-        }.getOrDefault(RegionCode.IN)
-        val currency = runCatching {
-            CurrencyCode.valueOf(prefs[Keys.CURRENCY] ?: region.defaultCurrency.name)
-        }.getOrDefault(CurrencyCode.INR)
-        val theme = runCatching {
-            AppThemeMode.valueOf(prefs[Keys.THEME] ?: AppThemeMode.LIGHT.name)
-        }.getOrDefault(AppThemeMode.LIGHT)
-        val language = (prefs[Keys.LANGUAGE] ?: "en").takeIf { it == "en" || it == "hi" } ?: "en"
-        val income = prefs[Keys.MONTHLY_INCOME] ?: 150000.0
-        val taxRegime = (prefs[Keys.TAX_REGIME] ?: "NEW").takeIf { it == "NEW" || it == "OLD" } ?: "NEW"
-        val userAge = (prefs[Keys.USER_AGE] ?: 32).coerceIn(18, 85)
-        val riskProfile = (prefs[Keys.RISK_PROFILE] ?: "MODERATE")
-            .takeIf { it in setOf("CONSERVATIVE", "MODERATE", "AGGRESSIVE") } ?: "MODERATE"
-        val appLock = prefs[Keys.APP_LOCK_ENABLED] ?: false
-        val flagSecure = prefs[Keys.FLAG_SECURE_ENABLED] ?: false
-        val onboarded = prefs[Keys.ONBOARDING_COMPLETED] ?: false
-        val useOnlineData = prefs[Keys.USE_ONLINE_DATA] ?: true
-        val staleHours = (prefs[Keys.MARKET_STALE_HOURS] ?: 24).coerceIn(1, 720)
-        val staleDays = (prefs[Keys.STALE_DATA_THRESHOLD_DAYS] ?: 90).coerceIn(7, 365)
-        UserPreferences(
-            region = region,
-            currency = currency,
-            themeMode = theme,
-            languageCode = language,
-            monthlyIncome = income,
-            preferredTaxRegime = taxRegime,
-            userAge = userAge,
-            riskProfile = riskProfile,
-            appLockEnabled = appLock,
-            flagSecureEnabled = flagSecure,
-            onboardingCompleted = onboarded,
-            useOnlineData = useOnlineData,
-            marketStaleHours = staleHours,
-            staleDataThresholdDays = staleDays
-        )
-    }
+    val preferencesFlow: Flow<UserPreferences> = context.userPrefsDataStore.data
+        .catch { emit(emptyPreferences()) }
+        .map { prefs ->
+            val region = runCatching {
+                RegionCode.valueOf(prefs[Keys.REGION] ?: RegionCode.IN.name)
+            }.getOrDefault(RegionCode.IN)
+            val currency = runCatching {
+                CurrencyCode.valueOf(prefs[Keys.CURRENCY] ?: region.defaultCurrency.name)
+            }.getOrDefault(CurrencyCode.INR)
+            val theme = runCatching {
+                AppThemeMode.valueOf(prefs[Keys.THEME] ?: AppThemeMode.LIGHT.name)
+            }.getOrDefault(AppThemeMode.LIGHT)
+            val language = (prefs[Keys.LANGUAGE] ?: "en").takeIf { it == "en" || it == "hi" } ?: "en"
+            val income = prefs[Keys.MONTHLY_INCOME] ?: 150000.0
+            val taxRegime = (prefs[Keys.TAX_REGIME] ?: "NEW").takeIf { it == "NEW" || it == "OLD" } ?: "NEW"
+            val userAge = (prefs[Keys.USER_AGE] ?: 32).coerceIn(18, 85)
+            val riskProfile = (prefs[Keys.RISK_PROFILE] ?: "MODERATE")
+                .takeIf { it in setOf("CONSERVATIVE", "MODERATE", "AGGRESSIVE") } ?: "MODERATE"
+            val appLock = prefs[Keys.APP_LOCK_ENABLED] ?: false
+            val flagSecure = prefs[Keys.FLAG_SECURE_ENABLED] ?: false
+            val onboarded = prefs[Keys.ONBOARDING_COMPLETED] ?: false
+            val useOnlineData = prefs[Keys.USE_ONLINE_DATA] ?: true
+            val staleHours = (prefs[Keys.MARKET_STALE_HOURS] ?: 24).coerceIn(1, 720)
+            val staleDays = (prefs[Keys.STALE_DATA_THRESHOLD_DAYS] ?: 90).coerceIn(7, 365)
+            val fontScale = (prefs[Keys.FONT_SCALE] ?: UserPreferences.DEFAULT_FONT_SCALE)
+                .coerceIn(UserPreferences.MIN_FONT_SCALE, UserPreferences.MAX_FONT_SCALE)
+            val uiScale = (prefs[Keys.UI_SCALE] ?: UserPreferences.DEFAULT_UI_SCALE)
+                .coerceIn(UserPreferences.MIN_UI_SCALE, UserPreferences.MAX_UI_SCALE)
+            UserPreferences(
+                region = region,
+                currency = currency,
+                themeMode = theme,
+                languageCode = language,
+                monthlyIncome = income,
+                preferredTaxRegime = taxRegime,
+                userAge = userAge,
+                riskProfile = riskProfile,
+                appLockEnabled = appLock,
+                flagSecureEnabled = flagSecure,
+                onboardingCompleted = onboarded,
+                useOnlineData = useOnlineData,
+                marketStaleHours = staleHours,
+                staleDataThresholdDays = staleDays,
+                fontScale = fontScale,
+                uiScale = uiScale
+            )
+        }
 
     suspend fun setRegion(region: RegionCode) {
         context.userPrefsDataStore.edit {
@@ -155,6 +179,23 @@ class UserPreferencesRepository(private val context: Context) {
 
     suspend fun setStaleDataThresholdDays(days: Int) {
         context.userPrefsDataStore.edit { it[Keys.STALE_DATA_THRESHOLD_DAYS] = days.coerceIn(7, 365) }
+    }
+
+    suspend fun setFontScale(scale: Float) {
+        val clamped = scale.coerceIn(UserPreferences.MIN_FONT_SCALE, UserPreferences.MAX_FONT_SCALE)
+        context.userPrefsDataStore.edit { it[Keys.FONT_SCALE] = clamped }
+    }
+
+    suspend fun setUiScale(scale: Float) {
+        val clamped = scale.coerceIn(UserPreferences.MIN_UI_SCALE, UserPreferences.MAX_UI_SCALE)
+        context.userPrefsDataStore.edit { it[Keys.UI_SCALE] = clamped }
+    }
+
+    suspend fun resetDisplayScale() {
+        context.userPrefsDataStore.edit {
+            it[Keys.FONT_SCALE] = UserPreferences.DEFAULT_FONT_SCALE
+            it[Keys.UI_SCALE] = UserPreferences.DEFAULT_UI_SCALE
+        }
     }
 
     suspend fun resetPreferences() {

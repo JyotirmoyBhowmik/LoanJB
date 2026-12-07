@@ -2,16 +2,19 @@ name: Validate Remote Config JSON
 
 on:
   push:
-    branches: [ main ]
     paths:
       - 'remote-config/**'
+      - 'app/src/main/assets/remote-config/**'
       - '.github/workflows/validate-config.yml'
   pull_request:
     paths:
       - 'remote-config/**'
+      - 'app/src/main/assets/remote-config/**'
+      - '.github/workflows/validate-config.yml'
+  workflow_dispatch:
 
 jobs:
-  validate-json-schema:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -23,29 +26,98 @@ jobs:
           python-version: '3.12'
 
       - name: Install jsonschema
-        run: pip install jsonschema
+        run: pip install --no-cache-dir jsonschema
 
-      - name: Validate all remote-config JSON files against schema
+      - name: Validate JSON schema, verified dates, asOf fields & asset parity
         run: |
-          python3 - << 'EOF'
-          import glob, json, sys
-          from jsonschema import validate, ValidationError
+          python3 - <<'PY'
+          import datetime
+          import filecmp
+          import json
+          import pathlib
+          import re
+          import sys
+          import jsonschema
 
-          with open("remote-config/schema.json", "r", encoding="utf-8") as f:
-              schema = json.load(f)
+          ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
-          files = sorted(p for p in glob.glob("remote-config/*.json") if not p.endswith("schema.json"))
-          if not files:
-              print("No remote-config JSON files found!")
+          def is_valid_iso_date(val):
+              if not isinstance(val, str) or not ISO_DATE_RE.match(val):
+                  return False
+              try:
+                  datetime.date.fromisoformat(val)
+                  return True
+              except ValueError:
+                  return False
+
+          schema_path = pathlib.Path("remote-config/schema.json")
+          schema = json.loads(schema_path.read_text(encoding="utf-8"))
+          validator = jsonschema.Draft7Validator(schema)
+
+          files = ["rates.json", "taxslabs.json", "schemes.json", "articles.json"]
+          errors = []
+
+          for fname in files:
+              root_path = pathlib.Path("remote-config") / fname
+              asset_path = pathlib.Path("app/src/main/assets/remote-config") / fname
+
+              if not root_path.exists():
+                  errors.append(f"Missing {root_path}")
+                  continue
+              if not asset_path.exists():
+                  errors.append(f"Missing {asset_path}")
+                  continue
+
+              if not filecmp.cmp(root_path, asset_path, shallow=False):
+                  errors.append(
+                      f"Mismatch between {root_path} and {asset_path}. "
+                      "Run `:app:syncRemoteConfigAssets` so both copies are byte-identical."
+                  )
+
+              for path in (root_path, asset_path):
+                  try:
+                      data = json.loads(path.read_text(encoding="utf-8"))
+                  except Exception as exc:
+                      errors.append(f"{path}: invalid JSON ({exc})")
+                      continue
+
+                  for err in validator.iter_errors(data):
+                      loc = ".".join(str(p) for p in err.path)
+                      errors.append(f"{path} [{loc}]: {err.message}")
+
+                  seen = set()
+                  for item in data.get("items", []):
+                      key = item.get("key", "<missing-key>")
+                      if key in seen:
+                          errors.append(f"{path}: duplicate key '{key}'")
+                      seen.add(key)
+
+                      last_verified = item.get("lastVerified")
+                      if not is_valid_iso_date(last_verified) or str(last_verified).upper() == "UNVERIFIED":
+                          errors.append(
+                              f"{path} [{key}]: lastVerified must be a verified YYYY-MM-DD date, got '{last_verified}'"
+                          )
+
+                      as_of = item.get("asOf")
+                      if not is_valid_iso_date(as_of):
+                          errors.append(
+                              f"{path} [{key}]: missing or invalid asOf date (expected YYYY-MM-DD), got '{as_of}'"
+                          )
+
+                      val = item.get("value")
+                      if isinstance(val, (int, float)) and val < 0:
+                          errors.append(f"{path}: negative numeric value for '{key}': {val}")
+
+                  print(
+                      f"Checked {path}: {len(data.get('items', []))} items, "
+                      f"version {data.get('dataVersion')}, publishedOn {data.get('publishedOn')}"
+                  )
+
+          if errors:
+              print("\nRemote config validation FAILED:", file=sys.stderr)
+              for e in errors:
+                  print(f" - {e}", file=sys.stderr)
               sys.exit(1)
 
-          for path in files:
-              with open(path, "r", encoding="utf-8") as f:
-                  data = json.load(f)
-              try:
-                  validate(instance=data, schema=schema)
-                  print(f"OK: {path} ({len(data['items'])} items, v{data['dataVersion']})")
-              except ValidationError as e:
-                  print(f"SCHEMA ERROR in {path}: {e.message}")
-                  sys.exit(1)
-          EOF
+          print("\nAll remote-config and bundled asset files are valid, verified, and byte-identical.")
+          PY

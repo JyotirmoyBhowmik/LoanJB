@@ -71,7 +71,7 @@ object DataSourceResolver {
                 val asOfIso = if (manual != null && manual.updatedOnDate.isNotBlank()) {
                     manual.updatedOnDate
                 } else {
-                    basePublishedOn
+                    baseItem.asOf?.takeIf { RemoteConfigValidator.isValidIsoCalendarDate(it) } ?: basePublishedOn
                 }
                 val lastVerified = if (manual != null) {
                     manual.updatedOnDate.ifBlank { baseItem.lastVerified }
@@ -158,6 +158,7 @@ object DataSourceResolver {
     private fun hasItemDiff(candidate: RemoteConfigItem, seed: RemoteConfigItem): Boolean =
         candidate.value.formattedNumber() != seed.value.formattedNumber() ||
             candidate.lastVerified != seed.lastVerified ||
+            candidate.asOf != seed.asOf ||
             candidate.effectiveFrom != seed.effectiveFrom ||
             candidate.sourceName != seed.sourceName ||
             candidate.sourceUrl != seed.sourceUrl
@@ -178,17 +179,22 @@ object DataSourceResolver {
         }
 
         if (importedWins && importedItem != null) {
-            val pub = importedItem.lastVerified.takeIf { RemoteConfigValidator.isValidIsoCalendarDate(it) }
+            val pub = importedItem.asOf?.takeIf { RemoteConfigValidator.isValidIsoCalendarDate(it) }
+                ?: importedItem.lastVerified.takeIf { RemoteConfigValidator.isValidIsoCalendarDate(it) }
                 ?: importedDoc?.publishedOn
                 ?: importedItem.effectiveFrom
             return Triple(importedItem, ConfigValueSource.IMPORTED, pub)
         }
         if (onlineItem != null) {
-            val pub = onlineDoc?.publishedOn ?: onlineItem.effectiveFrom
+            val pub = onlineItem.asOf?.takeIf { RemoteConfigValidator.isValidIsoCalendarDate(it) }
+                ?: onlineDoc?.publishedOn
+                ?: onlineItem.effectiveFrom
             return Triple(onlineItem, ConfigValueSource.ONLINE, pub)
         }
         if (seedItem != null) {
-            val pub = seedDoc?.publishedOn ?: seedItem.effectiveFrom
+            val pub = seedItem.asOf?.takeIf { RemoteConfigValidator.isValidIsoCalendarDate(it) }
+                ?: seedDoc?.publishedOn
+                ?: seedItem.effectiveFrom
             return Triple(seedItem, ConfigValueSource.BUILT_IN, pub)
         }
         return null

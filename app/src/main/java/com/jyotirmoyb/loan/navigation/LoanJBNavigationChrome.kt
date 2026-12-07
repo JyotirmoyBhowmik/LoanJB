@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -204,7 +205,8 @@ internal fun LoanJBTopBar(
         modifier = Modifier
             .fillMaxWidth()
             .background(headerBrush)
-            .padding(horizontal = 8.dp, vertical = 10.dp),
+            .statusBarsPadding()
+            .padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (isTopLevelTab) {

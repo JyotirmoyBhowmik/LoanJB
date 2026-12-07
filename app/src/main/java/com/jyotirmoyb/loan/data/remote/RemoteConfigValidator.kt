@@ -97,6 +97,11 @@ object RemoteConfigValidator {
                     IllegalArgumentException("Item '${item.key}' has invalid lastVerified '${item.lastVerified}'.")
                 )
             }
+            if (item.asOf != null && !isValidIsoCalendarDate(item.asOf)) {
+                return Result.failure(
+                    IllegalArgumentException("Item '${item.key}' has invalid asOf '${item.asOf}'.")
+                )
+            }
             val numeric = item.value.numericValue
             if (numeric != null && (!numeric.isFinite() || numeric < 0.0)) {
                 return Result.failure(

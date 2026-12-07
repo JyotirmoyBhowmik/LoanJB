@@ -1,6 +1,11 @@
 package com.jyotirmoyb.loan.features.emi.results
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -54,6 +59,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.jyotirmoyb.loan.R
 import com.jyotirmoyb.loan.domain.CurrencyFormatter
 import com.jyotirmoyb.loan.features.emi.EmiUiState
@@ -85,6 +91,13 @@ fun EmiResultsScreen(
     // 0 = Yearly, 1 = Monthly (default), 2 = Graph
     var selectedTab by remember { mutableIntStateOf(1) }
     var showSaveDialog by remember { mutableStateOf(false) }
+    var pendingSaveAction by remember { mutableStateOf<(() -> Unit)?>(null) }
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) {
+        pendingSaveAction?.invoke()
+        pendingSaveAction = null
+    }
 
     val topGradient = Brush.verticalGradient(
         colors = if (isDark) {
@@ -110,7 +123,7 @@ fun EmiResultsScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                    .padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(
@@ -405,11 +418,21 @@ fun EmiResultsScreen(
     if (showSaveDialog) {
         SaveLoanDialog(
             defaultNickname = "${uiState.selectedCategory?.shortName ?: "Loan"} Plan",
-            defaultEmiDay = uiState.input.emiDayOfMonth.coerceIn(1, 28),
+            defaultEmiDay = uiState.input.emiDayOfMonth.coerceIn(1, 31),
             onDismiss = { showSaveDialog = false },
             onConfirm = { nickname, lender, reminder, daysBefore, emiDay, autoDebitNach ->
                 showSaveDialog = false
-                onSaveLoan(nickname, lender, reminder, daysBefore, emiDay, autoDebitNach)
+                val saveAction = { onSaveLoan(nickname, lender, reminder, daysBefore, emiDay, autoDebitNach) }
+                val needsNotifPermission = reminder &&
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                    ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+                    PackageManager.PERMISSION_GRANTED
+                if (needsNotifPermission) {
+                    pendingSaveAction = saveAction
+                    notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                } else {
+                    saveAction()
+                }
             }
         )
     }
@@ -496,7 +519,7 @@ private fun SaveLoanDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val emiDay = (emiDayText.toIntOrNull() ?: defaultEmiDay).coerceIn(1, 28)
+                    val emiDay = (emiDayText.toIntOrNull() ?: defaultEmiDay).coerceIn(1, 31)
                     onConfirm(nickname, lender, reminderEnabled, 3, emiDay, autoDebitNach)
                 },
                 modifier = Modifier.testTag("save_loan_confirm_btn")

@@ -13,9 +13,10 @@
 }
 -keep class * extends com.squareup.moshi.JsonAdapter { *; }
 
-# Keep sealed scalar model and enums serialized by Moshi by name
--keep class com.jyotirmoyb.loan.data.remote.ConfigScalar { *; }
--keep class com.jyotirmoyb.loan.data.remote.ConfigScalar$* { *; }
+# Keep sealed scalar model, domain/remote/backup Moshi models, and enums serialized by Moshi by name
+-keep class com.jyotirmoyb.loan.data.remote.** { *; }
+-keep class com.jyotirmoyb.loan.domain.** { *; }
+-keep class com.jyotirmoyb.loan.data.security.EncryptedBackupEnvelope { *; }
 -keep enum com.jyotirmoyb.loan.domain.RegionCode { *; }
 -keep enum com.jyotirmoyb.loan.domain.CurrencyCode { *; }
 -keep enum com.jyotirmoyb.loan.domain.PrepaymentMode { *; }
@@ -49,6 +50,7 @@
 -keep @androidx.room.Entity class * { *; }
 -keep @androidx.room.Dao interface * { *; }
 -keep class com.jyotirmoyb.loan.data.*_Impl { *; }
+-keep class com.jyotirmoyb.loan.data.**.*_Impl { *; }
 -dontwarn androidx.room.paging.**
 
 # Application, BroadcastReceivers, and AppWidgetProviders referenced in AndroidManifest.xml

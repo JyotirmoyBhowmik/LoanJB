@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -16,8 +17,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -32,7 +35,7 @@ import com.jyotirmoyb.loan.ui.theme.LoanJBTheme
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        runCatching { installSplashScreen() }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
@@ -91,14 +94,22 @@ fun LoanJBApp(profileViewModel: ProfileViewModel = viewModel()) {
         prevAppLockEnabled = prefs.appLockEnabled
     }
 
-    LoanJBTheme(themeMode = prefs.themeMode) {
+    LoanJBTheme(
+        themeMode = prefs.themeMode,
+        fontScale = prefs.fontScale,
+        uiScale = prefs.uiScale
+    ) {
         when {
             !profileState.isPreferencesLoaded -> {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(MaterialTheme.colorScheme.background)
-                )
+                        .testTag("startup_loading_screen"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                }
             }
             prefs.appLockEnabled && !sessionUnlocked -> {
                 AppLockScreen(

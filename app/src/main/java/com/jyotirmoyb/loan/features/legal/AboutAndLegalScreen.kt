@@ -73,31 +73,31 @@ val OFFICIAL_DATA_SOURCE_CREDITS = listOf(
         id = "rbi_monetary",
         title = "RBI Monetary Policy & Retail Lending Directions",
         authority = "Reserve Bank of India (RBI)",
-        asOfDate = "As of Q3 FY 2025-26 (Verified 2026-10-15)",
-        configArtifact = "rates.json (schema v2)",
-        scopeDescription = "Policy Repo Rate (6.50%), SDF/MSF/CRR/SLR, EBLR benchmark defaults, RBI KFS reducing-balance norms, and secured loan LTV caps."
+        asOfDate = "As of Dec 2026 MPC (Verified 2026-12-07)",
+        configArtifact = "rates.json (schema v1)",
+        scopeDescription = "Policy Repo Rate (6.00%), SDF (5.75%), MSF (6.25%), CRR (3.00%), EBLR benchmark defaults, RBI KFS reducing-balance norms, and secured loan LTV caps."
     ),
     DataSourceCredit(
         id = "dea_small_savings",
         title = "Government Small Savings & Post Office Schemes",
         authority = "Dept. of Economic Affairs (MoF) & India Post",
-        asOfDate = "As of Q3 FY 2025-26 (Oct–Dec Quarter)",
-        configArtifact = "schemes.json (schema v2)",
-        scopeDescription = "PPF (7.1%), Sukanya Samriddhi (8.2%), SCSS (8.2%), NSC (7.7%), KVP (7.5%), Post Office MIS/TD/RD, EPF (8.25%), APY, PM-SYM, and PMVVY status."
+        asOfDate = "As of Q3 FY 2026-27 (Oct–Dec 2026, Verified 2026-12-07)",
+        configArtifact = "schemes.json (schema v1)",
+        scopeDescription = "PPF (7.1%), Sukanya Samriddhi (8.2%), SCSS (8.2%), NSC (7.7%), KVP (7.5%, 115m), Post Office MIS/TD/RD, EPF (8.25%), APY, PM-SYM, and PMVVY status."
     ),
     DataSourceCredit(
         id = "cbdt_income_tax",
-        title = "Indian Income Tax Act, Slabs, Rebates & TDS Rules",
+        title = "Income-tax Act, 2025 & Legacy 1961 Act Slabs, Rebates & TDS Rules",
         authority = "Central Board of Direct Taxes (CBDT) / Income Tax Dept.",
-        asOfDate = "As of FY 2025-26 (AY 2026-27) & FY 2024-25",
-        configArtifact = "taxslabs.json (schema v2)",
-        scopeDescription = "New vs Old Regime tax slabs, Sec 87A rebate & marginal relief, standard deduction (₹75,000 New / ₹50,000 Old), Sec 24(b)/80C/80D/80CCD caps, HRA rules, LTCG/STCG, and Sec 194A FD TDS thresholds."
+        asOfDate = "As of FY 2026-27 (Income-tax Act, 2025) & prior FYs (Verified 2026-12-07)",
+        configArtifact = "taxslabs.json (schema v1)",
+        scopeDescription = "New Regime default (Sec 202 / prev. 115BAC), Sec 156 (prev. 87A) rebate & marginal relief, standard deduction (₹75,000 New / ₹50,000 Old), Sec 22/123/126/124 caps, HRA, LTCG/STCG, and Sec 393 (prev. 194A) FD TDS thresholds."
     ),
     DataSourceCredit(
         id = "gst_council",
         title = "Goods and Services Tax (GST) Rates on Financial Services",
         authority = "GST Council of India",
-        asOfDate = "As of FY 2025-26",
+        asOfDate = "As of FY 2026-27 (Verified 2026-12-07)",
         configArtifact = "taxslabs.json & rates.json",
         scopeDescription = "18% standard GST on loan processing fees, foreclosure charges, and credit card EMI interest; CGST/SGST/IGST slab calculator."
     ),

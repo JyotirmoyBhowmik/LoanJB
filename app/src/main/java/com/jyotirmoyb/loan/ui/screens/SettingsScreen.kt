@@ -2,8 +2,11 @@ package com.jyotirmoyb.loan.ui.screens
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -11,16 +14,22 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccountBalance
+import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.Backup
 import androidx.compose.material.icons.outlined.DeleteForever
 import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.RestartAlt
 import androidx.compose.material.icons.outlined.Restore
+import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -29,6 +38,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -37,6 +48,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -57,7 +69,10 @@ import com.jyotirmoyb.loan.ui.components.NumericInputField
 import com.jyotirmoyb.loan.ui.components.SectionAccentHeader
 import com.jyotirmoyb.loan.ui.theme.AppThemeMode
 import com.jyotirmoyb.loan.ui.theme.DangerRed
+import com.jyotirmoyb.loan.ui.theme.MonoMediumStyle
+import com.jyotirmoyb.loan.ui.theme.TealPrimaryDark
 import com.jyotirmoyb.loan.util.ScheduleExporter
+import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
 @Composable
@@ -80,7 +95,11 @@ fun SettingsScreen(
     onRestoreBackupJson: (String, String?) -> Unit,
     onResetAllData: () -> Unit,
     onShowMessage: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onSetFontScale: (Float) -> Unit = {},
+    onSetUiScale: (Float) -> Unit = {},
+    onResetDisplayScale: () -> Unit = {},
+    headerContent: (@Composable () -> Unit)? = null
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -136,10 +155,29 @@ fun SettingsScreen(
     }
 
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier
+            .fillMaxSize()
+            .testTag("settings_list"),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        if (headerContent != null) {
+            item(key = "settings_header") {
+                headerContent()
+            }
+        }
+
+        // Dynamic Font & Display Size Sliders
+        item(key = "settings_display_size") {
+            DisplaySizeSettingsCard(
+                fontScale = preferences.fontScale,
+                uiScale = preferences.uiScale,
+                onSetFontScale = onSetFontScale,
+                onSetUiScale = onSetUiScale,
+                onResetDisplayScale = onResetDisplayScale
+            )
+        }
+
         // Language & Appearance
         item {
             FintechCard {
@@ -524,5 +562,202 @@ fun SettingsScreen(
             },
             dismissButton = { TextButton(onClick = { showResetConfirm = false }) { Text(stringResource(R.string.ui_txt_cancel)) } }
         )
+    }
+}
+
+@Composable
+private fun DisplaySizeSettingsCard(
+    fontScale: Float,
+    uiScale: Float,
+    onSetFontScale: (Float) -> Unit,
+    onSetUiScale: (Float) -> Unit,
+    onResetDisplayScale: () -> Unit
+) {
+    val fontPct = (fontScale * 100f).roundToInt()
+    val uiPct = (uiScale * 100f).roundToInt()
+    val isDefault = kotlin.math.abs(fontScale - UserPreferences.DEFAULT_FONT_SCALE) < 0.01f &&
+        kotlin.math.abs(uiScale - UserPreferences.DEFAULT_UI_SCALE) < 0.01f
+
+    FintechCard(modifier = Modifier.testTag("settings_display_size_card")) {
+        SectionAccentHeader(
+            title = stringResource(R.string.settings_display_size_title),
+            badge = stringResource(R.string.settings_display_size_badge, fontPct, uiPct),
+            accentColor = TealPrimaryDark
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = stringResource(R.string.settings_display_size_subtitle),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(Modifier.height(10.dp))
+
+        // Live preview strip showing both icon and text scale in real time
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(12.dp),
+            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(32.dp)
+                        .background(TealPrimaryDark.copy(alpha = 0.14f), CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.AccountBalance,
+                        contentDescription = null,
+                        tint = TealPrimaryDark,
+                        modifier = Modifier.size(17.dp)
+                    )
+                }
+                Spacer(Modifier.width(10.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.settings_preview_sample_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_preview_sample_subtitle),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.settings_preview_sample_amount),
+                    style = MonoMediumStyle,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
+
+        // Font Size dynamic slider
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.settings_font_size_label),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold
+            )
+            Text(
+                text = stringResource(R.string.ui_txt_fmt_361cec, fontPct.toString()),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.testTag("settings_font_scale_value")
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.TextFields,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(14.dp)
+            )
+            Slider(
+                value = fontScale.coerceIn(UserPreferences.MIN_FONT_SCALE, UserPreferences.MAX_FONT_SCALE),
+                onValueChange = { raw ->
+                    val stepped = (raw * 100f).roundToInt() / 100f
+                    onSetFontScale(stepped)
+                },
+                valueRange = UserPreferences.MIN_FONT_SCALE..UserPreferences.MAX_FONT_SCALE,
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("settings_font_scale_slider")
+            )
+            Icon(
+                imageVector = Icons.Outlined.TextFields,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(22.dp)
+            )
+        }
+
+        Spacer(Modifier.height(6.dp))
+
+        // Icon & UI Size dynamic slider
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.settings_ui_size_label),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold
+            )
+            Text(
+                text = stringResource(R.string.ui_txt_fmt_361cec, uiPct.toString()),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.testTag("settings_ui_scale_value")
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Apps,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(14.dp)
+            )
+            Slider(
+                value = uiScale.coerceIn(UserPreferences.MIN_UI_SCALE, UserPreferences.MAX_UI_SCALE),
+                onValueChange = { raw ->
+                    val stepped = (raw * 100f).roundToInt() / 100f
+                    onSetUiScale(stepped)
+                },
+                valueRange = UserPreferences.MIN_UI_SCALE..UserPreferences.MAX_UI_SCALE,
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("settings_ui_scale_slider")
+            )
+            Icon(
+                imageVector = Icons.Outlined.Apps,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(22.dp)
+            )
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End
+        ) {
+            TextButton(
+                onClick = onResetDisplayScale,
+                enabled = !isDefault,
+                modifier = Modifier.testTag("settings_reset_display_size_btn")
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.RestartAlt,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.settings_reset_display_size))
+            }
+        }
     }
 }

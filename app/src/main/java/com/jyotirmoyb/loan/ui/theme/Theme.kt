@@ -10,11 +10,15 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
+import com.jyotirmoyb.loan.data.UserPreferences
 
 enum class AppThemeMode { SYSTEM, LIGHT, DARK }
 
@@ -82,11 +86,26 @@ val LoanJBShapes = Shapes(
 )
 
 @Composable
-fun LoanJBTheme(themeMode: AppThemeMode = AppThemeMode.LIGHT, content: @Composable () -> Unit) {
+fun LoanJBTheme(
+    themeMode: AppThemeMode = AppThemeMode.LIGHT,
+    fontScale: Float = UserPreferences.DEFAULT_FONT_SCALE,
+    uiScale: Float = UserPreferences.DEFAULT_UI_SCALE,
+    content: @Composable () -> Unit
+) {
     val useDark = when (themeMode) {
         AppThemeMode.SYSTEM -> isSystemInDarkTheme()
         AppThemeMode.LIGHT -> false
         AppThemeMode.DARK -> true
+    }
+
+    val safeUiScale = uiScale.coerceIn(UserPreferences.MIN_UI_SCALE, UserPreferences.MAX_UI_SCALE)
+    val safeFontScale = fontScale.coerceIn(UserPreferences.MIN_FONT_SCALE, UserPreferences.MAX_FONT_SCALE)
+    val baseDensity = LocalDensity.current
+    val scaledDensity = remember(baseDensity, safeUiScale, safeFontScale) {
+        Density(
+            density = baseDensity.density * safeUiScale,
+            fontScale = baseDensity.fontScale * (safeFontScale / safeUiScale)
+        )
     }
 
     val view = LocalView.current
@@ -101,7 +120,10 @@ fun LoanJBTheme(themeMode: AppThemeMode = AppThemeMode.LIGHT, content: @Composab
         }
     }
 
-    CompositionLocalProvider(LocalIsDarkTheme provides useDark) {
+    CompositionLocalProvider(
+        LocalIsDarkTheme provides useDark,
+        LocalDensity provides scaledDensity
+    ) {
         MaterialTheme(
             colorScheme = if (useDark) DarkColors else LightColors,
             typography = LoanJBTypography,

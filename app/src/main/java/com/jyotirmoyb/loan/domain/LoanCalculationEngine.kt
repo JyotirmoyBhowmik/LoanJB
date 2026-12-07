@@ -198,13 +198,21 @@ object LoanCalculationEngine {
         val totalFees: Double
     )
 
+    internal fun daysInMonth(year: Int, monthOneBased: Int): Int = when (monthOneBased.coerceIn(1, 12)) {
+        1, 3, 5, 7, 8, 10, 12 -> 31
+        4, 6, 9, 11 -> 30
+        2 -> if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) 29 else 28
+        else -> 31
+    }
+
     internal fun computeLoanFreeDate(input: CalculationInput, totalMonths: Int): String {
         val months = max(1, totalMonths)
         val totalM = (input.startMonth - 1) + (months - 1)
         val finalMonth = ((totalM % 12) + 12) % 12 + 1
         val finalYear = input.startYear + (totalM / 12)
         val day = if (input.proRataFirstMonthEnabled) input.emiDayOfMonth else input.startDay
-        return MoneyMath.formatDateDdMmmYyyy(day.coerceIn(1, 28), finalMonth, finalYear)
+        val maxDay = daysInMonth(finalYear, finalMonth)
+        return MoneyMath.formatDateDdMmmYyyy(day.coerceIn(1, maxDay), finalMonth, finalYear)
     }
 
     private fun calculateAmortizingLoan(

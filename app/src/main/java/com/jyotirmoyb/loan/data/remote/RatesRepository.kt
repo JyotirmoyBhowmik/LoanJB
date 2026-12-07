@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -36,7 +37,8 @@ class RatesRepository(
     private val remoteConfigDao: RemoteConfigDao,
     private val prefsRepo: UserPreferencesRepository,
     private val seedProvider: SeedConfigProvider,
-    private val api: RemoteConfigApi = createDefaultApi()
+    private val api: RemoteConfigApi = createDefaultApi(),
+    private val pinnedPublicKeyBase64: String? = null
 ) {
     private val moshi = RemoteConfigMoshi.instance
     private val overridesExportAdapter = moshi.adapter(ManualOverridesExport::class.java).indent("  ")
@@ -69,7 +71,7 @@ class RatesRepository(
             useOnlineData = useOnlineData,
             importedDocuments = importedDocs
         )
-    }
+    }.flowOn(Dispatchers.IO)
 
     val resolvedMapFlow: Flow<Map<String, ResolvedConfigItem>> =
         resolvedItemsFlow.map { list -> list.associateBy { it.key } }
@@ -128,7 +130,7 @@ class RatesRepository(
             fdTdsSeniorThreshold = DataSourceResolver.resolveDouble(resolvedMap, ConfigKeys.TDS_FD_SENIOR_THRESHOLD, 100000.0),
             tdsRateWithPan = DataSourceResolver.resolveDouble(resolvedMap, ConfigKeys.TDS_RATE_WITH_PAN, 10.0),
             tdsRateWithoutPan = DataSourceResolver.resolveDouble(resolvedMap, ConfigKeys.TDS_RATE_WITHOUT_PAN, 20.0),
-            dataVersion = activeDoc?.dataVersion ?: "2026.11.1",
+            dataVersion = activeDoc?.dataVersion ?: "2026.12.1",
             publishedOn = publishedOn,
             asOfDateFormatted = DataSourceResolver.formatIsoToIndiaDate(publishedOn),
             sourceName = sampleItem?.sourceName ?: "Income Tax Act & Finance Act India",
@@ -185,7 +187,7 @@ class RatesRepository(
             ),
             seniorPensionSchemes = activeDoc?.seniorPensionSchemes ?: seedDoc?.seniorPensionSchemes.orEmpty(),
             assetAllocationMatrix = activeDoc?.assetAllocationMatrix ?: seedDoc?.assetAllocationMatrix.orEmpty(),
-            dataVersion = activeDoc?.dataVersion ?: "2026.11.2",
+            dataVersion = activeDoc?.dataVersion ?: "2026.12.1",
             publishedOn = publishedOn,
             asOfDateFormatted = DataSourceResolver.formatIsoToIndiaDate(publishedOn),
             sourceName = sampleItem?.sourceName ?: "PFRDA / EPFO / Ministry of Finance India",
@@ -284,24 +286,36 @@ class RatesRepository(
                     }
                     in 200..299 -> {
                         val bodyText = response.body()?.string().orEmpty()
-                        val validated = RemoteConfigValidator.parseAndValidate(bodyText, moshi)
-                        if (validated.isSuccess) {
-                            val doc = validated.getOrThrow()
-                            val etag = response.headers()["ETag"] ?: existingCache?.etag
-                            remoteConfigDao.upsertCache(
-                                RemoteConfigCacheEntity(
-                                    fileName = fileName,
-                                    rawJson = bodyText,
-                                    etag = etag,
-                                    dataVersion = doc.dataVersion,
-                                    publishedOn = doc.publishedOn,
-                                    fetchedAtMillis = now
-                                )
+                        val pinnedKey = pinnedPublicKeyBase64?.takeIf { it.isNotBlank() }
+                        val signatureValid = pinnedKey == null ||
+                            RemoteConfigSignatureVerifier.verifyDetachedSignature(
+                                payload = bodyText.toByteArray(Charsets.UTF_8),
+                                signatureBase64 = response.headers()[REMOTE_CONFIG_SIGNATURE_HEADER],
+                                publicKeyX509Base64 = pinnedKey
                             )
-                            updated++
-                        } else {
+                        if (!signatureValid) {
                             failed++
-                            errors.add("$fileName: schema invalid")
+                            errors.add("$fileName: signature invalid")
+                        } else {
+                            val validated = RemoteConfigValidator.parseAndValidate(bodyText, moshi)
+                            if (validated.isSuccess) {
+                                val doc = validated.getOrThrow()
+                                val etag = response.headers()["ETag"] ?: existingCache?.etag
+                                remoteConfigDao.upsertCache(
+                                    RemoteConfigCacheEntity(
+                                        fileName = fileName,
+                                        rawJson = bodyText,
+                                        etag = etag,
+                                        dataVersion = doc.dataVersion,
+                                        publishedOn = doc.publishedOn,
+                                        fetchedAtMillis = now
+                                    )
+                                )
+                                updated++
+                            } else {
+                                failed++
+                                errors.add("$fileName: schema invalid")
+                            }
                         }
                     }
                     else -> {

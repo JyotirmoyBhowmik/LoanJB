@@ -40,7 +40,7 @@ fun ComingSoonScreen(moduleId: String, onBack: () -> Unit, modifier: Modifier = 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(horizontal = 16.dp, vertical = 20.dp)
             .testTag("coming_soon_screen")
     ) {
         IconButton(

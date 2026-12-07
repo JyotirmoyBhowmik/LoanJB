@@ -63,7 +63,7 @@ private fun defaultIndianInput(): CalculationInput {
         startMonth = cal.get(Calendar.MONTH) + 1,
         startDay = cal.get(Calendar.DAY_OF_MONTH),
         emiDayOfMonth = 5,
-        benchmarkRatePercent = 6.5,
+        benchmarkRatePercent = 6.0,
         spreadPercent = 2.0,
         processingFeePercent = 0.0,
         prepaymentFeePercent = 0.0,
@@ -154,7 +154,7 @@ class EmiViewModel(application: Application) :
                     val vid = selectedMap[g.id]
                     g.variants.firstOrNull { it.id == vid }?.ruleFlag
                 }
-                val repo = DataSourceResolver.resolveDouble(resolvedMap, ConfigKeys.RBI_REPO_RATE, 6.5)
+                val repo = DataSourceResolver.resolveDouble(resolvedMap, ConfigKeys.RBI_REPO_RATE, 6.0)
                 val spread = DataSourceResolver.resolveDouble(resolvedMap, ConfigKeys.HOME_EBLR_SPREAD, 2.0)
                 val defaultEblr = LoanCalculationEngine.roundPaisa(repo + spread)
                 _input.value = _input.value.copy(
@@ -195,7 +195,7 @@ class EmiViewModel(application: Application) :
         val resolved = state.resolvedConfig
         val flags = state.input.ruleFlags.toSet()
         if (flags.contains("RATE_EBLR")) {
-            val repo = DataSourceResolver.resolveDouble(resolved, ConfigKeys.RBI_REPO_RATE, 6.5)
+            val repo = DataSourceResolver.resolveDouble(resolved, ConfigKeys.RBI_REPO_RATE, 6.0)
             val spread = DataSourceResolver.resolveDouble(resolved, ConfigKeys.HOME_EBLR_SPREAD, 2.0)
             _input.value = _input.value.copy(
                 benchmarkRatePercent = repo,
@@ -242,10 +242,12 @@ class EmiViewModel(application: Application) :
     }
 
     fun setStartDate(year: Int, monthOneBased: Int, day: Int) {
+        val validMonth = monthOneBased.coerceIn(1, 12)
+        val maxDay = LoanCalculationEngine.daysInMonth(year, validMonth)
         _input.value = _input.value.copy(
             startYear = year,
-            startMonth = monthOneBased.coerceIn(1, 12),
-            startDay = day.coerceIn(1, 28)
+            startMonth = validMonth,
+            startDay = day.coerceIn(1, maxDay)
         )
     }
 
@@ -267,7 +269,7 @@ class EmiViewModel(application: Application) :
             }
         }
 
-        val repo = DataSourceResolver.resolveDouble(resolved, ConfigKeys.RBI_REPO_RATE, 6.5)
+        val repo = DataSourceResolver.resolveDouble(resolved, ConfigKeys.RBI_REPO_RATE, 6.0)
         val spread = DataSourceResolver.resolveDouble(resolved, ConfigKeys.HOME_EBLR_SPREAD, 2.0)
 
         val midRate = when {
@@ -425,7 +427,7 @@ class EmiViewModel(application: Application) :
     ) {
         viewModelScope.launch {
             val state = uiState.value
-            val clampedDay = emiDayOfMonth.coerceIn(1, 28)
+            val clampedDay = emiDayOfMonth.coerceIn(1, 31)
             val input = state.input.copy(emiDayOfMonth = clampedDay)
             val category = state.selectedCategory
             val entity = SavedLoanEntity(
@@ -452,7 +454,8 @@ class EmiViewModel(application: Application) :
                     dueMonthOneBased = input.startMonth,
                     dueDay = clampedDay,
                     daysBefore = daysBefore,
-                    autoDebitNach = autoDebitNach
+                    autoDebitNach = autoDebitNach,
+                    monthNumber = firstRow.monthNumber
                 )
             }
             val nachTag = if (autoDebitNach) " (NACH Auto-Debit)" else ""

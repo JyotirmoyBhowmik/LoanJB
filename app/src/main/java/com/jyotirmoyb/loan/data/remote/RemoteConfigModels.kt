@@ -16,8 +16,14 @@ val REMOTE_CONFIG_FILES: List<String> = listOf(
     "articles.json"
 )
 
+/**
+ * Reviewed GitHub Pages release channel (deployed only from validated release tags/workflows,
+ * never directly from unreviewed commits to `main`).
+ */
 const val REMOTE_CONFIG_BASE_URL =
-    "https://raw.githubusercontent.com/JyotirmoyBhowmik/LoanJB/main/"
+    "https://jyotirmoybhowmik.github.io/LoanJB/"
+
+const val REMOTE_CONFIG_SIGNATURE_HEADER = "X-LoanJB-Signature-Ed25519"
 
 const val UNVERIFIED_MARKER = "UNVERIFIED"
 
@@ -294,6 +300,7 @@ data class RemoteConfigItem(
     val sourceName: String,
     val sourceUrl: String = "",
     val lastVerified: String = UNVERIFIED_MARKER,
+    val asOf: String? = null,
     val label: String? = null,
     val category: String? = null,
     val previousValue: Double? = null

@@ -107,12 +107,12 @@ internal fun TrackedLoanEmiDayDialog(loan: TrackedLoanSummary, onDismiss: () -> 
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.ui_txt_monthly_emi_due_day)) },
         text = {
-            NumericInputField("Day of Month (1–28)", dayText, { dayText = it.filter { ch -> ch.isDigit() }.take(2) })
+            NumericInputField("Day of Month (1–31)", dayText, { dayText = it.filter { ch -> ch.isDigit() }.take(2) })
         },
         confirmButton = {
             Button(
                 onClick = {
-                    val day = (dayText.toIntOrNull() ?: loan.emiDayOfMonth).coerceIn(1, 28)
+                    val day = (dayText.toIntOrNull() ?: loan.emiDayOfMonth).coerceIn(1, 31)
                     onDismiss()
                     onConfirm(day)
                 }

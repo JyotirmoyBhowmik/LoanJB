@@ -118,7 +118,7 @@ class MyLoansViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun updateEmiDayOfMonth(summary: TrackedLoanSummary, emiDay: Int) {
-        val clamped = emiDay.coerceIn(1, 28)
+        val clamped = emiDay.coerceIn(1, 31)
         viewModelScope.launch {
             val updatedInput = summary.input.copy(emiDayOfMonth = clamped)
             val updated = summary.entity.copy(
@@ -196,7 +196,8 @@ class MyLoansViewModel(application: Application) : AndroidViewModel(application)
             dueMonthOneBased = summary.nextDueMonth,
             dueDay = summary.emiDayOfMonth,
             daysBefore = summary.entity.reminderDaysBefore,
-            autoDebitNach = summary.autoDebitNach
+            autoDebitNach = summary.autoDebitNach,
+            monthNumber = nextRow.monthNumber
         )
     }
 

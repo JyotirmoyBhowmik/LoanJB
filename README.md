@@ -96,21 +96,20 @@ Add any default interest rates, caps, or thresholds to the appropriate asset fil
 
 ## 3. How to Update Remote-Config Files (`rates.json`, `schemes.json`, `taxslabs.json`, `articles.json`)
 
-All financial rates and tax laws are stored in versioned JSON files under `app/src/main/assets/` and mirrored by the remote config schema:
+All financial rates and tax laws live in versioned JSON files under **`remote-config/`**. Gradle's `syncRemoteConfigAssets` task automatically copies them into `app/src/main/assets/remote-config/` during `preBuild`, and CI (`validate-config.yml`) verifies schema validity, rejects `"UNVERIFIED"` / missing `asOf`, and ensures both copies stay byte-identical.
 
 | File | Purpose | Key Metadata Fields |
 | :--- | :--- | :--- |
-| `app/src/main/assets/rates.json` | RBI Repo/SDF/MSF/CRR/SLR, loan benchmark defaults, bank FD/RD rates, Gold/Silver, USD-INR, Sensex/Nifty, 10Y G-Sec, inflation & planner defaults | `schemaVersion`, `version`, `asOf`, `lastVerified`, `source`, `items` |
-| `app/src/main/assets/schemes.json` | PPF, SSY, SCSS, NSC, KVP, POMIS, MSSC, EPF/EPS, NPS, APY, PM-SYM, PMVVY rules & `isOpenToNewEntries` flags | `schemaVersion`, `version`, `asOf`, `lastVerified`, `source`, `schemes` |
-| `app/src/main/assets/taxslabs.json` | Versioned per-FY New vs Old regime slabs, standard deduction, 87A rebate & marginal relief, surcharge, 4% cess, HRA, GST slabs, Capital Gains rules | `schemaVersion`, `version`, `defaultFy`, `asOf`, `lastVerified`, `financialYears` |
-| `app/src/main/assets/articles.json` | Metadata catalog for the 32+ bundled offline Markdown guides (`assets/articles/*.md`) and remote article updates | `version`, `asOf`, `articles` |
+| `remote-config/rates.json` | RBI Repo/SDF/MSF/CRR, loan benchmark defaults, bank FD/RD rates, Gold/Silver, USD-INR, Sensex/Nifty, 10Y G-Sec, inflation & planner defaults | `schemaVersion`, `dataVersion`, `publishedOn`, `asOf`, `lastVerified`, `sourceUrl`, `items` |
+| `remote-config/schemes.json` | PPF, SSY, SCSS, NSC, KVP, POMIS, MSSC, EPF/EPS, NPS, APY, PM-SYM, senior schemes & `isOpenToNewEntries` flags | `schemaVersion`, `dataVersion`, `publishedOn`, `asOf`, `lastVerified`, `items`, `apyTable`, `seniorPensionSchemes` |
+| `remote-config/taxslabs.json` | Versioned per-FY New vs Old regime slabs (incl. Income-tax Act, 2025 for FY 2026-27), standard deduction, rebate & marginal relief, surcharge, 4% cess, HRA, GST slabs, Capital Gains & TDS rules | `schemaVersion`, `dataVersion`, `publishedOn`, `asOf`, `lastVerified`, `taxYears` |
+| `remote-config/articles.json` | Metadata catalog for the 32+ bundled offline Markdown guides (`assets/articles/*.md`) and remote article updates | `schemaVersion`, `dataVersion`, `publishedOn`, `articles` |
 
 ### Updating a Rate or Rule
-1. Open the target JSON file in `app/src/main/assets/`.
-2. Increment the top-level `"version"` integer.
-3. Update `"asOf"` and `"lastVerified"` (ISO `YYYY-MM-DD`).
-4. For individual items in `rates.json`, update `"value"`, `"asOf"`, `"source"`, and optional `"min"` / `"max"` validation bounds.
-5. For senior/government schemes in `schemes.json` that close or reopen to new enrollments, set `"isOpenToNewEntries": false` (or `true`) and update `"statusBannerText"`.
+1. Open the canonical JSON file in `remote-config/`.
+2. Bump `"dataVersion"` and `"publishedOn"` (ISO `YYYY-MM-DD`).
+3. Update `"value"`, `"asOf"`, `"lastVerified"` (never `"UNVERIFIED"`), `"sourceName"`, and HTTPS `"sourceUrl"` on modified items.
+4. Run `gradle :app:syncRemoteConfigAssets` (or any normal build) to sync `app/src/main/assets/remote-config/` automatically.
 
 ---
 
@@ -119,7 +118,7 @@ All financial rates and tax laws are stored in versioned JSON files under `app/s
 You can keep LoanJB's RBI policy rates, bank FD bands, small-savings schemes, and income-tax slabs up to date without waiting for an app release by importing a validated JSON update bundle on-device.
 
 ### Step-by-Step Workflow
-1. **Upload the brief to your AI tool:** Open your preferred AI assistant with web browsing enabled and upload **`LoanJB_Data_Update_Brief.md`** (which lists every tracked config key, expected unit, and official RBI / CBDT / India Post / DEA / PFRDA sources). Ask it to verify current official values and output a JSON file matching the LoanJB update-bundle format below.
+1. **Upload the brief to your AI tool:** Open your preferred AI assistant with web browsing enabled and upload **[`docs/LoanJB_Data_Update_Brief.md`](docs/LoanJB_Data_Update_Brief.md)** (which lists every tracked config key, expected unit, and official RBI / CBDT / India Post / DEA / PFRDA sources). Ask it to verify current official values and output a JSON file matching the LoanJB update-bundle format below (see sample in [`docs/loanjb-update-bundle.json`](docs/loanjb-update-bundle.json)).
 2. **Import the JSON file on your phone:** Save the generated `.json` file (max **1 MB**) to your device, open LoanJB, and navigate to **Profile → Data & Rates → Import update file**.
 3. **Preview every change before saving:** LoanJB validates every key, numeric type, unit, HTTPS `sourceUrl`, `effectiveFrom`, `lastVerified` (`YYYY-MM-DD`, rejecting `"UNVERIFIED"`), and tax-slab ordering before showing the **Preview Data Update** dialog:
    - Each rate change is shown as **`Label: old → new`**, along with its effective date and source name.
@@ -205,7 +204,7 @@ Before publishing an updated JSON bundle (either via an app update or your remot
 
 ### Prerequisites
 - **JDK 17**
-- **Android SDK 36** (`minSdk = 26`, `targetSdk = 36`)
+- **Android SDK 36** (`minSdk = 24`, `targetSdk = 36`)
 
 ### Run Static Analysis, Unit/UI Tests, Lint & Builds
 ```bash

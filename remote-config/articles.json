@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "2026.11.2",
-  "publishedOn": "2026-11-26",
+  "dataVersion": "2026.12.1",
+  "publishedOn": "2026-12-07",
   "items": [
     {
       "key": "article.eblr_vs_mclr",
@@ -12,7 +12,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "LoanJB Editorial (Seed)",
       "sourceUrl": "https://www.rbi.org.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "article.reduce_tenure_vs_emi",
@@ -23,7 +24,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "LoanJB Editorial (Seed)",
       "sourceUrl": "https://www.rbi.org.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "article.rc_hypothecation_form35",
@@ -34,7 +36,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "MoRTH Parivahan (Seed)",
       "sourceUrl": "https://parivahan.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     }
   ],
   "articles": [

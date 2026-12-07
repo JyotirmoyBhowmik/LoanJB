@@ -77,7 +77,7 @@ data class CalculationInput(
     val emiDayOfMonth: Int = 5, // 1..31
     val proRataFirstMonthEnabled: Boolean = false,
     // Benchmark / MCLR / Hybrid
-    val benchmarkRatePercent: Double = 6.5, // RBI Repo / EBLR benchmark (from rates.json)
+    val benchmarkRatePercent: Double = 6.0, // RBI Repo / EBLR benchmark (from rates.json)
     val spreadPercent: Double = 2.0, // Bank spread over EBLR
     val mclrResetMonths: Int = 6, // 6 or 12 months reset for legacy MCLR
     val rateChanges: List<RateChangeEvent> = emptyList(),

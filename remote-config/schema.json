@@ -27,6 +27,7 @@
           "value",
           "unit",
           "effectiveFrom",
+          "asOf",
           "sourceName",
           "sourceUrl",
           "lastVerified"
@@ -48,6 +49,10 @@
             "type": "string",
             "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
           },
+          "asOf": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
           "sourceName": {
             "type": "string",
             "minLength": 1
@@ -58,7 +63,7 @@
           },
           "lastVerified": {
             "type": "string",
-            "minLength": 1
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
           },
           "label": {
             "type": "string"

@@ -77,17 +77,35 @@ fun ProfileScreen(
     onOpenLoanGuide: () -> Unit,
     onOpenCompare: () -> Unit,
     onReplayOnboarding: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onSetFontScale: (Float) -> Unit = {},
+    onSetUiScale: (Float) -> Unit = {},
+    onResetDisplayScale: () -> Unit = {}
 ) {
-    Column(modifier = modifier.fillMaxSize()) {
-        // Quick Workspace Entry Header inside Profile tab
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .padding(top = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
+    SettingsScreen(
+        preferences = uiState.preferences,
+        catalog = uiState.catalog,
+        serializeCatalog = serializeCatalog,
+        createEncryptedBackupJson = createEncryptedBackupJson,
+        onSetLanguage = onSetLanguage,
+        onSetRegion = onSetRegion,
+        onSetCurrency = onSetCurrency,
+        onSetThemeMode = onSetThemeMode,
+        onSetMonthlyIncome = onSetMonthlyIncome,
+        onSetTaxRegime = onSetTaxRegime,
+        onSetUserAge = onSetUserAge,
+        onSetRiskProfile = onSetRiskProfile,
+        onSaveCatalogObject = onSaveCatalogObject,
+        onSaveCatalogRawJson = onSaveCatalogRawJson,
+        onResetCatalogDefault = onResetCatalogDefault,
+        onRestoreBackupJson = onRestoreBackupJson,
+        onResetAllData = onResetAllData,
+        onShowMessage = onShowMessage,
+        onSetFontScale = onSetFontScale,
+        onSetUiScale = onSetUiScale,
+        onResetDisplayScale = onResetDisplayScale,
+        modifier = modifier.fillMaxSize(),
+        headerContent = {
             FintechCard {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -133,9 +151,7 @@ fun ProfileScreen(
                     icon = Icons.Outlined.AccountBalanceWallet,
                     tint = TealPrimaryDark,
                     title = stringResource(R.string.hub_saved_loans_title),
-                    subtitle = if (uiState.savedLoansCount >
-                        0
-                    ) {
+                    subtitle = if (uiState.savedLoansCount > 0) {
                         "${uiState.savedLoansCount} tracked loan(s) • EMI reminders & DTI"
                     } else {
                         stringResource(R.string.hub_saved_loans_sub)
@@ -181,30 +197,7 @@ fun ProfileScreen(
                 }
             }
         }
-
-        // SettingsScreen (Language, Theme, Region, Currency, Financial Defaults, Catalog, Encrypted Backup/Restore, Reset)
-        SettingsScreen(
-            preferences = uiState.preferences,
-            catalog = uiState.catalog,
-            serializeCatalog = serializeCatalog,
-            createEncryptedBackupJson = createEncryptedBackupJson,
-            onSetLanguage = onSetLanguage,
-            onSetRegion = onSetRegion,
-            onSetCurrency = onSetCurrency,
-            onSetThemeMode = onSetThemeMode,
-            onSetMonthlyIncome = onSetMonthlyIncome,
-            onSetTaxRegime = onSetTaxRegime,
-            onSetUserAge = onSetUserAge,
-            onSetRiskProfile = onSetRiskProfile,
-            onSaveCatalogObject = onSaveCatalogObject,
-            onSaveCatalogRawJson = onSaveCatalogRawJson,
-            onResetCatalogDefault = onResetCatalogDefault,
-            onRestoreBackupJson = onRestoreBackupJson,
-            onResetAllData = onResetAllData,
-            onShowMessage = onShowMessage,
-            modifier = Modifier.weight(1f)
-        )
-    }
+    )
 }
 
 @Composable
@@ -227,13 +220,13 @@ private fun ProfileQuickRow(icon: ImageVector, tint: Color, title: String, subti
         ) {
             Box(
                 modifier = Modifier
-                    .size(36.dp)
+                    .size(32.dp)
                     .background(tint.copy(alpha = 0.14f), CircleShape),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
+                Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
             }
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(10.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                 Text(
@@ -246,7 +239,7 @@ private fun ProfileQuickRow(icon: ImageVector, tint: Color, title: String, subti
                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                 contentDescription = title,
                 tint = tint,
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(16.dp)
             )
         }
     }

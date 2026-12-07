@@ -662,6 +662,7 @@
     <string name="notif_emi_due_title">EMI Due Soon: %1$s</string>
     <string name="notif_nach_body">Auto-debit (NACH) EMI of %1$s is due in %2$d day(s). Ensure sufficient bank balance.</string>
     <string name="notif_emi_due_body">Upcoming EMI of %1$s is due in %2$d day(s). Open LoanJB to mark it paid.</string>
+    <string name="notif_action_mark_paid">Mark Paid</string>
     <string name="export_csv_title">LoanJB Amortization Schedule - %1$s</string>
     <string name="export_csv_currency">Currency</string>
     <string name="export_csv_monthly_emi">Monthly EMI</string>
@@ -932,7 +933,7 @@
     <string name="ui_txt_month_s_saved">%1$s: %2$s • %3$s month(s) saved</string>
     <string name="ui_txt_monthly">Monthly</string>
     <string name="ui_txt_monthly_emi_due_date">Monthly EMI Due Date</string>
-    <string name="ui_txt_monthly_emi_due_date_day_1_28">Monthly EMI Due Date (Day 1–28)</string>
+    <string name="ui_txt_monthly_emi_due_date_day_1_28">Monthly EMI Due Date (Day 1–31)</string>
     <string name="ui_txt_monthly_emi_due_day">Monthly EMI Due Day</string>
     <string name="ui_txt_monthly_obligations">MONTHLY OBLIGATIONS</string>
     <string name="ui_txt_monthly_sip_share_across_goals">Monthly SIP Share Across Goals</string>
@@ -1072,4 +1073,13 @@
     <string name="ui_txt_yrs_4c2f7f">%1$s yrs</string>
     <string name="ui_txt_yrs_668acc">%1$s • %2$s yrs @ %3$s</string>
     <string name="ui_txt_yrs_early">%1$s yrs early</string>
+    <string name="settings_display_size_title">Font &amp; Display Size</string>
+    <string name="settings_display_size_badge">%1$d%% / %2$d%%</string>
+    <string name="settings_display_size_subtitle">Adjust text and icon size across the entire app in real time.</string>
+    <string name="settings_font_size_label">Font Size</string>
+    <string name="settings_ui_size_label">Icon &amp; UI Size</string>
+    <string name="settings_reset_display_size">Reset Size</string>
+    <string name="settings_preview_sample_title">Home Loan EMI</string>
+    <string name="settings_preview_sample_subtitle">Live text &amp; icon preview</string>
+    <string name="settings_preview_sample_amount">₹43,391</string>
 </resources>

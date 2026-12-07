@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "2026.11.1",
-  "publishedOn": "2026-11-25",
+  "dataVersion": "2026.12.1",
+  "publishedOn": "2026-12-07",
   "items": [
     {
       "key": "scheme.epf.rate",
@@ -12,7 +12,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "EPFO India (Seed)",
       "sourceUrl": "https://www.epfindia.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.ppf.rate",
@@ -23,7 +24,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.ssy.rate",
@@ -34,7 +36,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.scss.rate",
@@ -45,7 +48,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.pmay.max_subsidy",
@@ -56,7 +60,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "MoHUA PMAY-U 2.0 (Seed)",
       "sourceUrl": "https://pmaymis.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.mudra.shishu_cap",
@@ -67,7 +72,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "PMMY Mudra (Seed)",
       "sourceUrl": "https://www.mudra.org.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.mudra.kishore_cap",
@@ -78,7 +84,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "PMMY Mudra (Seed)",
       "sourceUrl": "https://www.mudra.org.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.mudra.tarun_cap",
@@ -89,7 +96,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "PMMY Mudra (Seed)",
       "sourceUrl": "https://www.mudra.org.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.mudra.tarun_plus_cap",
@@ -100,7 +108,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "PMMY Mudra Union Budget (Seed)",
       "sourceUrl": "https://www.mudra.org.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.small_savings.quarter",
@@ -111,7 +120,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Dept. of Economic Affairs (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.ppf.yearly_cap",
@@ -122,7 +132,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "PPF Scheme Rules, MoF India (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.ppf.tenure_years",
@@ -133,7 +144,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "PPF Scheme Rules, MoF India (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.ppf.extension_block_years",
@@ -144,7 +156,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "PPF Scheme Rules, MoF India (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.ssy.yearly_cap",
@@ -155,7 +168,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "SSY Scheme Rules, MoF India (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.ssy.deposit_years",
@@ -166,7 +180,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "SSY Scheme Rules, MoF India (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.ssy.maturity_years",
@@ -177,7 +192,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "SSY Scheme Rules, MoF India (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.nsc.rate",
@@ -188,7 +204,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.nsc.tenure_years",
@@ -199,7 +216,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "India Post NSC Rules (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.scss.max_cap",
@@ -210,7 +228,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "SCSS Rules, MoF India (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.scss.tenure_years",
@@ -221,7 +240,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "SCSS Rules, MoF India (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.pomis.rate",
@@ -232,7 +252,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.pomis.max_single_cap",
@@ -243,7 +264,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "India Post POMIS Rules (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.pomis.max_joint_cap",
@@ -254,7 +276,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "India Post POMIS Rules (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.pomis.tenure_years",
@@ -265,7 +288,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "India Post POMIS Rules (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.potd.rate_1y",
@@ -276,7 +300,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.potd.rate_2y",
@@ -287,7 +312,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.potd.rate_3y",
@@ -298,7 +324,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.potd.rate_5y",
@@ -309,7 +336,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.pord.rate",
@@ -320,7 +348,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.pord.tenure_months",
@@ -331,7 +360,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "India Post RD Rules (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.kvp.rate",
@@ -342,7 +372,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.kvp.doubling_months",
@@ -353,7 +384,8 @@
       "effectiveFrom": "2026-10-01",
       "sourceName": "Ministry of Finance Small Savings (Seed)",
       "sourceUrl": "https://www.indiapost.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.epf.employee_percent",
@@ -364,7 +396,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "EPFO India Statutory Rules (Seed)",
       "sourceUrl": "https://www.epfindia.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.epf.employer_epf_percent",
@@ -375,7 +408,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "EPFO India Statutory Rules (Seed)",
       "sourceUrl": "https://www.epfindia.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.epf.employer_eps_percent",
@@ -386,7 +420,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "EPFO EPS-95 Rules (Seed)",
       "sourceUrl": "https://www.epfindia.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.epf.wage_ceiling",
@@ -397,7 +432,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "EPFO India Statutory Rules (Seed)",
       "sourceUrl": "https://www.epfindia.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.epf.eps_monthly_cap",
@@ -408,7 +444,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "EPFO EPS-95 Rules (Seed)",
       "sourceUrl": "https://www.epfindia.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.nps.expected_return",
@@ -419,7 +456,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "PFRDA NPS Planning Baseline (Seed)",
       "sourceUrl": "https://www.pfrda.org.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.nps.min_annuity_percent",
@@ -430,7 +468,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "PFRDA Exit Regulations (Seed)",
       "sourceUrl": "https://www.pfrda.org.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.nps.max_lumpsum_percent",
@@ -441,7 +480,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "PFRDA Exit Regulations (Seed)",
       "sourceUrl": "https://www.pfrda.org.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.nps.annuity_rate",
@@ -452,7 +492,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "PFRDA Annuity Service Providers (Seed)",
       "sourceUrl": "https://www.pfrda.org.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.nps.small_corpus_full_exit_limit",
@@ -463,7 +504,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "PFRDA Exit Regulations (Seed)",
       "sourceUrl": "https://www.pfrda.org.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.pmsym.assured_pension",
@@ -474,7 +516,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Ministry of Labour & Employment (Seed)",
       "sourceUrl": "https://maandhan.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.pmsym.income_ceiling",
@@ -485,7 +528,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Ministry of Labour & Employment (Seed)",
       "sourceUrl": "https://maandhan.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.retirement.default_inflation",
@@ -496,7 +540,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "India Long-Term CPI Planning Baseline (Seed)",
       "sourceUrl": "https://www.rbi.org.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.retirement.pre_return",
@@ -507,7 +552,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "LoanJB Planning Baseline (Seed)",
       "sourceUrl": "",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "scheme.retirement.post_return",
@@ -518,7 +564,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "LoanJB Planning Baseline (Seed)",
       "sourceUrl": "",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "planner.rules.needs_percent",
@@ -529,7 +576,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Standard Budgeting Rule (Seed)",
       "sourceUrl": "",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "planner.rules.wants_percent",
@@ -540,7 +588,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Standard Budgeting Rule (Seed)",
       "sourceUrl": "",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "planner.rules.savings_percent",
@@ -551,7 +600,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Standard Budgeting Rule (Seed)",
       "sourceUrl": "",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "planner.rules.emergency_months_default",
@@ -562,7 +612,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Personal Finance Planning Baseline (Seed)",
       "sourceUrl": "",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "planner.rules.term_insurance_multiplier",
@@ -573,7 +624,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Personal Finance Planning Baseline (Seed)",
       "sourceUrl": "",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "planner.rules.health_cover_metro",
@@ -584,7 +636,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Personal Finance Planning Baseline (Seed)",
       "sourceUrl": "",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "planner.rules.health_cover_non_metro",
@@ -595,7 +648,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Personal Finance Planning Baseline (Seed)",
       "sourceUrl": "",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     }
   ],
   "apyTable": [

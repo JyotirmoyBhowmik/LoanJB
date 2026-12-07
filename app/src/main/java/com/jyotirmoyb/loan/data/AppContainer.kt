@@ -9,6 +9,15 @@ import com.jyotirmoyb.loan.data.remote.AssetSeedConfigProvider
 import com.jyotirmoyb.loan.data.remote.RatesRepository
 
 object AppContainer {
+    private val prefsLock = Any()
+    private val repoLock = Any()
+    private val ratesLock = Any()
+    private val amfiLock = Any()
+    private val apiKeyLock = Any()
+    private val marketLock = Any()
+    private val articlesLock = Any()
+    private val appLockLock = Any()
+
     @Volatile
     private var prefsRepository: UserPreferencesRepository? = null
 
@@ -33,19 +42,20 @@ object AppContainer {
     @Volatile
     private var appLockManager: com.jyotirmoyb.loan.data.security.AppLockManager? = null
 
-    fun provideAppLockManager(context: Context): com.jyotirmoyb.loan.data.security.AppLockManager = appLockManager ?: synchronized(this) {
-        appLockManager ?: com.jyotirmoyb.loan.data.security.AppLockManager(context.applicationContext).also {
-            appLockManager = it
+    fun provideAppLockManager(context: Context): com.jyotirmoyb.loan.data.security.AppLockManager =
+        appLockManager ?: synchronized(appLockLock) {
+            appLockManager ?: com.jyotirmoyb.loan.data.security.AppLockManager(context.applicationContext).also {
+                appLockManager = it
+            }
         }
-    }
 
-    fun providePreferencesRepository(context: Context): UserPreferencesRepository = prefsRepository ?: synchronized(this) {
+    fun providePreferencesRepository(context: Context): UserPreferencesRepository = prefsRepository ?: synchronized(prefsLock) {
         prefsRepository ?: UserPreferencesRepository(context.applicationContext).also {
             prefsRepository = it
         }
     }
 
-    fun provideRepository(context: Context): LoanRepository = repository ?: synchronized(this) {
+    fun provideRepository(context: Context): LoanRepository = repository ?: synchronized(repoLock) {
         repository ?: run {
             val appContext = context.applicationContext
             val db = LoanDatabase.getInstance(appContext)
@@ -54,7 +64,7 @@ object AppContainer {
         }.also { repository = it }
     }
 
-    fun provideRatesRepository(context: Context): RatesRepository = ratesRepository ?: synchronized(this) {
+    fun provideRatesRepository(context: Context): RatesRepository = ratesRepository ?: synchronized(ratesLock) {
         ratesRepository ?: run {
             val appContext = context.applicationContext
             val db = LoanDatabase.getInstance(appContext)
@@ -67,7 +77,7 @@ object AppContainer {
         }.also { ratesRepository = it }
     }
 
-    fun provideAmfiNavRepository(context: Context): AmfiNavRepository = amfiNavRepository ?: synchronized(this) {
+    fun provideAmfiNavRepository(context: Context): AmfiNavRepository = amfiNavRepository ?: synchronized(amfiLock) {
         amfiNavRepository ?: run {
             val appContext = context.applicationContext
             val db = LoanDatabase.getInstance(appContext)
@@ -75,13 +85,13 @@ object AppContainer {
         }.also { amfiNavRepository = it }
     }
 
-    fun provideSecureApiKeyStore(context: Context): SecureApiKeyStore = secureApiKeyStore ?: synchronized(this) {
+    fun provideSecureApiKeyStore(context: Context): SecureApiKeyStore = secureApiKeyStore ?: synchronized(apiKeyLock) {
         secureApiKeyStore ?: SecureApiKeyStore(context.applicationContext).also {
             secureApiKeyStore = it
         }
     }
 
-    fun provideMarketRepository(context: Context): MarketRepository = marketRepository ?: synchronized(this) {
+    fun provideMarketRepository(context: Context): MarketRepository = marketRepository ?: synchronized(marketLock) {
         marketRepository ?: run {
             val appContext = context.applicationContext
             val db = LoanDatabase.getInstance(appContext)
@@ -94,7 +104,7 @@ object AppContainer {
         }.also { marketRepository = it }
     }
 
-    fun provideArticlesRepository(context: Context): ArticlesRepository = articlesRepository ?: synchronized(this) {
+    fun provideArticlesRepository(context: Context): ArticlesRepository = articlesRepository ?: synchronized(articlesLock) {
         articlesRepository ?: run {
             val appContext = context.applicationContext
             val db = LoanDatabase.getInstance(appContext)

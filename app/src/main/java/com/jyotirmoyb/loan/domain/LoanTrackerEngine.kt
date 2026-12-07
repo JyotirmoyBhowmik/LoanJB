@@ -111,7 +111,7 @@ object LoanTrackerEngine {
     }
 
     fun evaluateTrackedLoan(entity: SavedLoanEntity, input: CalculationInput, category: LoanCategory? = null): TrackedLoanSummary {
-        val effectiveEmiDay = entity.emiDayOfMonth.coerceIn(1, 28)
+        val effectiveEmiDay = entity.emiDayOfMonth.coerceIn(1, 31)
         val activeInput = input.copy(emiDayOfMonth = effectiveEmiDay)
         val result = LoanCalculationEngine.calculate(activeInput, category)
 
@@ -161,7 +161,8 @@ object LoanTrackerEngine {
         val totalM = (activeInput.startMonth - 1) + nextOffset
         val nextYear = activeInput.startYear + (totalM / 12)
         val nextMonth = ((totalM % 12) + 12) % 12 + 1
-        val nextLabel = if (nextRow != null) "$effectiveEmiDay ${nextRow.monthLabel}" else "Fully Paid"
+        val clampedNextDay = effectiveEmiDay.coerceAtMost(LoanCalculationEngine.daysInMonth(nextYear, nextMonth))
+        val nextLabel = if (nextRow != null) "$clampedNextDay ${nextRow.monthLabel}" else "Fully Paid"
 
         val checklist = buildClosureChecklist(
             categoryId = entity.categoryId,
@@ -219,7 +220,7 @@ object LoanTrackerEngine {
             compareBy<TrackedLoanSummary>(
                 { it.nextDueYear },
                 { it.nextDueMonth },
-                { it.emiDayOfMonth }
+                { it.emiDayOfMonth.coerceAtMost(LoanCalculationEngine.daysInMonth(it.nextDueYear, it.nextDueMonth)) }
             )
         )
         val nextRow = soonest.result.schedule.firstOrNull { it.monthNumber == soonest.nextDueMonthNumber }

@@ -41,8 +41,8 @@ android {
     buildTypes {
         release {
             isCrunchPngs = false
-            isMinifyEnabled = false
-            isShrinkResources = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
             // AI Studio.
@@ -109,7 +109,6 @@ dependencies {
     implementation(libs.converter.moshi)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.coroutines.core)
-    // implementation(libs.logging.interceptor)
     implementation(libs.moshi.kotlin)
     implementation(libs.okhttp)
     implementation(libs.retrofit)
@@ -156,4 +155,14 @@ tasks.register<JacocoReport>("jacocoTestReport") {
             include("outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec", "jacoco/testDebugUnitTest.exec")
         }
     )
+}
+
+val syncRemoteConfigAssets by tasks.registering(Copy::class) {
+    from(rootProject.file("remote-config"))
+    include("rates.json", "taxslabs.json", "schemes.json", "articles.json")
+    into(file("src/main/assets/remote-config"))
+}
+
+tasks.matching { it.name == "preBuild" }.configureEach {
+    dependsOn(syncRemoteConfigAssets)
 }

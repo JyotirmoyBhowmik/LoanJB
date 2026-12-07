@@ -11,8 +11,10 @@ import com.jyotirmoyb.loan.widget.NextEmiWidgetUpdater
 import com.squareup.moshi.JsonClass
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 
 @JsonClass(generateAdapter = true)
@@ -48,7 +50,7 @@ class LoanRepository(private val context: Context, private val dao: LoanDao, pri
     val catalogFlow: Flow<LoanCatalog> = dao.observeCatalogOverride().map { override ->
         val raw = override?.catalogJson ?: defaultCatalogJson
         parseCatalog(raw) ?: parseCatalog(defaultCatalogJson) ?: LoanCatalog()
-    }
+    }.flowOn(Dispatchers.IO)
 
     val savedLoansFlow: Flow<List<SavedLoanEntity>> = dao.observeSavedLoans()
     val compareScenariosFlow: Flow<List<CompareScenarioEntity>> = dao.observeCompareScenarios()
@@ -120,6 +122,9 @@ class LoanRepository(private val context: Context, private val dao: LoanDao, pri
     suspend fun setFlagSecureEnabled(enabled: Boolean) = prefsRepo.setFlagSecureEnabled(enabled)
     suspend fun setOnboardingCompleted(completed: Boolean) = prefsRepo.setOnboardingCompleted(completed)
     suspend fun setUseOnlineData(enabled: Boolean) = prefsRepo.setUseOnlineData(enabled)
+    suspend fun setFontScale(scale: Float) = prefsRepo.setFontScale(scale)
+    suspend fun setUiScale(scale: Float) = prefsRepo.setUiScale(scale)
+    suspend fun resetDisplayScale() = prefsRepo.resetDisplayScale()
 
     suspend fun createBackupJson(): String {
         val prefs = prefsRepo.preferencesFlow.first()

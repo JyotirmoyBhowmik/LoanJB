@@ -78,6 +78,11 @@ class AndroidKeystoreAesGcmEngine(private val keyAlias: String) : AesGcmCryptoEn
  * One-time reader for legacy `androidx.security:security-crypto` [EncryptedSharedPreferences] files.
  * Only invoked if the legacy XML file actually exists on disk, then deleted immediately after
  * values are rewritten in the new Android Keystore AES-256-GCM format.
+ *
+ * Sunset plan: `androidx.security:security-crypto` is deprecated upstream and retained solely
+ * for one-time migration of pre-v3 installs. Remove [LegacyEncryptedPrefsMigrator] and drop
+ * `androidx-security-crypto` from `libs.versions.toml` / `app/build.gradle.kts` starting in **v5.0**
+ * once the legacy upgrade window closes.
  */
 object LegacyEncryptedPrefsMigrator {
 

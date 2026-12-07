@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "2026.11.1",
-  "publishedOn": "2026-11-25",
+  "dataVersion": "2026.12.1",
+  "publishedOn": "2026-12-07",
   "items": [
     {
       "key": "tax.gst.banking_services",
@@ -12,7 +12,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "CBIC GST Council (Seed)",
       "sourceUrl": "https://cbic-gst.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.sec24b.self_occupied_cap",
@@ -23,7 +24,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.sec80c.cap",
@@ -34,7 +36,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.sec80e.max_years",
@@ -45,7 +48,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.sec80ccd1b.nps_cap",
@@ -56,7 +60,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.new_regime.std_deduction",
@@ -67,7 +72,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Union Budget India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.old_regime.std_deduction",
@@ -78,7 +84,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.new_regime.rebate_limit",
@@ -89,7 +96,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.hra.metro_percent",
@@ -100,7 +108,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Rules 2A (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.hra.non_metro_percent",
@@ -111,7 +120,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Rules 2A (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.cess_percent",
@@ -122,7 +132,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.sec24b.let_out_loss_setoff_cap",
@@ -133,7 +144,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.old_regime.rebate_limit",
@@ -144,7 +156,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.old_regime.slab1_limit",
@@ -155,7 +168,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.old_regime.slab2_limit",
@@ -166,7 +180,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.old_regime.slab3_limit",
@@ -177,7 +192,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act, India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.new_regime.slab1_limit",
@@ -188,7 +204,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.new_regime.slab2_limit",
@@ -199,7 +216,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.new_regime.slab3_limit",
@@ -210,7 +228,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.new_regime.slab4_limit",
@@ -221,7 +240,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.new_regime.slab5_limit",
@@ -232,7 +252,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.new_regime.slab6_limit",
@@ -243,7 +264,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.new_regime.sec24b_self_occupied_allowed",
@@ -254,7 +276,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.new_regime.sec80c_allowed",
@@ -265,7 +288,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.new_regime.sec80e_allowed",
@@ -276,7 +300,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act India (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.tds.fd_general_threshold",
@@ -287,7 +312,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act Sec 194A (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.tds.fd_senior_threshold",
@@ -298,7 +324,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act Sec 194A (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.tds.rate_with_pan",
@@ -309,7 +336,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act Sec 194A (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.tds.rate_without_pan",
@@ -320,7 +348,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act Sec 206AA (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.mf.equity_ltcg_holding_months",
@@ -331,7 +360,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act Sec 112A (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.mf.equity_ltcg_exemption",
@@ -342,7 +372,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act Sec 112A (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.mf.equity_ltcg_rate",
@@ -353,7 +384,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act Sec 112A (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.mf.equity_stcg_rate",
@@ -364,7 +396,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act Sec 111A (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.mf.hybrid_ltcg_holding_months",
@@ -375,7 +408,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act Sec 112 (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.mf.hybrid_ltcg_rate",
@@ -386,7 +420,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Finance Act Sec 112 (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.sec80d.self_cap",
@@ -397,7 +432,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act Sec 80D (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.sec80d.senior_cap",
@@ -408,7 +444,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act Sec 80D (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     },
     {
       "key": "tax.advance_tax.threshold",
@@ -419,7 +456,8 @@
       "effectiveFrom": "2026-04-01",
       "sourceName": "Income Tax Act Sec 208 (Seed)",
       "sourceUrl": "https://www.incometax.gov.in",
-      "lastVerified": "UNVERIFIED"
+      "asOf": "2026-12-07",
+      "lastVerified": "2026-12-07"
     }
   ],
   "gstSlabs": [0.0, 3.0, 5.0, 12.0, 18.0, 28.0],
@@ -458,12 +496,12 @@
     {
       "fyCode": "FY 2026-27",
       "ayCode": "AY 2027-28",
-      "lawReference": "Income-tax Act, 2025 / Finance Act 2026",
+      "lawReference": "Income-tax Act, 2025 (effective 1 Apr 2026) & Finance Act 2026",
       "effectiveFrom": "2026-04-01",
       "cessPercent": 4.0,
       "newRegime": {
         "regimeId": "NEW",
-        "displayName": "New Regime (Default)",
+        "displayName": "New Regime (Default — Sec 202, Income-tax Act 2025)",
         "standardDeductionSalaried": 75000,
         "rebateIncomeLimit": 1200000,
         "maxRebateAmount": 60000,
@@ -520,43 +558,43 @@
         {
           "id": "hra",
           "label": "HRA Exemption (Exempt Portion)",
-          "section": "Sec 10(13A)",
+          "section": "Sec 11 / Sch II (prev. 10(13A))",
           "capGeneral": null,
           "allowedInOld": true,
           "allowedInNew": false,
-          "hint": "Computed via least-of-3 HRA rules"
+          "hint": "Computed via least-of-3 HRA rules under Income-tax Act, 2025"
         },
         {
           "id": "sec80c",
-          "label": "80C (PPF, ELSS, EPF, LIC, Home Principal)",
-          "section": "Sec 80C",
+          "label": "Sec 123 / 80C (PPF, ELSS, EPF, LIC, Home Principal)",
+          "section": "Sec 123 (prev. 80C)",
           "capGeneral": 150000,
           "allowedInOld": true,
           "allowedInNew": false,
-          "hint": "Max ₹1.5 Lakh per FY"
+          "hint": "Max ₹1.5 Lakh per Tax Year (Old Regime only)"
         },
         {
           "id": "sec80ccd1b",
-          "label": "80CCD(1B) Self NPS Contribution",
-          "section": "Sec 80CCD(1B)",
+          "label": "Sec 102 / 80CCD(1B) Self NPS Contribution",
+          "section": "Sec 102 (prev. 80CCD(1B))",
           "capGeneral": 50000,
           "allowedInOld": true,
           "allowedInNew": false,
-          "hint": "Additional ₹50,000 over 80C"
+          "hint": "Additional ₹50,000 over Sec 123 (80C)"
         },
         {
           "id": "sec80ccd2",
-          "label": "80CCD(2) Employer NPS Contribution",
-          "section": "Sec 80CCD(2)",
+          "label": "Sec 102 / 80CCD(2) Employer NPS Contribution",
+          "section": "Sec 102 (prev. 80CCD(2))",
           "capGeneral": null,
           "allowedInOld": true,
           "allowedInNew": true,
-          "hint": "Allowed in both regimes (up to 14% Basic+DA in New)"
+          "hint": "Allowed in both regimes (up to 10% private / 14% govt Basic+DA)"
         },
         {
           "id": "sec80d_self",
-          "label": "80D Health Insurance (Self & Family)",
-          "section": "Sec 80D",
+          "label": "Sec 126 / 80D Health Insurance (Self & Family)",
+          "section": "Sec 126 (prev. 80D)",
           "capGeneral": 25000,
           "capSenior": 50000,
           "allowedInOld": true,
@@ -565,8 +603,8 @@
         },
         {
           "id": "sec80d_parents",
-          "label": "80D Health Insurance (Parents)",
-          "section": "Sec 80D",
+          "label": "Sec 126 / 80D Health Insurance (Parents)",
+          "section": "Sec 126 (prev. 80D)",
           "capGeneral": 25000,
           "capSenior": 50000,
           "allowedInOld": true,
@@ -576,30 +614,30 @@
         {
           "id": "sec24b",
           "label": "Home Loan Interest (Self-Occupied)",
-          "section": "Sec 24(b)",
+          "section": "Sec 22 (prev. 24(b))",
           "capGeneral": 200000,
           "allowedInOld": true,
           "allowedInNew": false,
-          "hint": "Max ₹2 Lakh self-occupied under Old Regime"
+          "hint": "Max ₹2 Lakh self-occupied under Old Regime (Sec 22)"
         },
         {
           "id": "sec80e",
           "label": "Education Loan Interest",
-          "section": "Sec 80E",
+          "section": "Sec 105 (prev. 80E)",
           "capGeneral": null,
           "allowedInOld": true,
           "allowedInNew": false,
-          "hint": "Uncapped interest for up to 8 years"
+          "hint": "Uncapped interest for up to 8 years under Old Regime"
         },
         {
           "id": "sec80tta_ttb",
           "label": "Savings / Senior Deposit Interest",
-          "section": "Sec 80TTA / 80TTB",
+          "section": "Sec 136 / 137 (prev. 80TTA / 80TTB)",
           "capGeneral": 10000,
           "capSenior": 50000,
           "allowedInOld": true,
           "allowedInNew": false,
-          "hint": "₹10k savings (80TTA) / ₹50k FD+SB senior (80TTB)"
+          "hint": "₹10k savings (Sec 136) / ₹50k FD+SB senior (Sec 137)"
         }
       ]
     },

@@ -185,7 +185,11 @@ fun LoanJBMainShell(profileViewModel: ProfileViewModel, navController: NavHostCo
             },
             bottomBar = {
                 if (!useNavRail && isTopLevelTab) {
-                    Column {
+                    Column(
+                        modifier = Modifier
+                            .background(MaterialTheme.colorScheme.surface)
+                            .padding(bottom = 8.dp)
+                    ) {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.65f))
                         NavigationBar(
                             containerColor = MaterialTheme.colorScheme.surface,
@@ -202,7 +206,7 @@ fun LoanJBMainShell(profileViewModel: ProfileViewModel, navController: NavHostCo
                                         Icon(
                                             imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
                                             contentDescription = label,
-                                            modifier = Modifier.size(22.dp)
+                                            modifier = Modifier.size(20.dp)
                                         )
                                     },
                                     label = {
@@ -232,6 +236,7 @@ fun LoanJBMainShell(profileViewModel: ProfileViewModel, navController: NavHostCo
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
+                    .padding(top = 6.dp, bottom = 8.dp)
             ) {
                 if (useNavRail && isTopLevelTab) {
                     NavigationRail(
@@ -400,7 +405,10 @@ fun LoanJBMainShell(profileViewModel: ProfileViewModel, navController: NavHostCo
                                 onOpenSavedLoans = { navController.navigate(AppRoute.SavedLoans.route) },
                                 onOpenLoanGuide = { navController.navigate(AppRoute.LoanGuide.route) },
                                 onOpenCompare = { navController.navigate(AppRoute.LoanComparison.route) },
-                                onReplayOnboarding = { profileViewModel.setOnboardingCompleted(false) }
+                                onReplayOnboarding = { profileViewModel.setOnboardingCompleted(false) },
+                                onSetFontScale = { profileViewModel.setFontScale(it) },
+                                onSetUiScale = { profileViewModel.setUiScale(it) },
+                                onResetDisplayScale = { profileViewModel.resetDisplayScale() }
                             )
                         }
 

@@ -71,7 +71,7 @@ fun HubScreen(
         modifier = modifier
             .fillMaxSize()
             .testTag("hub_list"),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item(key = "hub_search_bar") {
@@ -302,7 +302,7 @@ private fun HubModuleTile(module: CalculatorModule, onClick: () -> Unit, modifie
             // Circular badge or icon
             Box(
                 modifier = Modifier
-                    .size(38.dp)
+                    .size(32.dp)
                     .background(iconTint.copy(alpha = 0.14f), CircleShape),
                 contentAlignment = Alignment.Center
             ) {
@@ -319,7 +319,7 @@ private fun HubModuleTile(module: CalculatorModule, onClick: () -> Unit, modifie
                         imageVector = moduleIcon(module.icon),
                         contentDescription = null,
                         tint = iconTint,
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier.size(17.dp)
                     )
                 }
             }
@@ -450,11 +450,11 @@ private fun WorkspaceTile(
         ) {
             Box(
                 modifier = Modifier
-                    .size(36.dp)
+                    .size(32.dp)
                     .background(tint.copy(alpha = 0.16f), CircleShape),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(19.dp))
+                Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
             }
             Spacer(Modifier.width(10.dp))
             Column(modifier = Modifier.weight(1f)) {
