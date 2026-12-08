@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.0] — Canonical Legal Links, Release Lint Gate, Website Version Parity & Data Evidence Notes
+
+### Added
+- **Centralized Legal & Support Links (`AppLinks.kt`)**: Consolidated `PRIVACY_POLICY_URL` (`https://loan.jyotirmoyb.com/privacy`), `TERMS_OF_USE_URL` (`https://loan.jyotirmoyb.com/terms`), `DATA_SAFETY_URL` (`https://loan.jyotirmoyb.com/data-safety`), and `SUPPORT_EMAIL` (`support@jyotirmoyb.com`) in `AppLinks.kt`, wired the Data Safety web link in **About & Legal → Play Data Safety**, replaced stale `docs/privacy-policy.md` and `docs/terms.md` copies with canonical website pointers, and added unit tests (`AppLinksAndConfigEvidenceTest`) rejecting `github.io` URLs or placeholders.
+- **Per-Item Verification Evidence Notes (`evidenceNote`)**: Added mandatory single-line `"evidenceNote"` across `remote-config/schema.json`, `RemoteConfigModels.kt`, `DataSourceResolver.kt`, `RemoteConfigValidator.kt`, `DataSourceComponents.kt` bottom sheet, `.github/workflows/validate-config.yml`, and all 175 items in `remote-config/{rates,schemes,taxslabs,articles}.json` + `app/src/main/assets/remote-config/`.
+- **Release Lint Gate & Website Version Parity in CI (`android-ci.yml`)**: Re-enabled `checkReleaseBuilds = true` and `warningsAsErrors = true` with `app/lint-baseline.xml`, added `:app:lintRelease` to CI, and added a CI check verifying that `versionName` (`"4.0"`, `versionCode = 4`) matches `LoanJB-site/src/data/policyConfig.ts` fetched from `raw.githubusercontent.com`.
+- **In-App Privacy & Network Request Inventory (`PrivacySecurityScreen.kt`, `AboutAndLegalScreen.kt`)**: Updated encryption descriptions to specify the Android Keystore AES-256-GCM wrapper (`KeystoreEncryptedPrefs`, no `EncryptedSharedPreferences`) and added an explicit inventory of every outbound network request (`rates.json`, `taxslabs.json`, `schemes.json`, `articles.json` from `raw.githubusercontent.com`, AMFI `NAVAll.txt`, and optional user-keyed market APIs) and exact headers/parameters sent.
+
 ## [3.0.0] — Data Trust, India-Specific Calculators, Adaptive UI & Accessibility Polish
 
 ### Added

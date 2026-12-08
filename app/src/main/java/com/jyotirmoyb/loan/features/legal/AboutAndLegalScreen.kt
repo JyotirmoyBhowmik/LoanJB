@@ -56,10 +56,6 @@ import com.jyotirmoyb.loan.ui.designsystem.LoanJBSpacing
 import com.jyotirmoyb.loan.ui.theme.AppThemeMode
 import com.jyotirmoyb.loan.ui.theme.LoanJBTheme
 
-const val PRIVACY_POLICY_WEB_URL = "https://jyotirmoyb.github.io/loanjb/privacy-policy"
-const val TERMS_OF_USE_WEB_URL = "https://jyotirmoyb.github.io/loanjb/terms"
-const val SUPPORT_EMAIL_PLACEHOLDER = "support-placeholder@loanjb.example.com"
-
 data class DataSourceCredit(
     val id: String,
     val title: String,
@@ -343,10 +339,11 @@ fun AboutAndLegalScreen(
                         )
                         HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                         LegalSectionBlock(
-                            heading = "2. Local-Only Storage & Encryption",
+                            heading = "2. Local-Only Storage & Android Keystore AES-GCM Wrapper",
                             body = "All saved loans, EMI payment logs, prepayments, and preferences reside strictly " +
                                 "in your device's private sandboxed Room database and DataStore. Optional market API keys " +
-                                "and App Lock PIN hashes are encrypted using Android Keystore AES-256-GCM."
+                                "and App Lock PIN hashes are encrypted using a dedicated Android Keystore AES-256-GCM wrapper " +
+                                "(KeystoreEncryptedPrefs with AAD key-binding) and no EncryptedSharedPreferences."
                         )
                         HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                         LegalSectionBlock(
@@ -357,10 +354,14 @@ fun AboutAndLegalScreen(
                         )
                         HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                         LegalSectionBlock(
-                            heading = "4. Network Requests (GET-Only Public Data)",
-                            body = "Network access is strictly optional and used only for HTTP GET requests to fetch public " +
-                                "rate configuration files (rates.json, schemes.json, taxslabs.json, articles.json) and AMFI's " +
-                                "public NAVAll.txt feed. Zero user financial inputs are ever attached to network requests."
+                            heading = "4. Every Network Request & What Is Sent (GET-Only)",
+                            body = "Network access is optional and restricted to three HTTPS GET flows: " +
+                                "(a) rates.json, taxslabs.json, schemes.json, and articles.json from raw.githubusercontent.com " +
+                                "(sends only standard HTTP GET + optional If-None-Match ETag header; zero user data); " +
+                                "(b) AMFI NAVAll.txt from portal.amfiindia.com on manual sync (sends only unauthenticated GET; " +
+                                "zero parameters or user data); " +
+                                "(c) optional user-keyed market APIs (ExchangeRate-API, MetalpriceAPI, Twelve Data — called only " +
+                                "when you configure your own API key; sends only your API key and public ticker symbol)."
                         )
                         HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                         LegalSectionBlock(
@@ -370,7 +371,7 @@ fun AboutAndLegalScreen(
                         )
                         Spacer(Modifier.height(LoanJBSpacing.md))
                         Text(
-                            text = stringResource(R.string.legal_support_contact_label, SUPPORT_EMAIL_PLACEHOLDER),
+                            text = stringResource(R.string.legal_support_contact_label, AppLinks.SUPPORT_EMAIL),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary,
@@ -384,7 +385,7 @@ fun AboutAndLegalScreen(
                         )
                         Spacer(Modifier.height(6.dp))
                         OutlinedButton(
-                            onClick = { openWebPage(PRIVACY_POLICY_WEB_URL) },
+                            onClick = { openWebPage(AppLinks.PRIVACY_POLICY_URL) },
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -458,7 +459,7 @@ fun AboutAndLegalScreen(
                         )
                         Spacer(Modifier.height(6.dp))
                         OutlinedButton(
-                            onClick = { openWebPage(TERMS_OF_USE_WEB_URL) },
+                            onClick = { openWebPage(AppLinks.TERMS_OF_USE_URL) },
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -528,6 +529,23 @@ fun AboutAndLegalScreen(
                                     style = MaterialTheme.typography.bodySmall
                                 )
                             }
+                        }
+                        Spacer(Modifier.height(LoanJBSpacing.md))
+                        OutlinedButton(
+                            onClick = { openWebPage(AppLinks.DATA_SAFETY_URL) },
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .minimumInteractiveComponentSize()
+                                .testTag("legal_open_data_safety_web_btn")
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.about_open_data_safety_web), fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }

@@ -45,6 +45,7 @@ class HubDataRatesAndLegalUiTest {
         composeTestRule.onNodeWithTag("legal_tab_1").performClick()
         composeTestRule.onNodeWithTag("legal_privacy_policy_card").assertIsDisplayed()
         composeTestRule.onNodeWithText("In-App Privacy Policy (Effective: November 2026)").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("legal_support_email_text").assertExists()
 
         // Switch to Terms & Disclaimers tab (index 2)
         composeTestRule.onNodeWithTag("legal_tab_2").performClick()
@@ -53,6 +54,7 @@ class HubDataRatesAndLegalUiTest {
         // Switch to Play Data Safety tab (index 3)
         composeTestRule.onNodeWithTag("legal_tab_3").performClick()
         composeTestRule.onNodeWithTag("legal_data_safety_card").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("legal_open_data_safety_web_btn").assertExists()
     }
 
     @Test

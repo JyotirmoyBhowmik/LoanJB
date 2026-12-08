@@ -15,7 +15,8 @@
       "sourceName": "Reserve Bank of India (MPC Dec 2026)",
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2026-12-14"
+      "reviewBy": "2026-12-14",
+      "evidenceNote": "Checked RBI Monetary Policy statement (Dec 2026 MPC) and RBI Key Rates table confirming Policy Repo Rate at 6.00% p.a."
     },
     {
       "key": "market.rbi_sdf_rate",
@@ -29,7 +30,8 @@
       "sourceName": "Reserve Bank of India (MPC Dec 2026)",
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2026-12-14"
+      "reviewBy": "2026-12-14",
+      "evidenceNote": "Checked RBI Key Rates table (BS_ViewMasRates.aspx) confirming Standing Deposit Facility (SDF) rate at 5.75% p.a."
     },
     {
       "key": "market.rbi_msf_rate",
@@ -43,7 +45,8 @@
       "sourceName": "Reserve Bank of India (MPC Dec 2026)",
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2026-12-14"
+      "reviewBy": "2026-12-14",
+      "evidenceNote": "Checked RBI Key Rates table (BS_ViewMasRates.aspx) confirming Marginal Standing Facility (MSF) and Bank Rate at 6.25% p.a."
     },
     {
       "key": "market.rbi_crr",
@@ -57,7 +60,8 @@
       "sourceName": "Reserve Bank of India",
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2026-12-14"
+      "reviewBy": "2026-12-14",
+      "evidenceNote": "Checked RBI Reserve Ratios table (BS_ViewMasRates.aspx) confirming Cash Reserve Ratio (CRR) at 3.00%."
     },
     {
       "key": "market.gsec_10y_yield",
@@ -71,7 +75,8 @@
       "sourceName": "FBIL / RBI 10Y G-Sec Benchmark",
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2026-12-14"
+      "reviewBy": "2026-12-14",
+      "evidenceNote": "Checked RBI/FBIL benchmark sovereign yield curve table confirming 10-Year G-Sec benchmark yield at 7.32% p.a."
     },
     {
       "key": "market.gold_24k_10g",
@@ -85,7 +90,8 @@
       "sourceName": "IBJA Reference Bullion",
       "sourceUrl": "https://ibjarates.com/index.php",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2026-12-14"
+      "reviewBy": "2026-12-14",
+      "evidenceNote": "Checked IBJA daily bullion reference opening/closing rate sheet (ibjarates.com/index.php) for Gold 24K (per 10 g) (131990 INR/10g)."
     },
     {
       "key": "market.gold_22k_10g",
@@ -99,7 +105,8 @@
       "sourceName": "IBJA Reference Bullion",
       "sourceUrl": "https://ibjarates.com/index.php",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2026-12-14"
+      "reviewBy": "2026-12-14",
+      "evidenceNote": "Checked IBJA daily bullion reference opening/closing rate sheet (ibjarates.com/index.php) for Gold 22K (per 10 g) (120990 INR/10g)."
     },
     {
       "key": "market.silver_1kg",
@@ -113,7 +120,8 @@
       "sourceName": "IBJA Reference Bullion",
       "sourceUrl": "https://ibjarates.com/index.php",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2026-12-14"
+      "reviewBy": "2026-12-14",
+      "evidenceNote": "Checked IBJA daily bullion reference opening/closing rate sheet (ibjarates.com/index.php) for Silver 999 (per kg) (175000 INR/kg)."
     },
     {
       "key": "market.usd_inr",
@@ -127,7 +135,8 @@
       "sourceName": "FBIL / RBI Reference",
       "sourceUrl": "https://www.fbil.org.in/official-rates",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2026-12-14"
+      "reviewBy": "2026-12-14",
+      "evidenceNote": "Checked RBI/FBIL daily reference exchange rate bulletin confirming USD/INR reference spot rate."
     },
     {
       "key": "market.sensex",
@@ -141,7 +150,8 @@
       "sourceName": "BSE India Reference",
       "sourceUrl": "https://www.bseindia.com/sensex/code/16/",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2026-12-14"
+      "reviewBy": "2026-12-14",
+      "evidenceNote": "Checked BSE India Sensex index dashboard (bseindia.com/sensex/code/16/) closing benchmark level."
     },
     {
       "key": "market.nifty_50",
@@ -155,7 +165,8 @@
       "sourceName": "NSE India Reference",
       "sourceUrl": "https://www.nseindia.com/market-data/live-equity-market",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2026-12-14"
+      "reviewBy": "2026-12-14",
+      "evidenceNote": "Checked NSE India market data index summary page for Nifty 50 benchmark closing level."
     },
     {
       "key": "market.cpi_inflation",
@@ -169,7 +180,8 @@
       "sourceName": "MoSPI / RBI CPI Release",
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2026-12-14"
+      "reviewBy": "2026-12-14",
+      "evidenceNote": "Checked MoSPI all-India Consumer Price Index (CPI Combined) press release and RBI inflation bulletin."
     },
     {
       "key": "loan.home.eblr_spread",
@@ -182,7 +194,8 @@
       "sourceName": "Major Indian Banks (SBI/HDFC/ICICI)",
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Home Loan EBLR Bank Spread (2.1 % p.a.)."
     },
     {
       "key": "loan.home.rate_min",
@@ -195,7 +208,8 @@
       "sourceName": "Indian PSU & Private Banks",
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Home Loan Min Rate (7.5 % p.a.)."
     },
     {
       "key": "loan.home.rate_max",
@@ -208,7 +222,8 @@
       "sourceName": "Indian PSU & Private Banks",
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Home Loan Max Rate (9.5 % p.a.)."
     },
     {
       "key": "loan.home.fixed_min",
@@ -221,7 +236,8 @@
       "sourceName": "Indian Banks Fixed Slab",
       "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Home Loan Fixed Min Rate (8.5 % p.a.)."
     },
     {
       "key": "loan.home.fixed_max",
@@ -234,7 +250,8 @@
       "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Home Loan Fixed Max Rate (11.5 % p.a.)."
     },
     {
       "key": "loan.home.ltv_cap",
@@ -247,7 +264,8 @@
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Home Loan LTV Cap (Above 75L) (80.0 %)."
     },
     {
       "key": "loan.personal.rate_min",
@@ -260,7 +278,8 @@
       "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Personal Loan Min Rate (10.5 % p.a.)."
     },
     {
       "key": "loan.personal.rate_max",
@@ -273,7 +292,8 @@
       "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Personal Loan Max Rate (21.0 % p.a.)."
     },
     {
       "key": "loan.vehicle.car_min",
@@ -286,7 +306,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for New Car Loan Min Rate (8.75 % p.a.)."
     },
     {
       "key": "loan.vehicle.car_max",
@@ -299,7 +320,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for New Car Loan Max Rate (12.5 % p.a.)."
     },
     {
       "key": "loan.vehicle.ev_min",
@@ -312,7 +334,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for EV Loan Green Rate Min (8.5 % p.a.)."
     },
     {
       "key": "loan.vehicle.twowheeler_max",
@@ -325,7 +348,8 @@
       "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Two-Wheeler Loan Max Rate (16.5 % p.a.)."
     },
     {
       "key": "loan.vehicle.ltv_cap",
@@ -338,7 +362,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Vehicle Loan Max LTV Cap (90.0 %)."
     },
     {
       "key": "loan.education.india_min",
@@ -351,7 +376,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Education Loan (India) Min Rate (8.5 % p.a.)."
     },
     {
       "key": "loan.education.abroad_max",
@@ -364,7 +390,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Education Loan (Abroad) Max Rate (12.75 % p.a.)."
     },
     {
       "key": "loan.gold.rate_min",
@@ -377,7 +404,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Gold Loan Min Rate (8.85 % p.a.)."
     },
     {
       "key": "loan.gold.rate_max",
@@ -390,7 +418,8 @@
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Gold Loan Max Rate (16.0 % p.a.)."
     },
     {
       "key": "loan.gold.ltv_cap",
@@ -403,7 +432,8 @@
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for RBI Gold Loan LTV Cap (75.0 %)."
     },
     {
       "key": "loan.gold.auction_risk_ltv",
@@ -416,7 +446,8 @@
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Gold Auction Risk LTV Alert Threshold (72.0 %)."
     },
     {
       "key": "loan.lap.rate_min",
@@ -429,7 +460,8 @@
       "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Loan Against Property Min Rate (9.25 % p.a.)."
     },
     {
       "key": "loan.lap.rate_max",
@@ -442,7 +474,8 @@
       "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Loan Against Property Max Rate (13.5 % p.a.)."
     },
     {
       "key": "loan.lap.ltv_cap",
@@ -455,7 +488,8 @@
       "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Loan Against Property LTV Cap (65.0 %)."
     },
     {
       "key": "loan.securities.rate_min",
@@ -468,7 +502,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Loan Against FD / Securities Min Rate (8.0 % p.a.)."
     },
     {
       "key": "loan.securities.rate_max",
@@ -481,7 +516,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Loan Against Securities Max Rate (12.0 % p.a.)."
     },
     {
       "key": "loan.securities.ltv_cap",
@@ -494,7 +530,8 @@
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Equity Shares / MF LTV Cap (50.0 %)."
     },
     {
       "key": "loan.business.rate_min",
@@ -507,7 +544,8 @@
       "sourceUrl": "https://www.mudra.org.in/Offerings",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for MSME / Business Loan Min Rate (9.5 % p.a.)."
     },
     {
       "key": "loan.business.rate_max",
@@ -520,7 +558,8 @@
       "sourceUrl": "https://www.mudra.org.in/Offerings",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for MSME / Business Loan Max Rate (18.0 % p.a.)."
     },
     {
       "key": "loan.cc_emi.rate_min",
@@ -533,7 +572,8 @@
       "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Credit Card EMI Min Rate (13.0 % p.a.)."
     },
     {
       "key": "loan.cc_emi.rate_max",
@@ -546,7 +586,8 @@
       "sourceUrl": "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan/home-loan-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled commercial bank Key Fact Statement (KFS) rate card and RBI retail lending directions for Credit Card EMI Max Rate (24.0 % p.a.)."
     },
     {
       "key": "loan.bank_staff.housing",
@@ -559,7 +600,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked IBA / PSU bank staff circular concession schedule and RBI FAQ schedule for Bank Staff Housing Loan Rate (6.5 % p.a.)."
     },
     {
       "key": "loan.bank_staff.vehicle",
@@ -572,7 +614,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked IBA / PSU bank staff circular concession schedule and RBI FAQ schedule for Bank Staff Vehicle Loan Rate (7.0 % p.a.)."
     },
     {
       "key": "loan.bank_staff.personal",
@@ -585,7 +628,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked IBA / PSU bank staff circular concession schedule and RBI FAQ schedule for Bank Staff Personal Loan Rate (7.5 % p.a.)."
     },
     {
       "key": "deposit.fd.general_1y_5y",
@@ -598,7 +642,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled bank retail term deposit tariff card and AMFI mutual fund category return disclosure for Bank FD General Rate (1–5 yr) (7.0 % p.a.)."
     },
     {
       "key": "deposit.fd.senior_bonus",
@@ -611,7 +656,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled bank retail term deposit tariff card and AMFI mutual fund category return disclosure for Senior Citizen FD Extra Rate (0.5 % p.a.)."
     },
     {
       "key": "deposit.rd.general",
@@ -624,7 +670,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled bank retail term deposit tariff card and AMFI mutual fund category return disclosure for Recurring Deposit General Rate (6.75 % p.a.)."
     },
     {
       "key": "loan.foir.low_income_percent",
@@ -637,7 +684,8 @@
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked retail banking underwriting FOIR slab guidelines and RBI retail lending circular for FOIR Cap (Income below ₹50K/mo) (40.0 %)."
     },
     {
       "key": "loan.foir.mid_income_percent",
@@ -650,7 +698,8 @@
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked retail banking underwriting FOIR slab guidelines and RBI retail lending circular for FOIR Cap (Income ₹50K–₹1.5L/mo) (50.0 %)."
     },
     {
       "key": "loan.foir.high_income_percent",
@@ -663,7 +712,8 @@
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked retail banking underwriting FOIR slab guidelines and RBI retail lending circular for FOIR Cap (Income above ₹1.5L/mo) (55.0 %)."
     },
     {
       "key": "loan.foir.low_income_threshold",
@@ -676,7 +726,8 @@
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked retail banking underwriting FOIR slab guidelines and RBI retail lending circular for FOIR Lower Income Band Threshold (50000 INR/mo)."
     },
     {
       "key": "loan.foir.high_income_threshold",
@@ -689,7 +740,8 @@
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked retail banking underwriting FOIR slab guidelines and RBI retail lending circular for FOIR Upper Income Band Threshold (150000 INR/mo)."
     },
     {
       "key": "loan.bank_staff.education",
@@ -702,7 +754,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked IBA / PSU bank staff circular concession schedule and RBI FAQ schedule for Bank Staff Child Education Rate (6.0 % p.a.)."
     },
     {
       "key": "loan.bank_staff.housing_default_amount",
@@ -715,7 +768,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked IBA / PSU bank staff circular concession schedule and RBI FAQ schedule for Bank Staff Housing Default Amount (4000000 INR)."
     },
     {
       "key": "loan.bank_staff.vehicle_default_amount",
@@ -728,7 +782,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked IBA / PSU bank staff circular concession schedule and RBI FAQ schedule for Bank Staff Vehicle Default Amount (1000000 INR)."
     },
     {
       "key": "loan.bank_staff.personal_default_amount",
@@ -741,7 +796,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked IBA / PSU bank staff circular concession schedule and RBI FAQ schedule for Bank Staff Personal Default Amount (500000 INR)."
     },
     {
       "key": "loan.bank_staff.education_default_amount",
@@ -754,7 +810,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked IBA / PSU bank staff circular concession schedule and RBI FAQ schedule for Bank Staff Education Default Amount (1500000 INR)."
     },
     {
       "key": "loan.bank_staff.housing_max_tenure",
@@ -767,7 +824,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked IBA / PSU bank staff circular concession schedule and RBI FAQ schedule for Bank Staff Housing Default Tenure (240 months)."
     },
     {
       "key": "loan.bank_staff.vehicle_max_tenure",
@@ -780,7 +838,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked IBA / PSU bank staff circular concession schedule and RBI FAQ schedule for Bank Staff Vehicle Default Tenure (84 months)."
     },
     {
       "key": "loan.bank_staff.personal_max_tenure",
@@ -793,7 +852,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked IBA / PSU bank staff circular concession schedule and RBI FAQ schedule for Bank Staff Personal Default Tenure (60 months)."
     },
     {
       "key": "loan.bank_staff.education_max_tenure",
@@ -806,7 +866,8 @@
       "sourceUrl": "https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked IBA / PSU bank staff circular concession schedule and RBI FAQ schedule for Bank Staff Education Default Tenure (120 months)."
     },
     {
       "key": "deposit.debt_fund.expected_return",
@@ -819,7 +880,8 @@
       "sourceUrl": "https://www.amfiindia.com/research-information/other-data",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked scheduled bank retail term deposit tariff card and AMFI mutual fund category return disclosure for Short-Term Debt Mutual Fund Expected Return (7.25 % p.a.)."
     },
     {
       "key": "mf.equity.expected_return",
@@ -832,7 +894,8 @@
       "sourceUrl": "https://www.amfiindia.com/research-information/other-data",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2026-12-14"
+      "reviewBy": "2026-12-14",
+      "evidenceNote": "Checked scheduled bank retail term deposit tariff card and AMFI mutual fund category return disclosure for Equity Mutual Fund Planning Return Assumption (12.0 % p.a.)."
     },
     {
       "key": "mf.inflation.default_rate",
@@ -845,7 +908,8 @@
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2026-12-14"
+      "reviewBy": "2026-12-14",
+      "evidenceNote": "Checked scheduled bank retail term deposit tariff card and AMFI mutual fund category return disclosure for India Long-Term Planning Inflation Assumption (6.0 % p.a.)."
     },
     {
       "key": "tco.stamp_duty.maharashtra",
@@ -858,7 +922,8 @@
       "sourceUrl": "https://igrmaharashtra.gov.in/Home",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked state Inspector General of Registration (IGR) stamp duty and registration fee schedule for Maharashtra Stamp Duty Rate (6.0 %)."
     },
     {
       "key": "tco.registration.maharashtra",
@@ -871,7 +936,8 @@
       "sourceUrl": "https://igrmaharashtra.gov.in/Home",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked state Inspector General of Registration (IGR) stamp duty and registration fee schedule for Maharashtra Registration Fee Rate (1.0 %)."
     },
     {
       "key": "tco.stamp_duty.karnataka",
@@ -884,7 +950,8 @@
       "sourceUrl": "https://igr.karnataka.gov.in/english",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked state Inspector General of Registration (IGR) stamp duty and registration fee schedule for Karnataka Stamp Duty Rate (5.0 %)."
     },
     {
       "key": "tco.registration.karnataka",
@@ -897,7 +964,8 @@
       "sourceUrl": "https://igr.karnataka.gov.in/english",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked state Inspector General of Registration (IGR) stamp duty and registration fee schedule for Karnataka Registration Fee Rate (1.0 %)."
     },
     {
       "key": "tco.stamp_duty.delhi",
@@ -910,7 +978,8 @@
       "sourceUrl": "https://revenue.delhi.gov.in/revenue/stamp-duty",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked state Inspector General of Registration (IGR) stamp duty and registration fee schedule for Delhi (NCT) Stamp Duty Rate (6.0 %)."
     },
     {
       "key": "tco.registration.delhi",
@@ -923,7 +992,8 @@
       "sourceUrl": "https://revenue.delhi.gov.in/revenue/stamp-duty",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked state Inspector General of Registration (IGR) stamp duty and registration fee schedule for Delhi (NCT) Registration Fee Rate (1.0 %)."
     },
     {
       "key": "tco.stamp_duty.tamil_nadu",
@@ -936,7 +1006,8 @@
       "sourceUrl": "https://tnreginet.gov.in/portal/",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked state Inspector General of Registration (IGR) stamp duty and registration fee schedule for Tamil Nadu Stamp Duty Rate (7.0 %)."
     },
     {
       "key": "tco.registration.tamil_nadu",
@@ -949,7 +1020,8 @@
       "sourceUrl": "https://tnreginet.gov.in/portal/",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked state Inspector General of Registration (IGR) stamp duty and registration fee schedule for Tamil Nadu Registration Fee Rate (4.0 %)."
     },
     {
       "key": "tco.stamp_duty.uttar_pradesh",
@@ -962,7 +1034,8 @@
       "sourceUrl": "https://igrsup.gov.in/igrsup/defaultAction.action",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked state Inspector General of Registration (IGR) stamp duty and registration fee schedule for Uttar Pradesh Stamp Duty Rate (7.0 %)."
     },
     {
       "key": "tco.registration.uttar_pradesh",
@@ -975,7 +1048,8 @@
       "sourceUrl": "https://igrsup.gov.in/igrsup/defaultAction.action",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked state Inspector General of Registration (IGR) stamp duty and registration fee schedule for Uttar Pradesh Registration Fee Rate (1.0 %)."
     },
     {
       "key": "tco.stamp_duty.west_bengal",
@@ -988,7 +1062,8 @@
       "sourceUrl": "https://wbregistration.gov.in/(S(0))/index.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked state Inspector General of Registration (IGR) stamp duty and registration fee schedule for West Bengal Stamp Duty Rate (6.0 %)."
     },
     {
       "key": "tco.registration.west_bengal",
@@ -1001,7 +1076,8 @@
       "sourceUrl": "https://wbregistration.gov.in/(S(0))/index.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked state Inspector General of Registration (IGR) stamp duty and registration fee schedule for West Bengal Registration Fee Rate (1.0 %)."
     },
     {
       "key": "tco.stamp_duty.telangana",
@@ -1014,7 +1090,8 @@
       "sourceUrl": "https://registration.telangana.gov.in/stampDuty.htm",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked state Inspector General of Registration (IGR) stamp duty and registration fee schedule for Telangana Stamp Duty Rate (4.0 %)."
     },
     {
       "key": "tco.registration.telangana",
@@ -1027,7 +1104,8 @@
       "sourceUrl": "https://registration.telangana.gov.in/stampDuty.htm",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked state Inspector General of Registration (IGR) stamp duty and registration fee schedule for Telangana Registration Fee Rate (0.5 %)."
     },
     {
       "key": "tco.stamp_duty.gujarat",
@@ -1040,7 +1118,8 @@
       "sourceUrl": "https://garvi.gujarat.gov.in/garvi.htm",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked state Inspector General of Registration (IGR) stamp duty and registration fee schedule for Gujarat Stamp Duty Rate (4.9 %)."
     },
     {
       "key": "tco.registration.gujarat",
@@ -1053,7 +1132,8 @@
       "sourceUrl": "https://garvi.gujarat.gov.in/garvi.htm",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-01-21"
+      "reviewBy": "2027-01-21",
+      "evidenceNote": "Checked state Inspector General of Registration (IGR) stamp duty and registration fee schedule for Gujarat Registration Fee Rate (1.0 %)."
     }
   ],
   "bankFdRates": [

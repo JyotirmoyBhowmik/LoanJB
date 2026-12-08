@@ -9,7 +9,7 @@ import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import java.util.Locale
 
-const val REMOTE_CONFIG_BASE_URL = "https://jyotirmoybhowmik.github.io/LoanJB/"
+const val REMOTE_CONFIG_BASE_URL = "https://raw.githubusercontent.com/JyotirmoyB/LoanJB/main/"
 const val REMOTE_CONFIG_SIGNATURE_HEADER = "X-LoanJB-Signature-Ed25519"
 const val UNVERIFIED_MARKER = "UNVERIFIED"
 
@@ -281,7 +281,8 @@ data class RemoteConfigItem(
     val label: String? = null,
     val category: String? = null,
     val previousValue: Double? = null,
-    val reviewBy: String? = null
+    val reviewBy: String? = null,
+    val evidenceNote: String = ""
 )
 
 @JsonClass(generateAdapter = true)
@@ -318,7 +319,8 @@ data class ResolvedConfigItem(
     val source: ConfigValueSource,
     val defaultValueText: String,
     val defaultNumericValue: Double?,
-    val reviewBy: String = ""
+    val reviewBy: String = "",
+    val evidenceNote: String = ""
 ) {
     val isUnverified: Boolean
         get() = source != ConfigValueSource.MANUAL && lastVerified.equals(UNVERIFIED_MARKER, ignoreCase = true)

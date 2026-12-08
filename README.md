@@ -100,16 +100,16 @@ All financial rates and tax laws live in versioned JSON files under **`remote-co
 
 | File | Purpose | Key Metadata Fields |
 | :--- | :--- | :--- |
-| `remote-config/rates.json` | RBI Repo/SDF/MSF/CRR, loan benchmark defaults, bank FD/RD rates, Gold/Silver, USD-INR, Sensex/Nifty, 10Y G-Sec, inflation & planner defaults | `schemaVersion`, `dataVersion`, `publishedOn`, `asOf`, `lastVerified`, `sourceUrl`, `items` |
-| `remote-config/schemes.json` | PPF, SSY, SCSS, NSC, KVP, POMIS, MSSC, EPF/EPS, NPS, APY, PM-SYM, senior schemes & `isOpenToNewEntries` flags | `schemaVersion`, `dataVersion`, `publishedOn`, `asOf`, `lastVerified`, `items`, `apyTable`, `seniorPensionSchemes` |
-| `remote-config/taxslabs.json` | Versioned per-FY New vs Old regime slabs (incl. Income-tax Act, 2025 for FY 2026-27), standard deduction, rebate & marginal relief, surcharge, 4% cess, HRA, GST slabs, Capital Gains & TDS rules | `schemaVersion`, `dataVersion`, `publishedOn`, `asOf`, `lastVerified`, `taxYears` |
-| `remote-config/articles.json` | Metadata catalog for the 32+ bundled offline Markdown guides (`assets/articles/*.md`) and remote article updates | `schemaVersion`, `dataVersion`, `publishedOn`, `articles` |
+| `remote-config/rates.json` | RBI Repo/SDF/MSF/CRR, loan benchmark defaults, bank FD/RD rates, Gold/Silver, USD-INR, Sensex/Nifty, 10Y G-Sec, inflation & planner defaults | `schemaVersion`, `dataVersion`, `publishedOn`, `asOf`, `lastVerified`, `reviewBy`, `sourceUrl`, `evidenceNote`, `items` |
+| `remote-config/schemes.json` | PPF, SSY, SCSS, NSC, KVP, POMIS, MSSC, EPF/EPS, NPS, APY, PM-SYM, senior schemes & `isOpenToNewEntries` flags | `schemaVersion`, `dataVersion`, `publishedOn`, `asOf`, `lastVerified`, `reviewBy`, `sourceUrl`, `evidenceNote`, `items`, `apyTable`, `seniorPensionSchemes` |
+| `remote-config/taxslabs.json` | Versioned per-FY New vs Old regime slabs (incl. Income-tax Act, 2025 for FY 2026-27), standard deduction, rebate & marginal relief, surcharge, 4% cess, HRA, GST slabs, Capital Gains & TDS rules | `schemaVersion`, `dataVersion`, `publishedOn`, `asOf`, `lastVerified`, `reviewBy`, `sourceUrl`, `evidenceNote`, `taxYears` |
+| `remote-config/articles.json` | Metadata catalog for the 32+ bundled offline Markdown guides (`assets/articles/*.md`) and remote article updates | `schemaVersion`, `dataVersion`, `publishedOn`, `evidenceNote`, `articles` |
 
 ### Updating a Rate or Rule
 1. Open the canonical JSON file in `remote-config/`.
 2. Bump `"dataVersion"` and `"publishedOn"` (ISO `YYYY-MM-DD`).
-3. Update `"value"`, `"asOf"`, `"lastVerified"` (never `"UNVERIFIED"`), `"sourceName"`, and HTTPS `"sourceUrl"` on modified items.
-4. Run `gradle :app:syncRemoteConfigAssets` (or any normal build) to sync `app/src/main/assets/remote-config/` automatically.
+3. Update `"value"`, `"asOf"`, `"lastVerified"` (never `"UNVERIFIED"`), `"reviewBy"`, `"sourceName"`, specific official page `"sourceUrl"` (bare homepages `"/"` are rejected), and a one-line `"evidenceNote"` describing what was checked.
+4. Run `./gradlew :app:syncRemoteConfigAssets` (or any normal build) to sync `app/src/main/assets/remote-config/` automatically.
 
 ---
 
@@ -122,7 +122,7 @@ You can keep LoanJB's RBI policy rates, bank FD bands, small-savings schemes, st
    - Tap **Copy short prompt** to copy the one-line verification instruction to your clipboard.
 2. **AI Tool Verification:**
    - Share or upload the generated Markdown brief into any web-enabled AI assistant and paste the short prompt.
-   - The AI verifies each key against official **RBI**, **DEA / India Post**, **CBDT**, **GST Council**, and **PFRDA** deep URLs (bare homepages with path `"/"` only are rejected) and produces a JSON update bundle with fresh `"reviewBy"` dates.
+   - The AI verifies each key against official **RBI**, **DEA / India Post**, **CBDT**, **GST Council**, and **PFRDA** deep URLs (bare homepages with path `"/"` only are rejected) and produces a JSON update bundle with fresh `"reviewBy"` dates and one-line `"evidenceNote"` fields.
 3. **Import (`Import update file`):**
    - Save the JSON bundle to your device and tap **Profile → Data & Rates → Import update file**.
 4. **Preview & Plausibility Guard Confirmation:**
@@ -131,7 +131,7 @@ You can keep LoanJB's RBI policy rates, bank FD bands, small-savings schemes, st
 5. **Apply & Share Change Report:**
    - Tap **Apply selected** (or **Apply all**). LoanJB immediately displays an **Import Change Report** (`X changed, Y confirmed unchanged, Z unresolved`) with a **Share report** button.
 6. **Commit `remote-config/` for the Next Release:**
-   - Copy the verified changes into canonical `remote-config/{rates,schemes,taxslabs}.json`, run `./gradlew :app:syncRemoteConfigAssets` so `app/src/main/assets/remote-config/` stays byte-identical, and commit both directories. Monthly scheduled CI (`validate-config.yml`) opens a `"Time to refresh data"` reminder issue on the 1st of each month, verifies HTTP 200 on every `sourceUrl`, and fails PRs with `UNVERIFIED` or overdue `reviewBy` items.
+   - Copy the verified changes into canonical `remote-config/{rates,schemes,taxslabs}.json`, run `./gradlew :app:syncRemoteConfigAssets` so `app/src/main/assets/remote-config/` stays byte-identical, and commit both directories. Monthly scheduled CI (`validate-config.yml`) opens a `"Time to refresh data"` reminder issue on the 1st of each month, verifies HTTP 200 on every `sourceUrl`, and fails PRs with `UNVERIFIED`, missing `evidenceNote`, homepage `sourceUrl`, or overdue `reviewBy` items.
 
 ### Update-Bundle JSON Format
 All top-level sections (`rates`, `taxslabs`, `schemes`, `confirmedUnchanged`, `unresolved`, `suggestedNewKeys`, `notes`) are optional; include only what changed or was verified:
@@ -139,20 +139,23 @@ All top-level sections (`rates`, `taxslabs`, `schemes`, `confirmedUnchanged`, `u
 ```json
 {
   "bundleVersion": 1,
-  "generatedOn": "2026-11-27",
+  "generatedOn": "2026-12-07",
   "generatedBy": "Verified against RBI / DEA / CBDT",
-  "dataVersion": "2026.11.27",
+  "dataVersion": "2026.12.1",
   "rates": {
     "items": [
       {
-        "key": "rbi.repo_rate",
-        "value": 5.5,
-        "previousValue": 6.5,
+        "key": "market.rbi_repo_rate",
+        "value": 6.0,
+        "previousValue": 5.5,
         "unit": "% p.a.",
-        "effectiveFrom": "2026-06-06",
-        "sourceName": "RBI Monetary Policy Statement",
-        "sourceUrl": "https://www.rbi.org.in/",
-        "lastVerified": "2026-11-27"
+        "effectiveFrom": "2026-12-04",
+        "asOf": "2026-12-04",
+        "sourceName": "Reserve Bank of India (MPC Dec 2026)",
+        "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
+        "evidenceNote": "Checked RBI Monetary Policy statement (Dec 2026 MPC) and RBI Key Rates table confirming Policy Repo Rate at 6.00% p.a.",
+        "lastVerified": "2026-12-07",
+        "reviewBy": "2026-12-14"
       }
     ],
     "bankFdRates": [
@@ -177,9 +180,9 @@ All top-level sections (`rates`, `taxslabs`, `schemes`, `confirmedUnchanged`, `u
     "apyTable": [],
     "pmsymTable": []
   },
-  "confirmedUnchanged": ["scheme.ppf.rate", "tax.new.rebate_limit"],
+  "confirmedUnchanged": ["scheme.ppf.rate", "tax.new_regime.rebate_limit"],
   "unresolved": [
-    { "key": "market.gold.24k_10g", "reason": "Intraday bullion quote varies by city" }
+    { "key": "market.gold_24k_10g", "reason": "Intraday bullion quote varies by city" }
   ],
   "suggestedNewKeys": ["tax.fy2026_27.example_key"],
   "notes": ["PART 1/1: Verified RBI repo, SDF, MSF, CRR and SBI FD card rates."]
@@ -201,7 +204,7 @@ Before publishing an updated JSON bundle (either via an app update or your remot
    ./gradlew :app:testDebugUnitTest --tests "com.jyotirmoyb.loan.domain.TaxSuiteEnginesTest" --console=plain
    ```
 3. **In-App Inspection:**
-   Open **Profile → Data & Rates** (or tap the Data & Rates icon in the top bar) to inspect every rate grouped by category, verify its compact source & verification line (tap any badge to view the official link and legend), and test **Import update file** or **Check for updated rates**.
+   Open **Profile → Data & Rates** (or tap the Data & Rates icon in the top bar) to inspect every rate grouped by category, verify its compact source & verification line (tap any badge to view the official link, verification evidence note, and legend), and test **Import update file** or **Check for updated rates**.
 
 ---
 
@@ -209,16 +212,16 @@ Before publishing an updated JSON bundle (either via an app update or your remot
 
 ### Prerequisites
 - **JDK 17**
-- **Android SDK 36** (`minSdk = 24`, `targetSdk = 36`)
+- **Android SDK 36** (`minSdk = 24`, `targetSdk = 36`, `versionCode = 4`, `versionName = "4.0"`)
 
-### Run Static Analysis, Unit/UI Tests, Lint & Builds
+### Run Static Analysis, Unit/UI Tests, Lint (Debug & Release) & Builds
 ```bash
-./gradlew :app:ktlintCheck :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --console=plain
+./gradlew :app:ktlintCheck :app:testDebugUnitTest :app:lintDebug :app:lintRelease :app:assembleDebug --console=plain
 ```
 
-### Generate JaCoCo Code Coverage Report
+### Generate JaCoCo Code Coverage Report & Enforce >= 80% Domain Coverage
 ```bash
-./gradlew :app:jacocoTestReport --console=plain
+./gradlew :app:jacocoTestReport :app:jacocoTestCoverageVerification --console=plain
 ```
 Reports are generated at:
 - HTML: `app/build/reports/jacoco/jacocoTestReport/html/index.html`
@@ -230,7 +233,7 @@ Reports are generated at:
 ```
 
 ### Build Signed Release AAB / APK
-Version numbers are managed in a single place in `gradle/libs.versions.toml` (`appVersionCode` and `appVersionName`). Supply your signing credentials via environment variables (without modifying `signingConfigs` in `app/build.gradle.kts`):
+Version numbers (`versionCode = 4`, `versionName = "4.0"`) are synchronized across `gradle/libs.versions.toml`, `app/build.gradle.kts`, and the website's `src/data/policyConfig.ts` (enforced by unit tests and CI). Supply your signing credentials via environment variables (without modifying `signingConfigs` in `app/build.gradle.kts`):
 
 ```bash
 export KEYSTORE_PATH="/secure/path/to/upload-keystore.jks"
@@ -240,4 +243,4 @@ export KEY_PASSWORD="your_key_password"
 ./gradlew :app:bundleRelease --console=plain
 ```
 
-See **[`RELEASE.md`](RELEASE.md)** for the complete pre-release verification & GitHub Pages checklist, **[`docs/privacy-policy.md`](docs/privacy-policy.md)**, **[`docs/terms.md`](docs/terms.md)**, and **[`PLAY_DATA_SAFETY.md`](PLAY_DATA_SAFETY.md)**.
+See **[`RELEASE.md`](RELEASE.md)** for the complete pre-release verification checklist, and the canonical policies hosted at **<https://loan.jyotirmoyb.com/privacy>**, **<https://loan.jyotirmoyb.com/terms>**, and **<https://loan.jyotirmoyb.com/data-safety>** (referenced in [`docs/privacy-policy.md`](docs/privacy-policy.md), [`docs/terms.md`](docs/terms.md), and [`PLAY_DATA_SAFETY.md`](PLAY_DATA_SAFETY.md)).

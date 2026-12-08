@@ -214,15 +214,15 @@ fun PrivacySecurityScreen(
                 Spacer(Modifier.height(10.dp))
                 PrivacyBulletRow(
                     icon = Icons.Outlined.EnhancedEncryption,
-                    title = "AES-256-GCM Encrypted Backups & Hardware-Backed Keystore",
-                    body = "Manual JSON backups are encrypted with your password using PBKDF2-HMAC-SHA256 (120,000 iterations, unique random salt) and AES-256-GCM authenticated encryption. Optional PIN hashes and optional Market API keys are stored strictly in Android Keystore AES-256-GCM storage."
+                    title = stringResource(R.string.privacy_keystore_wrapper_title),
+                    body = stringResource(R.string.privacy_keystore_wrapper_body)
                 )
             }
         }
 
         // Exact Network Transparency Card
         item {
-            FintechCard {
+            FintechCard(modifier = Modifier.testTag("privacy_network_transparency_card")) {
                 SectionAccentHeader(
                     title = stringResource(R.string.privacy_network_title),
                     badge = "GET ONLY",
@@ -236,18 +236,18 @@ fun PrivacySecurityScreen(
                 )
                 Spacer(Modifier.height(10.dp))
                 NetworkEndpointRow(
-                    title = "1. Public RemoteConfig JSONs (GitHub Raw / HTTPS GET)",
-                    detail = "Fetches rates.json, taxslabs.json, schemes.json, and articles.json to update RBI repo rate, tax slabs, small-savings rates, and financial guides."
+                    title = stringResource(R.string.privacy_net_req_1_title),
+                    detail = stringResource(R.string.privacy_net_req_1_detail)
                 )
                 Spacer(Modifier.height(8.dp))
                 NetworkEndpointRow(
-                    title = "2. AMFI India Mutual Fund NAV Feed (HTTPS GET)",
-                    detail = "Streams portal.amfiindia.com/spages/NAVAll.txt only when you tap Sync AMFI NAV inside Live NAV."
+                    title = stringResource(R.string.privacy_net_req_2_title),
+                    detail = stringResource(R.string.privacy_net_req_2_detail)
                 )
                 Spacer(Modifier.height(8.dp))
                 NetworkEndpointRow(
-                    title = "3. Optional User-Keyed Market APIs (HTTPS GET)",
-                    detail = "Called only if you explicitly enter your own API key in Data & Rates for FX, Bullion, or Indices. Turn off 'Use Online Data' anytime for 100% airplane-mode operation."
+                    title = stringResource(R.string.privacy_net_req_3_title),
+                    detail = stringResource(R.string.privacy_net_req_3_detail)
                 )
             }
         }

@@ -73,7 +73,8 @@ fun ValueSourceBadgesRow(item: ResolvedConfigItem, modifier: Modifier = Modifier
         effectiveFrom = item.effectiveFrom,
         lastVerified = item.lastVerified,
         reviewBy = item.effectiveReviewBy,
-        isReviewDue = item.isReviewDue()
+        isReviewDue = item.isReviewDue(),
+        evidenceNote = item.evidenceNote
     )
 }
 
@@ -99,7 +100,8 @@ fun ValueSourceBadgesRow(
     lastVerified: String = "",
     customSourceLabel: String? = null,
     reviewBy: String = "",
-    isReviewDue: Boolean = DataSourceResolver.isDatePastReviewBy(reviewBy)
+    isReviewDue: Boolean = DataSourceResolver.isDatePastReviewBy(reviewBy),
+    evidenceNote: String = ""
 ) {
     var showSheet by remember { mutableStateOf(false) }
     val context = LocalContext.current
@@ -243,6 +245,7 @@ fun ValueSourceBadgesRow(
                 effectiveFrom = DataSourceResolver.formatToCompactDate(effectiveFrom),
                 verifiedLabel = verificationLabel.ifBlank { compactAsOf },
                 reviewByLabel = DataSourceResolver.formatToCompactDate(reviewBy),
+                evidenceNote = evidenceNote,
                 isUnverified = isUnverified,
                 isReviewDue = isReviewDue,
                 amberColor = amberColor,
@@ -260,6 +263,7 @@ private fun DataSourceDetailsSheetContent(
     effectiveFrom: String,
     verifiedLabel: String,
     reviewByLabel: String = "",
+    evidenceNote: String = "",
     isUnverified: Boolean,
     isReviewDue: Boolean = false,
     amberColor: Color,
@@ -292,6 +296,12 @@ private fun DataSourceDetailsSheetContent(
             label = stringResource(R.string.source_sheet_source_label),
             value = sourceName
         )
+        if (evidenceNote.isNotBlank()) {
+            SheetMetaRow(
+                label = stringResource(R.string.source_sheet_evidence_note),
+                value = evidenceNote
+            )
+        }
         if (effectiveFrom.isNotBlank()) {
             SheetMetaRow(
                 label = stringResource(R.string.source_sheet_effective_from),

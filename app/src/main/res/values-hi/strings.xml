@@ -1155,4 +1155,14 @@
     <string name="shortcut_sip_short">SIP कैलकुलेटर</string>
     <string name="shortcut_tax_short">आयकर कैलकुलेटर</string>
     <string name="shortcut_compare_short">लोन तुलना</string>
+    <string name="about_open_data_safety_web">डेटा सुरक्षा खोलें (वेब)</string>
+    <string name="source_sheet_evidence_note">सत्यापन साक्ष्य</string>
+    <string name="privacy_keystore_wrapper_title">AES-256-GCM एन्क्रिप्टेड बैकअप व Android Keystore रैपर (बिना EncryptedSharedPreferences)</string>
+    <string name="privacy_keystore_wrapper_body">मैनुअल JSON बैकअप आपके पासवर्ड से PBKDF2-HMAC-SHA256 (1,20,000 पुनरावृत्तियाँ, यूनिक साल्ट) और AES-256-GCM द्वारा एन्क्रिप्ट किए जाते हैं। वैकल्पिक PIN हैश और मार्केट API कुंजियाँ समर्पित Android Keystore AES-256-GCM रैपर (KeystoreEncryptedPrefs) में सुरक्षित रहती हैं और EncryptedSharedPreferences का उपयोग नहीं किया जाता।</string>
+    <string name="privacy_net_req_1_title">1. सार्वजनिक RemoteConfig JSONs — raw.githubusercontent.com (HTTPS GET)</string>
+    <string name="privacy_net_req_1_detail">raw.githubusercontent.com/JyotirmoyB/LoanJB/main/remote-config/ से rates.json, taxslabs.json, schemes.json और articles.json प्राप्त करता है। क्या भेजा जाता है: केवल वैकल्पिक If-None-Match ETag हेडर के साथ मानक HTTPS GET; कोई उपयोगकर्ता या वित्तीय डेटा नहीं।</string>
+    <string name="privacy_net_req_2_title">2. AMFI इंडिया म्यूचुअल फंड NAV फ़ीड — portal.amfiindia.com (HTTPS GET)</string>
+    <string name="privacy_net_req_2_detail">Live NAV में Sync AMFI NAV दबाने पर ही https://portal.amfiindia.com/spages/NAVAll.txt स्ट्रीम करता है। क्या भेजा जाता है: बिना किसी पैरामीटर या उपयोगकर्ता डेटा के मानक HTTPS GET अनुरोध।</string>
+    <string name="privacy_net_req_3_title">3. वैकल्पिक उपयोगकर्ता-कुंजी मार्केट API — ExchangeRate-API, MetalpriceAPI, Twelve Data (HTTPS GET)</string>
+    <string name="privacy_net_req_3_detail">केवल तभी कॉल किया जाता है जब आप डेटा और दरें में अपनी API कुंजी सहेजते हैं। क्या भेजा जाता है: HTTPS GET पर आपकी API कुंजी और सार्वजनिक टिकर प्रतीक (USD/INR, XAU/XAG, SENSEX/NIFTY); कोई व्यक्तिगत या लोन डेटा नहीं। 100% ऑफ़लाइन मोड के लिए कभी भी ऑनलाइन डेटा बंद करें।</string>
 </resources>

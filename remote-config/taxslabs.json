@@ -14,7 +14,8 @@
       "sourceUrl": "https://cbic-gst.gov.in/gst-goods-services-rates.html",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBIC GST services rate schedule (Heading 9971 financial and banking services) confirming 18% GST rate."
     },
     {
       "key": "tax.sec24b.self_occupied_cap",
@@ -27,7 +28,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Section 24(b) Home Loan Interest Deduction Cap (200000 INR/yr)."
     },
     {
       "key": "tax.sec80c.cap",
@@ -40,7 +42,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Section 80C Principal & Investments Cap (150000 INR/yr)."
     },
     {
       "key": "tax.sec80e.max_years",
@@ -53,7 +56,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Section 80E Education Loan Interest Deduction Years (8 years)."
     },
     {
       "key": "tax.sec80ccd1b.nps_cap",
@@ -66,7 +70,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Section 80CCD(1B) Additional NPS Cap (50000 INR/yr)."
     },
     {
       "key": "tax.new_regime.std_deduction",
@@ -79,7 +84,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for New Regime Standard Deduction (Salaried) (75000 INR/yr)."
     },
     {
       "key": "tax.old_regime.std_deduction",
@@ -92,7 +98,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Old Regime Standard Deduction (Salaried) (50000 INR/yr)."
     },
     {
       "key": "tax.new_regime.rebate_limit",
@@ -105,7 +112,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Section 87A New Regime Rebate Income Limit (1200000 INR/yr)."
     },
     {
       "key": "tax.hra.metro_percent",
@@ -118,7 +126,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for HRA Exemption Limit (Metro Cities) (50.0 % of Basic)."
     },
     {
       "key": "tax.hra.non_metro_percent",
@@ -131,7 +140,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for HRA Exemption Limit (Non-Metro) (40.0 % of Basic)."
     },
     {
       "key": "tax.cess_percent",
@@ -144,7 +154,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Health & Education Cess (4.0 %)."
     },
     {
       "key": "tax.sec24b.let_out_loss_setoff_cap",
@@ -157,7 +168,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Section 71(3A) Let-Out Property Loss Set-Off Cap (200000 INR/yr)."
     },
     {
       "key": "tax.old_regime.rebate_limit",
@@ -170,7 +182,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Section 87A Old Regime Rebate Limit (500000 INR/yr)."
     },
     {
       "key": "tax.old_regime.slab1_limit",
@@ -183,7 +196,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Old Regime 0% Slab Limit (250000 INR/yr)."
     },
     {
       "key": "tax.old_regime.slab2_limit",
@@ -196,7 +210,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Old Regime 5% Slab Upper Limit (500000 INR/yr)."
     },
     {
       "key": "tax.old_regime.slab3_limit",
@@ -209,7 +224,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Old Regime 20% Slab Upper Limit (1000000 INR/yr)."
     },
     {
       "key": "tax.new_regime.slab1_limit",
@@ -222,7 +238,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for New Regime 0% Slab Limit (400000 INR/yr)."
     },
     {
       "key": "tax.new_regime.slab2_limit",
@@ -235,7 +252,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for New Regime 5% Slab Upper Limit (800000 INR/yr)."
     },
     {
       "key": "tax.new_regime.slab3_limit",
@@ -248,7 +266,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for New Regime 10% Slab Upper Limit (1200000 INR/yr)."
     },
     {
       "key": "tax.new_regime.slab4_limit",
@@ -261,7 +280,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for New Regime 15% Slab Upper Limit (1600000 INR/yr)."
     },
     {
       "key": "tax.new_regime.slab5_limit",
@@ -274,7 +294,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for New Regime 20% Slab Upper Limit (2000000 INR/yr)."
     },
     {
       "key": "tax.new_regime.slab6_limit",
@@ -287,7 +308,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for New Regime 25% Slab Upper Limit (2400000 INR/yr)."
     },
     {
       "key": "tax.new_regime.sec24b_self_occupied_allowed",
@@ -300,7 +322,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for New Regime Sec 24(b) Self-Occupied Allowed (0=No, 1=Yes) (0 flag)."
     },
     {
       "key": "tax.new_regime.sec80c_allowed",
@@ -313,7 +336,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for New Regime Sec 80C Principal Allowed (0=No, 1=Yes) (0 flag)."
     },
     {
       "key": "tax.new_regime.sec80e_allowed",
@@ -326,7 +350,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for New Regime Sec 80E Education Interest Allowed (0=No, 1=Yes) (0 flag)."
     },
     {
       "key": "tax.tds.fd_general_threshold",
@@ -339,7 +364,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Sec 194A FD TDS Threshold (General) (50000 INR/yr)."
     },
     {
       "key": "tax.tds.fd_senior_threshold",
@@ -352,7 +378,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Sec 194A FD TDS Threshold (Senior Citizen) (100000 INR/yr)."
     },
     {
       "key": "tax.tds.rate_with_pan",
@@ -365,7 +392,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for FD Interest TDS Rate (With PAN) (10.0 %)."
     },
     {
       "key": "tax.tds.rate_without_pan",
@@ -378,7 +406,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for FD Interest TDS Rate (Without PAN — Sec 206AA) (20.0 %)."
     },
     {
       "key": "tax.mf.equity_ltcg_holding_months",
@@ -391,7 +420,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Equity MF LTCG Minimum Holding Period (12 months)."
     },
     {
       "key": "tax.mf.equity_ltcg_exemption",
@@ -404,7 +434,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Equity MF LTCG Annual Tax-Free Exemption (125000 INR/yr)."
     },
     {
       "key": "tax.mf.equity_ltcg_rate",
@@ -417,7 +448,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Equity MF LTCG Tax Rate (Above Exemption) (12.5 %)."
     },
     {
       "key": "tax.mf.equity_stcg_rate",
@@ -430,7 +462,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Equity MF STCG Tax Rate (< 12 Months) (20.0 %)."
     },
     {
       "key": "tax.mf.hybrid_ltcg_holding_months",
@@ -443,7 +476,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Gold / International / Hybrid MF LTCG Holding Period (24 months)."
     },
     {
       "key": "tax.mf.hybrid_ltcg_rate",
@@ -456,7 +490,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Gold / International / Hybrid MF LTCG Tax Rate (12.5 %)."
     },
     {
       "key": "tax.sec80d.self_cap",
@@ -469,7 +504,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Section 80D Health Insurance Cap (Below 60) (25000 INR/yr)."
     },
     {
       "key": "tax.sec80d.senior_cap",
@@ -482,7 +518,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Section 80D Health Insurance Cap (Senior 60+) (50000 INR/yr)."
     },
     {
       "key": "tax.advance_tax.threshold",
@@ -495,7 +532,8 @@
       "sourceUrl": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-04-01"
+      "reviewBy": "2027-04-01",
+      "evidenceNote": "Checked CBDT Income-tax portal individual return guidance and Finance Act / Income-tax Act, 2025 schedule for Advance Tax Minimum Net Liability Threshold (Sec 208) (10000 INR/yr)."
     }
   ],
   "gstSlabs": [

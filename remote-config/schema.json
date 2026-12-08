@@ -44,6 +44,7 @@
           "effectiveFrom",
           "sourceName",
           "sourceUrl",
+          "evidenceNote",
           "asOf",
           "lastVerified"
         ],
@@ -86,8 +87,14 @@
           },
           "sourceUrl": {
             "type": "string",
-            "pattern": "^(|https://[^/]+/.+)$",
-            "description": "Full official HTTPS source URL with a non-root path (bare homepage '/' is rejected)."
+            "pattern": "^https://[^/]+/.+$",
+            "description": "Specific official HTTPS source URL with a non-root path (bare homepage '/' is rejected)."
+          },
+          "evidenceNote": {
+            "type": "string",
+            "minLength": 5,
+            "pattern": "^[^\\r\\n]+$",
+            "description": "One-line summary of the specific official page, circular, or table checked."
           },
           "asOf": {
             "type": "string",

@@ -1155,4 +1155,14 @@
     <string name="shortcut_sip_short">SIP Calculator</string>
     <string name="shortcut_tax_short">Income Tax</string>
     <string name="shortcut_compare_short">Compare Loans</string>
+    <string name="about_open_data_safety_web">Open Data Safety (Web)</string>
+    <string name="source_sheet_evidence_note">Verification evidence</string>
+    <string name="privacy_keystore_wrapper_title">AES-256-GCM Encrypted Backups &amp; Android Keystore Wrapper (No EncryptedSharedPreferences)</string>
+    <string name="privacy_keystore_wrapper_body">Manual JSON backups are encrypted with your password using PBKDF2-HMAC-SHA256 (120,000 iterations, unique random salt) and AES-256-GCM authenticated encryption. Optional PIN hashes and optional Market API keys are stored using a dedicated Android Keystore AES-256-GCM wrapper (KeystoreEncryptedPrefs with AAD key-binding) and no EncryptedSharedPreferences.</string>
+    <string name="privacy_net_req_1_title">1. Public RemoteConfig JSONs — raw.githubusercontent.com (HTTPS GET)</string>
+    <string name="privacy_net_req_1_detail">Fetches rates.json, taxslabs.json, schemes.json, and articles.json from raw.githubusercontent.com/JyotirmoyB/LoanJB/main/remote-config/. What is sent: standard HTTPS GET with optional If-None-Match ETag header only; zero user or financial data.</string>
+    <string name="privacy_net_req_2_title">2. AMFI India Mutual Fund NAV Feed — portal.amfiindia.com (HTTPS GET)</string>
+    <string name="privacy_net_req_2_detail">Streams https://portal.amfiindia.com/spages/NAVAll.txt only when you tap Sync AMFI NAV inside Live NAV. What is sent: unauthenticated HTTPS GET with zero query parameters or user data.</string>
+    <string name="privacy_net_req_3_title">3. Optional User-Keyed Market APIs — ExchangeRate-API, MetalpriceAPI, Twelve Data (HTTPS GET)</string>
+    <string name="privacy_net_req_3_detail">Called only if you explicitly save your own API key in Data &amp; Rates. What is sent: your API key and public ticker symbol (USD/INR, XAU/XAG, SENSEX/NIFTY) over HTTPS GET; zero personal or loan data. Turn off Use Online Data anytime for 100% offline mode.</string>
 </resources>

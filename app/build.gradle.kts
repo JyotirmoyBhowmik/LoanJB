@@ -64,7 +64,9 @@ android {
     }
     testOptions { unitTests { isIncludeAndroidResources = true } }
     lint {
-        checkReleaseBuilds = false
+        checkReleaseBuilds = true
+        warningsAsErrors = true
+        baseline = file("lint-baseline.xml")
     }
     dependenciesInfo {
         includeInApk = false

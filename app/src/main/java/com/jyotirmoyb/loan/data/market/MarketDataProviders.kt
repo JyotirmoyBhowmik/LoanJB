@@ -97,7 +97,7 @@ class RemoteConfigMarketProvider(private val ratesRepository: RatesRepository) :
 
 /**
  * (b-1) Optional pluggable public API provider for USD–INR using user's own ExchangeRate-API key
- * stored in EncryptedSharedPreferences. Skipped cleanly if no key is configured.
+ * stored in KeystoreEncryptedPrefs (Android Keystore AES-256-GCM wrapper). Skipped cleanly if no key is configured.
  */
 class ExchangeRateApiProvider(private val keyStore: SecureApiKeyStore, private val client: OkHttpClient = createSafeMarketHttpClient()) :
     MarketDataProvider {
@@ -154,7 +154,7 @@ class ExchangeRateApiProvider(private val keyStore: SecureApiKeyStore, private v
 
 /**
  * (b-2) Optional pluggable public API provider for Gold (24K/22K per 10g) & Silver (per kg) in INR
- * using user's own MetalpriceAPI key stored in EncryptedSharedPreferences.
+ * using user's own MetalpriceAPI key stored in KeystoreEncryptedPrefs (Android Keystore AES-256-GCM wrapper).
  */
 class MetalsApiProvider(private val keyStore: SecureApiKeyStore, private val client: OkHttpClient = createSafeMarketHttpClient()) :
     MarketDataProvider {

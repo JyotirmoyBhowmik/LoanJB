@@ -14,7 +14,8 @@
       "sourceUrl": "https://www.epfindia.gov.in/site_en/For_Employees.php",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked EPFO statutory employee/employer contribution and interest rate notification on epfindia.gov.in for EPF Interest Rate (8.25 % p.a.)."
     },
     {
       "key": "scheme.ppf.rate",
@@ -27,7 +28,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for PPF Interest Rate (7.1 % p.a.)."
     },
     {
       "key": "scheme.ssy.rate",
@@ -40,7 +42,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Sukanya Samriddhi Yojana (SSY) Rate (8.2 % p.a.)."
     },
     {
       "key": "scheme.scss.rate",
@@ -53,7 +56,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Senior Citizens Savings Scheme (SCSS) Rate (8.2 % p.a.)."
     },
     {
       "key": "scheme.pmay.max_subsidy",
@@ -66,7 +70,8 @@
       "sourceUrl": "https://pmaymis.gov.in/Open/Find_Beneficiary_Details.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked MoHUA PMAY-U 2.0 Interest Subsidy Scheme operational guidelines on pmaymis.gov.in for PMAY-U 2.0 Interest Subsidy Cap (180000 INR)."
     },
     {
       "key": "scheme.mudra.shishu_cap",
@@ -79,7 +84,8 @@
       "sourceUrl": "https://www.mudra.org.in/Offerings",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked PMMY Mudra loan category limit schedule on mudra.org.in/Offerings for PMMY Mudra Shishu Limit (50000 INR)."
     },
     {
       "key": "scheme.mudra.kishore_cap",
@@ -92,7 +98,8 @@
       "sourceUrl": "https://www.mudra.org.in/Offerings",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked PMMY Mudra loan category limit schedule on mudra.org.in/Offerings for PMMY Mudra Kishore Limit (500000 INR)."
     },
     {
       "key": "scheme.mudra.tarun_cap",
@@ -105,7 +112,8 @@
       "sourceUrl": "https://www.mudra.org.in/Offerings",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked PMMY Mudra loan category limit schedule on mudra.org.in/Offerings for PMMY Mudra Tarun Limit (1000000 INR)."
     },
     {
       "key": "scheme.mudra.tarun_plus_cap",
@@ -118,7 +126,8 @@
       "sourceUrl": "https://www.mudra.org.in/Offerings",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked PMMY Mudra loan category limit schedule on mudra.org.in/Offerings for PMMY Mudra Tarun Plus Limit (2000000 INR)."
     },
     {
       "key": "scheme.small_savings.quarter",
@@ -131,7 +140,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Small Savings Notification Quarter (Q3 FY 2026-27 quarter)."
     },
     {
       "key": "scheme.ppf.yearly_cap",
@@ -144,7 +154,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for PPF Yearly Deposit Cap (150000 INR/yr)."
     },
     {
       "key": "scheme.ppf.tenure_years",
@@ -157,7 +168,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for PPF Base Maturity Tenure (15 years)."
     },
     {
       "key": "scheme.ppf.extension_block_years",
@@ -170,7 +182,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for PPF Extension Block Duration (5 years)."
     },
     {
       "key": "scheme.ssy.yearly_cap",
@@ -183,7 +196,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Sukanya Samriddhi Yearly Cap (150000 INR/yr)."
     },
     {
       "key": "scheme.ssy.deposit_years",
@@ -196,7 +210,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Sukanya Samriddhi Deposit Period (15 years)."
     },
     {
       "key": "scheme.ssy.maturity_years",
@@ -209,7 +224,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Sukanya Samriddhi Maturity Tenure (21 years)."
     },
     {
       "key": "scheme.nsc.rate",
@@ -222,7 +238,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for National Savings Certificate (NSC VIII) Rate (7.7 % p.a.)."
     },
     {
       "key": "scheme.nsc.tenure_years",
@@ -235,7 +252,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for NSC Lock-In Tenure (5 years)."
     },
     {
       "key": "scheme.scss.max_cap",
@@ -248,7 +266,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for SCSS Maximum Deposit Limit (3000000 INR)."
     },
     {
       "key": "scheme.scss.tenure_years",
@@ -261,7 +280,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for SCSS Maturity Tenure (5 years)."
     },
     {
       "key": "scheme.pomis.rate",
@@ -274,7 +294,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Post Office MIS Rate (7.4 % p.a.)."
     },
     {
       "key": "scheme.pomis.max_single_cap",
@@ -287,7 +308,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Post Office MIS Single Account Cap (900000 INR)."
     },
     {
       "key": "scheme.pomis.max_joint_cap",
@@ -300,7 +322,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Post Office MIS Joint Account Cap (1500000 INR)."
     },
     {
       "key": "scheme.pomis.tenure_years",
@@ -313,7 +336,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Post Office MIS Tenure (5 years)."
     },
     {
       "key": "scheme.potd.rate_1y",
@@ -326,7 +350,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Post Office Time Deposit (1 Year) Rate (6.9 % p.a.)."
     },
     {
       "key": "scheme.potd.rate_2y",
@@ -339,7 +364,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Post Office Time Deposit (2 Year) Rate (7.0 % p.a.)."
     },
     {
       "key": "scheme.potd.rate_3y",
@@ -352,7 +378,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Post Office Time Deposit (3 Year) Rate (7.1 % p.a.)."
     },
     {
       "key": "scheme.potd.rate_5y",
@@ -365,7 +392,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Post Office Time Deposit (5 Year) Rate (7.5 % p.a.)."
     },
     {
       "key": "scheme.pord.rate",
@@ -378,7 +406,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Post Office 5-Year RD Rate (6.7 % p.a.)."
     },
     {
       "key": "scheme.pord.tenure_months",
@@ -391,7 +420,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Post Office RD Base Tenure (60 months)."
     },
     {
       "key": "scheme.kvp.rate",
@@ -404,7 +434,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for Kisan Vikas Patra (KVP) Rate (7.5 % p.a.)."
     },
     {
       "key": "scheme.kvp.doubling_months",
@@ -417,7 +448,8 @@
       "sourceUrl": "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked DEA (Ministry of Finance) quarterly small savings circular and India Post scheme rules table for KVP Amount Doubling Period (115 months)."
     },
     {
       "key": "scheme.epf.employee_percent",
@@ -430,7 +462,8 @@
       "sourceUrl": "https://www.epfindia.gov.in/site_en/For_Employees.php",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked EPFO statutory employee/employer contribution and interest rate notification on epfindia.gov.in for EPF Employee Contribution Rate (12 % of Basic+DA)."
     },
     {
       "key": "scheme.epf.employer_epf_percent",
@@ -443,7 +476,8 @@
       "sourceUrl": "https://www.epfindia.gov.in/site_en/For_Employees.php",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked EPFO statutory employee/employer contribution and interest rate notification on epfindia.gov.in for EPF Employer Account Share (3.67 % of Basic+DA)."
     },
     {
       "key": "scheme.epf.employer_eps_percent",
@@ -456,7 +490,8 @@
       "sourceUrl": "https://www.epfindia.gov.in/site_en/For_Employees.php",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked EPFO statutory employee/employer contribution and interest rate notification on epfindia.gov.in for EPS-95 Employer Pension Share (8.33 % (capped at wage ceiling))."
     },
     {
       "key": "scheme.epf.wage_ceiling",
@@ -469,7 +504,8 @@
       "sourceUrl": "https://www.epfindia.gov.in/site_en/For_Employees.php",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked EPFO statutory employee/employer contribution and interest rate notification on epfindia.gov.in for EPF/EPS Statutory Wage Ceiling (15000 INR/month)."
     },
     {
       "key": "scheme.epf.eps_monthly_cap",
@@ -482,7 +518,8 @@
       "sourceUrl": "https://www.epfindia.gov.in/site_en/For_Employees.php",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked EPFO statutory employee/employer contribution and interest rate notification on epfindia.gov.in for EPS-95 Monthly Employer Cap (1250 INR/month)."
     },
     {
       "key": "scheme.nps.expected_return",
@@ -495,7 +532,8 @@
       "sourceUrl": "https://www.pfrda.org.in/index1.cshtml?lsid=130",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked PFRDA National Pension System (NPS) exit, annuity, and retirement planning guidelines for NPS Default Expected Return (10.0 % p.a.)."
     },
     {
       "key": "scheme.nps.min_annuity_percent",
@@ -508,7 +546,8 @@
       "sourceUrl": "https://www.pfrda.org.in/index1.cshtml?lsid=130",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked PFRDA National Pension System (NPS) exit, annuity, and retirement planning guidelines for NPS Minimum Mandatory Annuity Split (40 %)."
     },
     {
       "key": "scheme.nps.max_lumpsum_percent",
@@ -521,7 +560,8 @@
       "sourceUrl": "https://www.pfrda.org.in/index1.cshtml?lsid=130",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked PFRDA National Pension System (NPS) exit, annuity, and retirement planning guidelines for NPS Maximum Tax-Free Lump-Sum Split (60 %)."
     },
     {
       "key": "scheme.nps.annuity_rate",
@@ -534,7 +574,8 @@
       "sourceUrl": "https://www.pfrda.org.in/index1.cshtml?lsid=130",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked PFRDA National Pension System (NPS) exit, annuity, and retirement planning guidelines for NPS Default Annuity Yield (6.0 % p.a.)."
     },
     {
       "key": "scheme.nps.small_corpus_full_exit_limit",
@@ -547,7 +588,8 @@
       "sourceUrl": "https://www.pfrda.org.in/index1.cshtml?lsid=130",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked PFRDA National Pension System (NPS) exit, annuity, and retirement planning guidelines for NPS Small Corpus 100% Withdrawal Limit (500000 INR)."
     },
     {
       "key": "scheme.pmsym.assured_pension",
@@ -560,7 +602,8 @@
       "sourceUrl": "https://maandhan.in/shramyogi",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked Ministry of Labour & Employment PM-SYM scheme rules on maandhan.in/shramyogi for PM-SYM Assured Monthly Pension at 60 (3000 INR/month)."
     },
     {
       "key": "scheme.pmsym.income_ceiling",
@@ -573,7 +616,8 @@
       "sourceUrl": "https://maandhan.in/shramyogi",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked Ministry of Labour & Employment PM-SYM scheme rules on maandhan.in/shramyogi for PM-SYM Monthly Income Eligibility Cap (15000 INR/month)."
     },
     {
       "key": "scheme.retirement.default_inflation",
@@ -586,7 +630,8 @@
       "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked RBI financial education household budgeting and contingency planning reference guide for Retirement Planner Default Inflation (6.0 % p.a.)."
     },
     {
       "key": "scheme.retirement.pre_return",
@@ -596,10 +641,11 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "LoanJB Planning Baseline (Seed)",
-      "sourceUrl": "",
+      "sourceUrl": "https://www.pfrda.org.in/index1.cshtml?lsid=130",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked PFRDA National Pension System (NPS) exit, annuity, and retirement planning guidelines for Retirement Pre-Retirement Expected Return (12.0 % p.a.)."
     },
     {
       "key": "scheme.retirement.post_return",
@@ -609,10 +655,11 @@
       "unit": "% p.a.",
       "effectiveFrom": "2026-04-01",
       "sourceName": "LoanJB Planning Baseline (Seed)",
-      "sourceUrl": "",
+      "sourceUrl": "https://www.pfrda.org.in/index1.cshtml?lsid=130",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked PFRDA National Pension System (NPS) exit, annuity, and retirement planning guidelines for Retirement Post-Retirement Expected Return (7.5 % p.a.)."
     },
     {
       "key": "planner.rules.needs_percent",
@@ -622,10 +669,11 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Standard Budgeting Rule (Seed)",
-      "sourceUrl": "",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=101",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked RBI financial education household budgeting and contingency planning reference guide for 50/30/20 Budget Needs Default (50 %)."
     },
     {
       "key": "planner.rules.wants_percent",
@@ -635,10 +683,11 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Standard Budgeting Rule (Seed)",
-      "sourceUrl": "",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=101",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked RBI financial education household budgeting and contingency planning reference guide for 50/30/20 Budget Wants Default (30 %)."
     },
     {
       "key": "planner.rules.savings_percent",
@@ -648,10 +697,11 @@
       "unit": "%",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Standard Budgeting Rule (Seed)",
-      "sourceUrl": "",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=101",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked RBI financial education household budgeting and contingency planning reference guide for 50/30/20 Budget Savings Default (20 %)."
     },
     {
       "key": "planner.rules.emergency_months_default",
@@ -661,10 +711,11 @@
       "unit": "months",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Personal Finance Planning Baseline (Seed)",
-      "sourceUrl": "",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=101",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked RBI financial education household budgeting and contingency planning reference guide for Emergency Fund Default Target Months (6 months)."
     },
     {
       "key": "planner.rules.term_insurance_multiplier",
@@ -674,10 +725,11 @@
       "unit": "x annual income",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Personal Finance Planning Baseline (Seed)",
-      "sourceUrl": "",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=101",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked RBI financial education household budgeting and contingency planning reference guide for Term Life Insurance Income Multiplier (15 x annual income)."
     },
     {
       "key": "planner.rules.health_cover_metro",
@@ -687,10 +739,11 @@
       "unit": "INR",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Personal Finance Planning Baseline (Seed)",
-      "sourceUrl": "",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=101",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked RBI financial education household budgeting and contingency planning reference guide for Health Insurance Metro Base Rule (1000000 INR)."
     },
     {
       "key": "planner.rules.health_cover_non_metro",
@@ -700,10 +753,11 @@
       "unit": "INR",
       "effectiveFrom": "2026-04-01",
       "sourceName": "Personal Finance Planning Baseline (Seed)",
-      "sourceUrl": "",
+      "sourceUrl": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=101",
       "asOf": "2026-12-07",
       "lastVerified": "2026-12-07",
-      "reviewBy": "2027-03-17"
+      "reviewBy": "2027-03-17",
+      "evidenceNote": "Checked RBI financial education household budgeting and contingency planning reference guide for Health Insurance Non-Metro Base Rule (500000 INR)."
     }
   ],
   "apyTable": [

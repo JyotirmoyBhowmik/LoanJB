@@ -28,6 +28,69 @@ jobs:
           done
           echo "All remote-config files match app/src/main/assets/remote-config/ byte-for-byte."
 
+      - name: Verify single-source versionName & LoanJB-site policyConfig.ts parity
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+          import sys
+          import urllib.request
+
+          toml_text = pathlib.Path("gradle/libs.versions.toml").read_text(encoding="utf-8")
+          gradle_text = pathlib.Path("app/build.gradle.kts").read_text(encoding="utf-8")
+
+          m_toml_name = re.search(r'appVersionName\s*=\s*"([^"]+)"', toml_text)
+          m_toml_code = re.search(r'appVersionCode\s*=\s*"(\d+)"', toml_text)
+          m_gradle_name = re.search(r'versionName\s*=\s*"([^"]+)"', gradle_text)
+          m_gradle_code = re.search(r'versionCode\s*=\s*(\d+)', gradle_text)
+
+          if not (m_toml_name and m_toml_code and m_gradle_name and m_gradle_code):
+              print("::error::Could not parse versionName/versionCode from libs.versions.toml or app/build.gradle.kts", file=sys.stderr)
+              sys.exit(1)
+
+          version_name = m_gradle_name.group(1)
+          version_code = m_gradle_code.group(1)
+
+          if m_toml_name.group(1) != version_name or m_toml_code.group(1) != version_code:
+              print(
+                  f"::error::Version mismatch between libs.versions.toml ({m_toml_name.group(1)} / {m_toml_code.group(1)}) "
+                  f"and app/build.gradle.kts ({version_name} / {version_code})",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+
+          policy_url = "https://raw.githubusercontent.com/JyotirmoyB/LoanJB-site/main/src/data/policyConfig.ts"
+          req = urllib.request.Request(
+              policy_url,
+              headers={"User-Agent": "LoanJB-CI-VersionCheck/1.0"},
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  policy_ts = resp.read().decode("utf-8")
+          except Exception as exc:
+              print(f"::error::Failed to fetch {policy_url}: {exc}", file=sys.stderr)
+              sys.exit(1)
+
+          m_site_ver = re.search(
+              r'(?:appVersion|versionName|version)\s*:\s*["\']v?([0-9]+(?:\.[0-9]+)*)["\']',
+              policy_ts,
+          )
+          if not m_site_ver:
+              print(f"::error::Could not locate version string in {policy_url}", file=sys.stderr)
+              sys.exit(1)
+
+          site_version = m_site_ver.group(1)
+          if site_version != version_name:
+              print(
+                  f"::error::Website version '{site_version}' in LoanJB-site/src/data/policyConfig.ts "
+                  f"differs from Android versionName '{version_name}'",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+
+          print(f"Verified versionName={version_name} (versionCode={version_code}) matches LoanJB-site policyConfig.ts.")
+          PY
+
   build-test-verify:
     name: Lint, Tests, JaCoCo 80% Domain Gate, Debug APK & Release R8
     runs-on: ubuntu-latest
@@ -68,8 +131,8 @@ jobs:
       - name: Generate JaCoCo Code Coverage Report & Enforce >= 80% Domain Coverage
         run: ./gradlew :app:jacocoTestReport :app:jacocoTestCoverageVerification --console=plain
 
-      - name: Run Android Lint
-        run: ./gradlew :app:lintDebug --console=plain
+      - name: Run Android Lint (Debug & Release)
+        run: ./gradlew :app:lintDebug :app:lintRelease --console=plain
 
       - name: Assemble Debug APK
         run: ./gradlew :app:assembleDebug --console=plain

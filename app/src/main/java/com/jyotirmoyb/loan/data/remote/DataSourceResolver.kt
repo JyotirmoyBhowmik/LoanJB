@@ -157,7 +157,8 @@ object DataSourceResolver {
                     source = source,
                     defaultValueText = defaultScalar.formattedNumber(),
                     defaultNumericValue = defaultScalar.numericValue,
-                    reviewBy = rawReviewBy
+                    reviewBy = rawReviewBy,
+                    evidenceNote = baseItem.evidenceNote.ifBlank { seedItem?.evidenceNote.orEmpty() }
                 )
             }
         }

@@ -321,7 +321,7 @@ class MarketRepository(
 
     /**
      * Refreshes primary RemoteConfig (`rates.json`) AND any optional Live API providers whose
-     * API keys are configured in EncryptedSharedPreferences.
+     * API keys are configured in KeystoreEncryptedPrefs (Android Keystore AES-256-GCM wrapper).
      * On failure, preserves the last cached values with their original timestamps gracefully.
      */
     suspend fun refreshAll(): String = withContext(Dispatchers.IO) {

@@ -1,18 +1,18 @@
 # LoanJB — Production Release & Play Store Checklist (`RELEASE.md`)
 
 ## 1. Single-Source Version Management
-Version numbers are managed in a single place: **`gradle/libs.versions.toml`**:
+Version numbers are synchronized across **`gradle/libs.versions.toml`**, **`app/build.gradle.kts`**, and the website's **`src/data/policyConfig.ts`** (`LoanJB-site` repo):
 
 ```toml
 [versions]
-appVersionCode = "2"
-appVersionName = "2.1.0"
+appVersionCode = "4"
+appVersionName = "4.0"
 ```
 
-`app/build.gradle.kts` reads `libs.versions.appVersionCode` and `libs.versions.appVersionName` and exposes them via `BuildConfig.VERSION_CODE` and `BuildConfig.VERSION_NAME`.
+`app/build.gradle.kts` sets `versionCode = 4` and `versionName = "4.0"`, exposed via `BuildConfig.VERSION_CODE` and `BuildConfig.VERSION_NAME` and displayed in **About & Legal**. Both unit tests (`AppLinksAndConfigEvidenceTest`) and CI (`android-ci.yml`) fail if `libs.versions.toml`, `app/build.gradle.kts`, or `LoanJB-site/src/data/policyConfig.ts` differ.
 
-- [ ] Increment `appVersionCode` (monotonically increasing integer) before every Google Play upload.
-- [ ] Update `appVersionName` (semantic version `MAJOR.MINOR.PATCH`).
+- [ ] Increment `appVersionCode` / `versionCode` (monotonically increasing integer) before every Google Play upload.
+- [ ] Update `appVersionName` / `versionName` (`4.0`) and `src/data/policyConfig.ts` in `LoanJB-site`.
 - [ ] Add a concise release entry in `CHANGELOG.md`.
 
 ---
@@ -24,22 +24,23 @@ Before tagging or building a production release, verify every financial rate, ta
 ### Official Sources to Verify
 | Domain | Files | Official Source |
 | :--- | :--- | :--- |
-| **RBI Policy Rates** (Repo, SDF, MSF, Bank Rate, CRR, SLR) | `rates.json` | [RBI Press Releases & Current Rates](https://www.rbi.org.in/) (after every bi-monthly MPC statement) |
+| **RBI Policy Rates** (Repo, SDF, MSF, Bank Rate, CRR, SLR) | `rates.json` | [RBI Monetary Policy & Current Rates](https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx) (after every bi-monthly MPC statement) |
 | **Bank FD Reference Rates** (SBI, HDFC, ICICI, Axis, Kotak, Post Office) | `rates.json` | Official bank retail domestic FD rate schedules (general & senior citizen slabs) |
-| **Small Savings Schemes** (PPF, SSY, SCSS, NSC, KVP, PO MIS, PO TD, PO RD) | `schemes.json` | [DEA / Ministry of Finance Quarterly Circulars](https://dea.gov.in/) & [India Post](https://www.indiapost.gov.in/) (published before Apr 1, Jul 1, Oct 1, Jan 1) |
-| **EPF & EPS** (EPF rate, ₹15,000 wage ceiling, ₹1,250 EPS cap) | `schemes.json` | [EPFO Circulars](https://www.epfindia.gov.in/) |
-| **NPS, APY, PM-SYM & Senior Pension Schemes** | `schemes.json` | [PFRDA](https://www.pfrda.org.in/) & [Labour Ministry PM-SYM](https://maandhan.in/) |
-| **Income Tax Slabs, Sec 87A Rebate, Surcharge, Cess, HRA, Advance Tax, GST & MF Capital Gains** | `taxslabs.json` | [Income Tax Department India](https://www.incometaxindia.gov.in/) & active Union Budget / Finance Act |
+| **Small Savings Schemes** (PPF, SSY, SCSS, NSC, KVP, PO MIS, PO TD, PO RD) | `schemes.json` | [DEA / Ministry of Finance Quarterly Circulars & India Post](https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx) (published before Apr 1, Jul 1, Oct 1, Jan 1) |
+| **EPF & EPS** (EPF rate, ₹15,000 wage ceiling, ₹1,250 EPS cap) | `schemes.json` | [EPFO Employee Services](https://www.epfindia.gov.in/site_en/For_Employees.php) |
+| **NPS, APY, PM-SYM & Senior Pension Schemes** | `schemes.json` | [PFRDA](https://www.pfrda.org.in/index1.cshtml?lsid=130) & [Labour Ministry PM-SYM](https://maandhan.in/shramyogi) |
+| **Income Tax Slabs, Sec 87A/156 Rebate, Surcharge, Cess, HRA, Advance Tax, GST & MF Capital Gains** | `taxslabs.json` | [Income Tax Department India](https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1) & active Union Budget / Income-tax Act, 2025 |
 | **Mutual Fund NAVs** | Live on-device sync | [AMFI India NAVAll.txt](https://portal.amfiindia.com/spages/NAVAll.txt) (fetched on demand by user) |
 
 ### Update-Brief Workflow (`LoanJB_Data_Update_Brief.md`)
-1. Generate or review the quarterly/post-Budget update bundle using the schema in `remote-config/schema.json` and the prompt brief (`LoanJB_Data_Update_Brief.md` / in-app **Profile → Data & Rates → Import update file**).
-2. Ensure **every changed or verified item** carries:
-   - `effectiveFrom` in `YYYY-MM-DD` format
-   - `lastVerified` in `YYYY-MM-DD` format (never `"UNVERIFIED"` for official release values)
-   - An official `https://` `sourceUrl` and clear `sourceName`
-3. Import and preview the bundle inside a debug build (**Profile → Data & Rates → Import update file**) to visually audit every `old → new` diff and verify zero unknown keys or unit mismatches.
-4. Update the canonical files in `remote-config/` (`rates.json`, `schemes.json`, `taxslabs.json`, `articles.json`) and copy them identically into `app/src/main/assets/remote-config/`.
+1. Generate or review the quarterly/post-Budget update bundle using the schema in `remote-config/schema.json` and the in-app generator (**Profile → Data & Rates → Create AI update brief**).
+2. Ensure **every item** carries:
+   - `effectiveFrom`, `asOf`, and `lastVerified` in `YYYY-MM-DD` format (never `"UNVERIFIED"` for release values)
+   - `reviewBy` in `YYYY-MM-DD` format (not in the past)
+   - A specific official `https://` `sourceUrl` (bare homepages `"/"` are rejected by `RemoteConfigValidator` and `validate-config.yml`)
+   - A one-line `evidenceNote` explaining what official page/circular was checked
+3. Import and preview the bundle inside a debug build (**Profile → Data & Rates → Import update file**) to visually audit every `old → new` diff, confirm any flagged large changes, and verify zero unknown keys or unit mismatches.
+4. Update the canonical files in `remote-config/` (`rates.json`, `schemes.json`, `taxslabs.json`, `articles.json`) and run `./gradlew :app:syncRemoteConfigAssets` so `app/src/main/assets/remote-config/` is byte-identical.
 5. Confirm exact sync:
    ```bash
    for f in rates.json schemes.json taxslabs.json articles.json; do
@@ -68,9 +69,9 @@ Run the full pre-release verification suite:
 ./gradlew :app:testDebugUnitTest --console=plain
 
 # 3. JaCoCo Coverage Report & Domain >= 80% Coverage Gate
-./gradlew :app:jacocoTestReport :app:verifyDomainCoverage --console=plain
+./gradlew :app:jacocoTestReport :app:jacocoTestCoverageVerification --console=plain
 
-# 4. Android Lint (Debug + Release with warnings-as-errors)
+# 4. Android Lint (Debug + Release with checkReleaseBuilds = true, warningsAsErrors = true & lint-baseline.xml)
 ./gradlew :app:lintDebug :app:lintRelease --console=plain
 
 # 5. Debug APK + Instrumentation Test APK
@@ -84,9 +85,9 @@ bash scripts/release-smoke-test.sh app/build/outputs/apk/release/app-release.apk
 ```
 
 - [ ] `ktlintCheck` passes with 0 new issues.
-- [ ] `testDebugUnitTest` passes with 0 failures (including `IndependentTaxKnownAnswerTest`, `CalculationCrossCheckTest`, `UpdateBundleImportTest`, `LoanDatabaseMigrationTest`, `HardcodedStringsGuardTest`).
-- [ ] `verifyDomainCoverage` passes (≥ 80% line coverage on `domain/`).
-- [ ] `lintDebug` and `lintRelease` pass cleanly.
+- [ ] `testDebugUnitTest` passes with 0 failures (including `AppLinksAndConfigEvidenceTest`, `IndependentTaxKnownAnswerTest`, `CalculationCrossCheckTest`, `UpdateBundleImportTest`, `LoanDatabaseMigrationTest`, `HardcodedStringsGuardTest`).
+- [ ] `jacocoTestCoverageVerification` passes (≥ 80% instruction coverage on `domain/`).
+- [ ] `lintDebug` and `lintRelease` pass cleanly with `checkReleaseBuilds = true` and `warningsAsErrors = true`.
 - [ ] `connectedDebugAndroidTest` and `scripts/release-smoke-test.sh` pass on an Android emulator/device.
 - [ ] `app/src/main/baseline-prof.txt` is present and packaged via `androidx.profileinstaller`.
 
@@ -180,7 +181,7 @@ Use these exact answers in **Play Console → Policy and programmes → App cont
 | Google Play Console Question | Official Answer | Justification |
 | :--- | :--- | :--- |
 | **Does your app collect or share any of the required user data types?** | **No** | LoanJB has zero backend servers, zero user accounts, and zero analytics/crash/ad SDKs. All loans, calculations, and preferences stay strictly in the on-device sandbox (`Room` SQLite + `DataStore` + Android Keystore AES-256-GCM preferences). |
-| **Is all of the user data collected by your app encrypted in transit?** | **N/A (No user data collected)** | Outbound network calls are limited to anonymous `HTTPS GET` requests to public reference feeds (`rates.json`, `taxslabs.json`, `schemes.json`, `articles.json`, AMFI `NAVAll.txt`) and optional user-keyed market APIs. Zero user financial inputs or identifiers leave the device. |
+| **Is all of the user data collected by your app encrypted in transit?** | **N/A (No user data collected)** | Outbound network calls are limited to anonymous `HTTPS GET` requests to public reference feeds (`rates.json`, `taxslabs.json`, `schemes.json`, `articles.json` from `raw.githubusercontent.com`, AMFI `NAVAll.txt`) and optional user-keyed market APIs. Zero user financial inputs or identifiers leave the device. |
 | **Do you provide a way for users to request that their data is deleted?** | **Yes (Instant On-Device Wipe)** | Users can delete individual saved loans, reset overrides in **Profile → Data & Rates**, or wipe all app data from **Profile → Settings** / Android Settings. |
 
 **Category-by-category answers:** Mark **Not Collected** and **Not Shared** for all 14 categories:
@@ -188,7 +189,7 @@ Use these exact answers in **Play Console → Policy and programmes → App cont
 
 **On-device security safeguards:**
 - Manual JSON backups encrypted with PBKDF2-HMAC-SHA256 + AES-256-GCM (`BackupCryptoEngine`).
-- Optional App Lock PIN hashes and optional Market API keys encrypted with Android Keystore AES-256-GCM (`KeystoreEncryptedPrefs`).
+- Optional App Lock PIN hashes and optional Market API keys encrypted with Android Keystore AES-256-GCM wrapper (`KeystoreEncryptedPrefs`, no `EncryptedSharedPreferences`).
 - `res/xml/backup_rules.xml` and `res/xml/data_extraction_rules.xml` exclude `loanjb_offline.db*` and Keystore encrypted preference files from cloud Auto Backup and device-to-device transfers.
 - Optional `BiometricPrompt` + PIN lock and `FLAG_SECURE` screenshot protection in **Profile → Privacy & Security**.
 
@@ -210,13 +211,13 @@ Use these exact answers in **Play Console → Policy and programmes → App cont
 
 ---
 
-## 8. Publishing `docs/` on GitHub Pages (Privacy Policy & Terms URL)
+## 8. Canonical Legal & Data Safety URLs (`AppLinks.kt`)
 
-Google Play requires a publicly accessible HTTPS Privacy Policy URL. LoanJB stores its plain-language policy and terms in `docs/privacy-policy.md` and `docs/terms.md`.
+All legal and Play Console URLs are centralized in `app/src/main/java/com/jyotirmoyb/loan/features/legal/AppLinks.kt` and hosted at `https://loan.jyotirmoyb.com`:
 
-1. Replace the `TODO` support email in `docs/privacy-policy.md`, and update `PRIVACY_POLICY_WEB_URL` / `TERMS_OF_USE_WEB_URL` in `AboutAndLegalScreen.kt` if your GitHub repo URL differs.
-2. Push `docs/` to `main`, open GitHub → **Settings → Pages** → **Deploy from a branch** → Branch **`main`**, Folder **`/docs`**, click **Save**.
-3. Verify both HTTPS URLs load:
-   - `https://<your-github-username>.github.io/<repo-name>/privacy-policy`
-   - `https://<your-github-username>.github.io/<repo-name>/terms`
-4. Paste the Privacy Policy URL into **Play Console → Policy and programmes → App content → Privacy policy**.
+- **Privacy Policy URL:** `https://loan.jyotirmoyb.com/privacy`
+- **Terms of Use URL:** `https://loan.jyotirmoyb.com/terms`
+- **Data Safety URL:** `https://loan.jyotirmoyb.com/data-safety`
+- **Support Contact:** `support@jyotirmoyb.com`
+
+Paste `https://loan.jyotirmoyb.com/privacy` into **Play Console → Policy and programmes → App content → Privacy policy**.

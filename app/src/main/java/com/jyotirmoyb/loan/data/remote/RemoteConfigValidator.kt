@@ -119,6 +119,11 @@ object RemoteConfigValidator {
                     "Invalid sourceUrl '${item.sourceUrl}' for key '${item.key}': verified items require an https:// URL with a non-root path (bare homepage '/' is rejected)."
                 }
             }
+            if (item.evidenceNote.isNotBlank()) {
+                require(!item.evidenceNote.contains('\n') && !item.evidenceNote.contains('\r')) {
+                    "evidenceNote for key '${item.key}' must be a single line."
+                }
+            }
             validateHardBounds(item.key, item.value.numericValue, item.unit)?.let { boundErr ->
                 throw IllegalArgumentException(boundErr)
             }
@@ -130,6 +135,24 @@ object RemoteConfigValidator {
         doc.pmsymTable?.let { validatePmsymTable(it).getOrThrow() }
         doc.seniorPensionSchemes?.let { validateSeniorPensionSchemes(it).getOrThrow() }
         doc.taxYears?.let { validateTaxYears(it).getOrThrow() }
+    }
+
+    /**
+     * Enforces strict release evidence rules on every item in a remote-config document:
+     * - `sourceUrl` must be a non-blank specific official HTTPS page (not a homepage '/')
+     * - `evidenceNote` must be a non-blank single-line note (>= 5 chars) describing what was checked
+     */
+    fun validateStrictEvidence(doc: RemoteConfigDocument): Result<Unit> = runCatching {
+        validateDocument(doc).getOrThrow()
+        for (item in doc.items) {
+            require(item.sourceUrl.isNotBlank() && isValidHttpsUrl(item.sourceUrl, requireNonRootPath = true)) {
+                "Item '${item.key}' requires a specific official HTTPS sourceUrl (bare homepage '/' is rejected), got '${item.sourceUrl}'."
+            }
+            val note = item.evidenceNote.trim()
+            require(note.length >= 5 && !note.contains('\n') && !note.contains('\r')) {
+                "Item '${item.key}' requires a non-blank one-line evidenceNote (>= 5 chars), got '${item.evidenceNote}'."
+            }
+        }
     }
 
     fun parseAndValidateUpdateBundle(
