@@ -60,6 +60,24 @@ object MoneyMath {
         return numerator.divide(denominator, 2, RoundingMode.HALF_UP)
     }
 
+    /**
+     * Reverse reducing-balance EMI formula computed with BigDecimal:
+     *   P = EMI * ((1 + r)^n - 1) / (r * (1 + r)^n), where r = annualRatePercent / 1200.
+     */
+    fun principalForTargetEmiBd(targetMonthlyEmi: BigDecimal, annualRatePercent: BigDecimal, tenureMonths: Int): BigDecimal {
+        if (targetMonthlyEmi <= BigDecimal.ZERO || tenureMonths <= 0) return ZERO
+        if (annualRatePercent <= BigDecimal.ZERO) {
+            return targetMonthlyEmi.multiply(BigDecimal(tenureMonths), MC).setScale(2, RoundingMode.HALF_UP)
+        }
+        val r = annualRatePercent.divide(TWELVE_HUNDRED, MC)
+        val onePlusR = ONE.add(r, MC)
+        val factor = onePlusR.pow(tenureMonths, MC)
+        val numerator = targetMonthlyEmi.multiply(factor.subtract(ONE, MC), MC)
+        val denominator = r.multiply(factor, MC)
+        if (denominator <= BigDecimal.ZERO) return ZERO
+        return numerator.divide(denominator, 2, RoundingMode.HALF_UP)
+    }
+
     fun percentageOf(base: BigDecimal, percent: BigDecimal): BigDecimal {
         if (base <= BigDecimal.ZERO || percent <= BigDecimal.ZERO) return ZERO
         return base.multiply(percent, MC).divide(HUNDRED, 2, RoundingMode.HALF_UP)

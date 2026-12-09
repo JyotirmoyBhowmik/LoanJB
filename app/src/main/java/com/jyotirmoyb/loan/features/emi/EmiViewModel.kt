@@ -18,6 +18,7 @@ import com.jyotirmoyb.loan.domain.LoanCalculationEngine
 import com.jyotirmoyb.loan.domain.LoanCatalog
 import com.jyotirmoyb.loan.domain.LoanCategory
 import com.jyotirmoyb.loan.domain.LoanVariant
+import com.jyotirmoyb.loan.domain.PrepaymentRule
 import com.jyotirmoyb.loan.domain.RateChangeEvent
 import com.jyotirmoyb.loan.domain.STANDARD_PLANNING_DISCLAIMER
 import com.jyotirmoyb.loan.domain.TrancheEntry
@@ -25,11 +26,16 @@ import com.jyotirmoyb.loan.features.CalculatorEngineContract
 import com.jyotirmoyb.loan.util.EmiReminderScheduler
 import java.util.Calendar
 import kotlin.math.abs
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -47,7 +53,18 @@ data class EmiUiState(
     val defaultSuggestedRate: Double = 8.5,
     val isRateCustomized: Boolean = false,
     val isLoading: Boolean = false,
-    val snackbarMessage: String? = null
+    val snackbarMessage: String? = null,
+    val savedLoans: List<SavedLoanEntity> = emptyList(),
+    val reverseEmiMode: Boolean = false,
+    val targetMonthlyEmiBudget: Double = 45000.0,
+    val monthlyIncome: Double = 150000.0,
+    val existingActiveMonthlyEmi: Double = 0.0
+)
+
+private data class EmiUiControls(
+    val tenureInYears: Boolean = true,
+    val reverseEmiMode: Boolean = false,
+    val targetMonthlyEmiBudget: Double = 45000.0
 )
 
 private fun defaultIndianInput(): CalculationInput {
@@ -82,17 +99,20 @@ class EmiViewModel(application: Application) :
     private val ratesRepository = AppContainer.provideRatesRepository(application)
 
     private val _input = MutableStateFlow(defaultIndianInput())
-    private val _tenureInYears = MutableStateFlow(true)
+    private val _uiControls = MutableStateFlow(EmiUiControls())
     private val _snackbarMessage = MutableStateFlow<String?>(null)
     private var initializedFromCatalog = false
 
     val uiState: StateFlow<EmiUiState> = combine(
-        repository.catalogFlow,
-        ratesRepository.resolvedMapFlow,
+        repository.catalogFlow.onStart { emit(LoanCatalog()) }.catch { emit(LoanCatalog()) },
+        ratesRepository.resolvedMapFlow.onStart { emit(emptyMap()) }.catch { emit(emptyMap()) },
         _input,
-        repository.preferencesFlow,
-        _tenureInYears,
-        _snackbarMessage
+        repository.preferencesFlow.onStart { emit(com.jyotirmoyb.loan.data.UserPreferences()) }.catch {
+            emit(com.jyotirmoyb.loan.data.UserPreferences())
+        },
+        _uiControls,
+        _snackbarMessage,
+        repository.savedLoansFlow.onStart { emit(emptyList()) }.catch { emit(emptyList()) }
     ) { values ->
         val rawCatalog = values[0] as LoanCatalog
 
@@ -100,8 +120,11 @@ class EmiViewModel(application: Application) :
         val resolvedMap = values[1] as Map<String, ResolvedConfigItem>
         val rawInput = values[2] as CalculationInput
         val prefs = values[3] as com.jyotirmoyb.loan.data.UserPreferences
-        val inYears = values[4] as Boolean
+        val controls = values[4] as EmiUiControls
         val msg = values[5] as String?
+
+        @Suppress("UNCHECKED_CAST")
+        val savedLoans = values[6] as List<SavedLoanEntity>
 
         val catalog = DataSourceResolver.resolveCatalog(rawCatalog, resolvedMap)
         val category = catalog.categories.firstOrNull { it.id == rawInput.categoryId }
@@ -116,6 +139,15 @@ class EmiViewModel(application: Application) :
             LoanCalculationEngine.roundPaisa((it.rateRangeMin + it.rateRangeMax) / 2.0)
         } ?: 8.5
 
+        val existingActiveEmi = savedLoans.sumOf { saved ->
+            val parsed = repository.parseInputOrNull(saved.inputJson)
+            if (parsed != null && parsed.principal > 0.0 && parsed.tenureMonths > 0) {
+                LoanCalculationEngine.standardEmi(parsed.principal, parsed.annualRate, parsed.tenureMonths)
+            } else {
+                0.0
+            }
+        }
+
         EmiUiState(
             catalog = catalog,
             input = effectiveInput,
@@ -123,50 +155,94 @@ class EmiViewModel(application: Application) :
             selectedCategory = category,
             variantSummary = buildVariantSummary(effectiveInput, catalog),
             currency = prefs.currency,
-            tenureInYears = inYears,
+            tenureInYears = controls.tenureInYears,
             resolvedConfig = resolvedMap,
             rateSourceItem = rateSourceItem,
             gstSourceItem = gstSourceItem,
             defaultSuggestedRate = defaultRate,
             isRateCustomized = abs(effectiveInput.annualRate - defaultRate) > 0.01,
             isLoading = catalog.categories.isEmpty(),
-            snackbarMessage = msg
+            snackbarMessage = msg,
+            savedLoans = savedLoans,
+            reverseEmiMode = controls.reverseEmiMode,
+            targetMonthlyEmiBudget = controls.targetMonthlyEmiBudget,
+            monthlyIncome = prefs.monthlyIncome,
+            existingActiveMonthlyEmi = LoanCalculationEngine.roundPaisa(existingActiveEmi)
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), EmiUiState())
 
     init {
         viewModelScope.launch {
-            val rawCat = repository.catalogFlow.first { it.categories.isNotEmpty() }
-            val resolvedMap = ratesRepository.resolvedMapFlow.first()
-            val cat = DataSourceResolver.resolveCatalog(rawCat, resolvedMap)
-            if (!initializedFromCatalog) {
-                initializedFromCatalog = true
-                val home = cat.categories.firstOrNull { it.id == "home" } ?: cat.categories.first()
-                val selectedMap = home.variantGroups.mapNotNull { g ->
-                    val preferred = if (g.id == "rate_type") {
-                        g.variants.firstOrNull { it.ruleFlag == "RATE_EBLR" } ?: g.variants.firstOrNull()
-                    } else {
-                        g.variants.firstOrNull()
+            runCatching {
+                val prefs = repository.preferencesFlow.first()
+                val restoredInput = repository.parseInputOrNull(prefs.lastEmiInputJson)
+                    ?.takeIf { it.principal > 0.0 && it.tenureMonths > 0 }
+
+                if (restoredInput != null && !initializedFromCatalog) {
+                    initializedFromCatalog = true
+                    _input.value = restoredInput
+                    val inYears = prefs.lastEmiTenureInYears
+                        ?: (restoredInput.tenureMonths >= 12 && restoredInput.tenureMonths % 12 == 0)
+                    _uiControls.value = _uiControls.value.copy(tenureInYears = inYears)
+                } else {
+                    val rawCat = repository.catalogFlow.first { it.categories.isNotEmpty() }
+                    val resolvedMap = ratesRepository.resolvedMapFlow.first()
+                    val cat = DataSourceResolver.resolveCatalog(rawCat, resolvedMap)
+                    if (!initializedFromCatalog) {
+                        initializedFromCatalog = true
+                        val home = cat.categories.firstOrNull { it.id == "home" } ?: cat.categories.first()
+                        val selectedMap = home.variantGroups.mapNotNull { g ->
+                            val preferred = if (g.id == "rate_type") {
+                                g.variants.firstOrNull { it.ruleFlag == "RATE_EBLR" } ?: g.variants.firstOrNull()
+                            } else {
+                                g.variants.firstOrNull()
+                            }
+                            preferred?.let { g.id to it.id }
+                        }.toMap()
+                        val flags = home.variantGroups.mapNotNull { g ->
+                            val vid = selectedMap[g.id]
+                            g.variants.firstOrNull { it.id == vid }?.ruleFlag
+                        }
+                        val repo = DataSourceResolver.resolveDouble(resolvedMap, ConfigKeys.RBI_REPO_RATE, 6.0)
+                        val spread = DataSourceResolver.resolveDouble(resolvedMap, ConfigKeys.HOME_EBLR_SPREAD, 2.0)
+                        val defaultEblr = LoanCalculationEngine.roundPaisa(repo + spread)
+                        _input.value = _input.value.copy(
+                            categoryId = home.id,
+                            selectedVariantsByGroup = selectedMap,
+                            ruleFlags = flags,
+                            benchmarkRatePercent = repo,
+                            spreadPercent = spread,
+                            annualRate = defaultEblr
+                        )
                     }
-                    preferred?.let { g.id to it.id }
-                }.toMap()
-                val flags = home.variantGroups.mapNotNull { g ->
-                    val vid = selectedMap[g.id]
-                    g.variants.firstOrNull { it.id == vid }?.ruleFlag
                 }
-                val repo = DataSourceResolver.resolveDouble(resolvedMap, ConfigKeys.RBI_REPO_RATE, 6.0)
-                val spread = DataSourceResolver.resolveDouble(resolvedMap, ConfigKeys.HOME_EBLR_SPREAD, 2.0)
-                val defaultEblr = LoanCalculationEngine.roundPaisa(repo + spread)
-                _input.value = _input.value.copy(
-                    categoryId = home.id,
-                    selectedVariantsByGroup = selectedMap,
-                    ruleFlags = flags,
-                    benchmarkRatePercent = repo,
-                    spreadPercent = spread,
-                    annualRate = defaultEblr
-                )
             }
+
+            // Persist subsequent user changes so previous EMI inputs reload on next session
+            combine(_input, _uiControls) { inp, controls -> inp to controls.tenureInYears }
+                .drop(1)
+                .collectLatest { (inp, inYrs) ->
+                    delay(250)
+                    runCatching { repository.saveLastEmiInput(inp, inYrs) }
+                }
         }
+    }
+
+    fun loadSavedLoan(loan: SavedLoanEntity) {
+        val parsed = repository.parseInputOrNull(loan.inputJson) ?: repository.parseInput(loan.inputJson)
+        val clampedDay = loan.emiDayOfMonth.coerceIn(1, 31)
+        val loaded = parsed.copy(emiDayOfMonth = clampedDay)
+        initializedFromCatalog = true
+        _input.value = loaded
+        val inYears = loaded.tenureMonths >= 12 && loaded.tenureMonths % 12 == 0
+        _uiControls.value = _uiControls.value.copy(
+            tenureInYears = inYears,
+            reverseEmiMode = false
+        )
+        viewModelScope.launch {
+            runCatching { repository.saveLastEmiInput(loaded, inYears) }
+        }
+        _snackbarMessage.value = "Loaded \"${loan.nickname}\" into EMI Calculator"
     }
 
     override fun compute(input: CalculationInput): CalculationResult {
@@ -183,11 +259,88 @@ class EmiViewModel(application: Application) :
     }
 
     fun setTenureUnit(inYears: Boolean) {
-        _tenureInYears.value = inYears
+        _uiControls.value = _uiControls.value.copy(tenureInYears = inYears)
+    }
+
+    fun setReverseEmiMode(enabled: Boolean) {
+        val currentState = uiState.value
+        if (enabled) {
+            val seedBudget = currentState.result.monthlyEmi
+                .takeIf { it > 0.0 }
+                ?.let { LoanCalculationEngine.roundPaisa(it) }
+                ?: _uiControls.value.targetMonthlyEmiBudget
+            _uiControls.value = _uiControls.value.copy(
+                reverseEmiMode = true,
+                targetMonthlyEmiBudget = seedBudget
+            )
+            applyPrincipalFromBudget(seedBudget, _input.value)
+        } else {
+            _uiControls.value = _uiControls.value.copy(reverseEmiMode = false)
+        }
+    }
+
+    fun updateTargetMonthlyEmiBudget(targetMonthlyEmi: Double) {
+        val clean = targetMonthlyEmi.coerceAtLeast(0.0)
+        _uiControls.value = _uiControls.value.copy(targetMonthlyEmiBudget = clean)
+        if (_uiControls.value.reverseEmiMode) {
+            applyPrincipalFromBudget(clean, _input.value)
+        }
+    }
+
+    fun resetCalculatorToDefaults() {
+        val state = uiState.value
+        val activeCategory = state.selectedCategory
+        _uiControls.value = _uiControls.value.copy(
+            reverseEmiMode = false,
+            targetMonthlyEmiBudget = 45000.0
+        )
+        if (activeCategory != null) {
+            selectCategory(activeCategory)
+            setStartDateToday()
+            _input.value = _input.value.copy(
+                emiDayOfMonth = 5,
+                proRataFirstMonthEnabled = false
+            )
+        } else {
+            _input.value = defaultIndianInput()
+            _uiControls.value = EmiUiControls()
+        }
+        _snackbarMessage.value = "EMI Calculator reset to defaults"
+    }
+
+    fun applyWhatIfPrepayment(rule: PrepaymentRule) {
+        val current = _input.value
+        _input.value = current.copy(
+            prepaymentEnabled = true,
+            prepayments = current.prepayments + rule
+        )
+        _snackbarMessage.value = "Applied extra prepayment to loan schedule"
     }
 
     fun updateInput(transform: (CalculationInput) -> CalculationInput) {
-        _input.value = transform(_input.value)
+        val prev = _input.value
+        val updated = transform(prev)
+        val controls = _uiControls.value
+        if (controls.reverseEmiMode &&
+            updated.principal == prev.principal &&
+            (updated.annualRate != prev.annualRate || updated.tenureMonths != prev.tenureMonths)
+        ) {
+            applyPrincipalFromBudget(controls.targetMonthlyEmiBudget, updated)
+        } else {
+            _input.value = updated
+        }
+    }
+
+    private fun applyPrincipalFromBudget(budgetEmi: Double, baseInput: CalculationInput) {
+        val principal = LoanCalculationEngine.principalForTargetEmi(
+            targetMonthlyEmi = budgetEmi,
+            annualRatePercent = baseInput.annualRate,
+            tenureMonths = baseInput.tenureMonths
+        )
+        _input.value = baseInput.copy(
+            principal = principal,
+            billInvoiceAmount = principal
+        )
     }
 
     fun resetRateToDefault() {
@@ -328,7 +481,9 @@ class EmiViewModel(application: Application) :
                 FlexiEvent(9, repayAmount = LoanCalculationEngine.roundPaisa(defaultPrincipal * 0.40))
             )
         )
-        _tenureInYears.value = category.defaultTenureMonths >= 12 && category.defaultTenureMonths % 12 == 0
+        _uiControls.value = _uiControls.value.copy(
+            tenureInYears = category.defaultTenureMonths >= 12 && category.defaultTenureMonths % 12 == 0
+        )
     }
 
     fun selectVariantInGroup(category: LoanCategory, groupId: String, variant: LoanVariant) {

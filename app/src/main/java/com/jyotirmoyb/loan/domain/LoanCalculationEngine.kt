@@ -33,6 +33,13 @@ object LoanCalculationEngine {
     fun calculateEmi(principal: Double, annualRatePercent: Double, tenureMonths: Int): Double =
         standardEmi(principal, annualRatePercent, tenureMonths)
 
+    fun principalForTargetEmi(targetMonthlyEmi: Double, annualRatePercent: Double, tenureMonths: Int): Double =
+        MoneyMath.principalForTargetEmiBd(
+            MoneyMath.bd(targetMonthlyEmi),
+            MoneyMath.bd(annualRatePercent),
+            tenureMonths
+        ).toDouble()
+
     fun buildSensitivityTable(principal: Double, baseRate: Double, tenureMonths: Int): List<RateSensitivityRow> =
         LoanInsightsCalculator.buildSensitivityTable(principal, baseRate, tenureMonths)
 

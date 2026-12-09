@@ -40,7 +40,9 @@ data class UserPreferences(
     val recentModuleIds: List<String> = emptyList(),
     val lastVisitedModuleId: String = "",
     val savedCalcCountForReview: Int = 0,
-    val lastInAppReviewPromptMillis: Long = 0L
+    val lastInAppReviewPromptMillis: Long = 0L,
+    val lastEmiInputJson: String = "",
+    val lastEmiTenureInYears: Boolean? = null
 ) {
     companion object {
         const val MIN_FONT_SCALE = 0.70f
@@ -78,6 +80,8 @@ class UserPreferencesRepository(private val context: Context) {
         val LAST_VISITED_MODULE = stringPreferencesKey("last_visited_module_id")
         val SAVED_CALC_COUNT_REVIEW = intPreferencesKey("saved_calc_count_for_review")
         val LAST_REVIEW_PROMPT_MILLIS = androidx.datastore.preferences.core.longPreferencesKey("last_in_app_review_prompt_millis")
+        val LAST_EMI_INPUT_JSON = stringPreferencesKey("last_emi_input_json")
+        val LAST_EMI_TENURE_IN_YEARS = booleanPreferencesKey("last_emi_tenure_in_years")
     }
 
     val preferencesFlow: Flow<UserPreferences> = context.userPrefsDataStore.data
@@ -123,6 +127,8 @@ class UserPreferencesRepository(private val context: Context) {
             val lastVisited = prefs[Keys.LAST_VISITED_MODULE]?.trim().orEmpty()
             val savedCalcCount = prefs[Keys.SAVED_CALC_COUNT_REVIEW] ?: 0
             val lastReviewMillis = prefs[Keys.LAST_REVIEW_PROMPT_MILLIS] ?: 0L
+            val lastEmiInputJson = prefs[Keys.LAST_EMI_INPUT_JSON].orEmpty()
+            val lastEmiTenureInYears = prefs[Keys.LAST_EMI_TENURE_IN_YEARS]
             UserPreferences(
                 region = region,
                 currency = currency,
@@ -145,7 +151,9 @@ class UserPreferencesRepository(private val context: Context) {
                 recentModuleIds = recents,
                 lastVisitedModuleId = lastVisited,
                 savedCalcCountForReview = savedCalcCount,
-                lastInAppReviewPromptMillis = lastReviewMillis
+                lastInAppReviewPromptMillis = lastReviewMillis,
+                lastEmiInputJson = lastEmiInputJson,
+                lastEmiTenureInYears = lastEmiTenureInYears
             )
         }
 
@@ -285,6 +293,13 @@ class UserPreferencesRepository(private val context: Context) {
     suspend fun markInAppReviewPrompted(nowMillis: Long) {
         context.userPrefsDataStore.edit { prefs ->
             prefs[Keys.LAST_REVIEW_PROMPT_MILLIS] = nowMillis
+        }
+    }
+
+    suspend fun saveLastEmiInput(inputJson: String, tenureInYears: Boolean) {
+        context.userPrefsDataStore.edit { prefs ->
+            prefs[Keys.LAST_EMI_INPUT_JSON] = inputJson
+            prefs[Keys.LAST_EMI_TENURE_IN_YEARS] = tenureInYears
         }
     }
 

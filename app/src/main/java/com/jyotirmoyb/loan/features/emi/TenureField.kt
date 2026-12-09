@@ -99,7 +99,7 @@ fun TenureField(
                 unfocusedBorderColor = MaterialTheme.colorScheme.outline
             ),
             modifier = Modifier
-                .weight(1.1f)
+                .weight(1f)
                 .testTag("emi_tenure_input")
         )
 
@@ -110,7 +110,7 @@ fun TenureField(
             selected = inYears,
             onClick = { onUnitChange(true) },
             modifier = Modifier
-                .weight(0.65f)
+                .weight(0.68f)
                 .testTag("emi_tenure_unit_year")
         )
         TenureTogglePill(
@@ -118,7 +118,7 @@ fun TenureField(
             selected = !inYears,
             onClick = { onUnitChange(false) },
             modifier = Modifier
-                .weight(0.65f)
+                .weight(0.68f)
                 .testTag("emi_tenure_unit_month")
         )
     }
@@ -150,6 +150,9 @@ private fun TenureTogglePill(label: String, selected: Boolean, onClick: () -> Un
                 text = label,
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                maxLines = 1,
+                softWrap = false,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 color = if (selected) {
                     MaterialTheme.colorScheme.onPrimaryContainer
                 } else {

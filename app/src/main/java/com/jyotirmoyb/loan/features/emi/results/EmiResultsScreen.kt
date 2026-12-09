@@ -64,7 +64,10 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.jyotirmoyb.loan.R
 import com.jyotirmoyb.loan.domain.CurrencyFormatter
+import com.jyotirmoyb.loan.domain.LoanDecisionAnalyticsEngine
+import com.jyotirmoyb.loan.domain.PrepaymentRule
 import com.jyotirmoyb.loan.features.emi.EmiUiState
+import java.util.Locale
 import com.jyotirmoyb.loan.ui.theme.InterestAmber
 import com.jyotirmoyb.loan.ui.theme.LocalIsDarkTheme
 import com.jyotirmoyb.loan.ui.theme.MintTopStartDark
@@ -84,7 +87,8 @@ fun EmiResultsScreen(
     onSaveLoan: (String, String, Boolean, Int, Int, Boolean) -> Unit,
     onAddToCompare: () -> Unit,
     onShowMessage: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onApplyWhatIfPrepayment: (PrepaymentRule) -> Unit = {}
 ) {
     val context = LocalContext.current
     val result = uiState.result
@@ -252,39 +256,72 @@ fun EmiResultsScreen(
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     Spacer(Modifier.height(8.dp))
 
-                    // Secondary KPI Row: Interest-to-Principal % & Loan-Free Date
+                    // Secondary KPI Row: Interest-to-Principal %, True Effective APR & Loan-Free Date
+                    val aprSummary = remember(uiState.input, result) {
+                        LoanDecisionAnalyticsEngine.computeEffectiveApr(uiState.input, result)
+                    }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column {
+                        Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = stringResource(R.string.results_interest_ratio),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1
                             )
                             Text(
                                 text = stringResource(
                                     R.string.ui_txt_of_principal,
-                                    String.format("%.1f", result.interestToPrincipalPercent)
+                                    String.format(Locale.US, "%.1f", result.interestToPrincipalPercent)
                                 ),
                                 style = MonoSmallStyle,
                                 fontWeight = FontWeight.Bold,
-                                color = InterestAmber
+                                color = InterestAmber,
+                                maxLines = 1
                             )
                         }
-                        Column(horizontalAlignment = Alignment.End) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier
+                                .padding(horizontal = 4.dp)
+                                .testTag("results_eff_apr_badge")
+                        ) {
+                            Text(
+                                text = stringResource(R.string.emi_eff_apr_label),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1
+                            )
+                            Text(
+                                text = stringResource(
+                                    R.string.emi_eff_apr_value,
+                                    String.format(Locale.US, "%.2f", aprSummary.effectiveAprPercent)
+                                ),
+                                style = MonoSmallStyle,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                                maxLines = 1
+                            )
+                        }
+                        Column(
+                            horizontalAlignment = Alignment.End,
+                            modifier = Modifier.weight(1f)
+                        ) {
                             Text(
                                 text = stringResource(R.string.results_loan_free_date),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1
                             )
                             Text(
                                 text = stringResource(R.string.ui_txt_m, result.loanFreeDateLabel, result.actualTenureMonths),
                                 style = MonoSmallStyle,
                                 fontWeight = FontWeight.Bold,
                                 color = PrincipalEmerald,
+                                maxLines = 1,
                                 modifier = Modifier.testTag("results_loan_free_date_text")
                             )
                         }
@@ -440,6 +477,14 @@ fun EmiResultsScreen(
                     Text(stringResource(R.string.share_result_image), style = MaterialTheme.typography.labelMedium, maxLines = 1)
                 }
             }
+            Spacer(Modifier.height(6.dp))
+            WhatIfPrepaymentCard(
+                input = uiState.input,
+                baseResult = result,
+                category = uiState.selectedCategory,
+                currency = currency,
+                onApplyPrepaymentRule = onApplyWhatIfPrepayment
+            )
             Spacer(Modifier.height(6.dp))
         }
 

@@ -79,7 +79,8 @@ fun MyLoansScreen(
     onDeleteLoan: (Long) -> Unit,
     onOpenCalculator: () -> Unit,
     onShowMessage: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenInCalculator: (TrackedLoanSummary) -> Unit = {}
 ) {
     var selectedLoanId by remember { mutableStateOf<Long?>(null) }
     val selectedLoan = loans.firstOrNull { it.entity.id == selectedLoanId }
@@ -102,6 +103,7 @@ fun MyLoansScreen(
                 selectedLoanId = null
                 onDeleteLoan(selectedLoan.entity.id)
             },
+            onOpenInCalculator = { onOpenInCalculator(selectedLoan) },
             onShowMessage = onShowMessage,
             modifier = modifier
         )

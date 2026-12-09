@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.Autorenew
+import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.CompareArrows
 import androidx.compose.material.icons.outlined.DeleteOutline
@@ -62,6 +63,7 @@ import androidx.compose.ui.unit.dp
 import com.jyotirmoyb.loan.R
 import com.jyotirmoyb.loan.domain.CurrencyCode
 import com.jyotirmoyb.loan.domain.CurrencyFormatter
+import com.jyotirmoyb.loan.domain.LoanDecisionAnalyticsEngine
 import com.jyotirmoyb.loan.domain.LoanTrackerEngine
 import com.jyotirmoyb.loan.ui.components.FintechCard
 import com.jyotirmoyb.loan.ui.components.SectionAccentHeader
@@ -90,7 +92,8 @@ internal fun TrackedLoanDetailScreen(
     onAddToCompare: () -> Unit,
     onDelete: () -> Unit,
     onShowMessage: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenInCalculator: () -> Unit = {}
 ) {
     val context = LocalContext.current
     var showPrepayDialog by remember { mutableStateOf(false) }
@@ -240,6 +243,121 @@ internal fun TrackedLoanDetailScreen(
             }
         }
 
+        item(key = "detail_fy_tax_summary") {
+            val fySummary = remember(loan.input, loan.result) {
+                LoanDecisionAnalyticsEngine.computeLiveProgressAndFyTax(loan.input, loan.result)
+            }
+            FintechCard(
+                containerColor = PrincipalEmerald.copy(alpha = 0.06f),
+                borderColor = PrincipalEmerald.copy(alpha = 0.30f),
+                modifier = Modifier.testTag("loan_detail_fy_tax_card")
+            ) {
+                SectionAccentHeader(
+                    title = stringResource(R.string.myloans_fy_tax_title, fySummary.fyLabel),
+                    badge = stringResource(R.string.myloans_fy_tax_badge),
+                    accentColor = PrincipalEmerald
+                )
+                Spacer(Modifier.height(10.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.myloans_fy_elapsed_label),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            text = stringResource(
+                                R.string.myloans_fy_elapsed_value,
+                                fySummary.scheduledElapsedEmis,
+                                fySummary.totalScheduledEmis
+                            ),
+                            style = MonoMediumStyle,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    Column(
+                        horizontalAlignment = Alignment.End,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.myloans_fy_est_bal_today),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            text = CurrencyFormatter.format(fySummary.estimatedRemainingPrincipalToday, currency),
+                            style = MonoMediumStyle,
+                            fontWeight = FontWeight.Bold,
+                            color = PrincipalEmerald
+                        )
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.myloans_fy_principal_label),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = CurrencyFormatter.format(fySummary.fyPrincipalPaid, currency),
+                            style = MonoSmallStyle,
+                            fontWeight = FontWeight.Bold,
+                            color = SavingsGreen
+                        )
+                    }
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.myloans_fy_interest_label),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = CurrencyFormatter.format(fySummary.fyInterestPaid, currency),
+                            style = MonoSmallStyle,
+                            fontWeight = FontWeight.Bold,
+                            color = InterestAmber
+                        )
+                    }
+                    Column(
+                        horizontalAlignment = Alignment.End,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.myloans_fy_total_label),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = CurrencyFormatter.format(fySummary.fyTotalPaid, currency),
+                            style = MonoSmallStyle,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+            }
+        }
+
         item(key = "detail_actions") {
             FintechCard {
                 SectionAccentHeader("Loan Actions & Events", badge = "LIVE RECALC")
@@ -312,6 +430,19 @@ internal fun TrackedLoanDetailScreen(
                         Spacer(Modifier.width(4.dp))
                         Text(stringResource(R.string.ui_txt_compare))
                     }
+                }
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton(
+                    onClick = onOpenInCalculator,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .minimumInteractiveComponentSize()
+                        .testTag("loan_open_in_calc_btn")
+                ) {
+                    Icon(Icons.Outlined.Calculate, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.emi_open_in_calculator), maxLines = 1)
                 }
 
                 Spacer(Modifier.height(10.dp))

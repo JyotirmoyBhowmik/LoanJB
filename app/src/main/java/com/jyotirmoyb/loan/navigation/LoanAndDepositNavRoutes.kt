@@ -217,6 +217,10 @@ internal fun NavGraphBuilder.addLoanAndDepositRoutes(
             onAddToCompare = { vm.addLoanToCompare(it) },
             onDeleteLoan = { vm.deleteLoan(it) },
             onOpenCalculator = { navigateToTab(AppRoute.EmiCalculator.route) },
+            onOpenInCalculator = { loan ->
+                emiViewModel.loadSavedLoan(loan.entity)
+                navigateToTab(AppRoute.EmiCalculator.route)
+            },
             onShowMessage = onShowSnackbar
         )
     }

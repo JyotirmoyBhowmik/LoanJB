@@ -334,7 +334,11 @@ fun LoanJBMainShell(
                                             onApplyRepoScenario = { emiViewModel.applyRepoRateScenario(it) },
                                             onSelectEmiMode = { emiViewModel.selectEmiModeFlag(it) },
                                             onToggleMoratorium = { emiViewModel.toggleMoratorium(it) },
-                                            onCalculateClick = { navController.navigate(AppRoute.EmiResults.route) }
+                                            onCalculateClick = { navController.navigate(AppRoute.EmiResults.route) },
+                                            onLoadSavedLoan = { emiViewModel.loadSavedLoan(it) },
+                                            onSetReverseEmiMode = { emiViewModel.setReverseEmiMode(it) },
+                                            onTargetMonthlyEmiChange = { emiViewModel.updateTargetMonthlyEmiBudget(it) },
+                                            onResetCalculator = { emiViewModel.resetCalculatorToDefaults() }
                                         )
                                     }
                                 }
@@ -374,7 +378,11 @@ fun LoanJBMainShell(
                                 onApplyRepoScenario = { emiViewModel.applyRepoRateScenario(it) },
                                 onSelectEmiMode = { emiViewModel.selectEmiModeFlag(it) },
                                 onToggleMoratorium = { emiViewModel.toggleMoratorium(it) },
-                                onCalculateClick = { navController.navigate(AppRoute.EmiResults.route) }
+                                onCalculateClick = { navController.navigate(AppRoute.EmiResults.route) },
+                                onLoadSavedLoan = { emiViewModel.loadSavedLoan(it) },
+                                onSetReverseEmiMode = { emiViewModel.setReverseEmiMode(it) },
+                                onTargetMonthlyEmiChange = { emiViewModel.updateTargetMonthlyEmiBudget(it) },
+                                onResetCalculator = { emiViewModel.resetCalculatorToDefaults() }
                             )
                         }
 
@@ -387,7 +395,8 @@ fun LoanJBMainShell(
                                     emiViewModel.saveCurrentToMyLoans(nick, lender, rem, days, emiDay, nach)
                                 },
                                 onAddToCompare = { emiViewModel.addCurrentToCompare() },
-                                onShowMessage = { emiViewModel.showMessage(it) }
+                                onShowMessage = { emiViewModel.showMessage(it) },
+                                onApplyWhatIfPrepayment = { emiViewModel.applyWhatIfPrepayment(it) }
                             )
                         }
 

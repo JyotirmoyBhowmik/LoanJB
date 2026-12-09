@@ -64,9 +64,12 @@ class LoanRepository(private val context: Context, private val dao: LoanDao, pri
 
     fun serializeInput(input: CalculationInput): String = inputAdapter.toJson(input)
 
-    fun parseInput(json: String): CalculationInput = runCatching {
-        inputAdapter.fromJson(json)
-    }.getOrNull() ?: CalculationInput()
+    fun parseInput(json: String): CalculationInput = parseInputOrNull(json) ?: CalculationInput()
+
+    fun parseInputOrNull(json: String): CalculationInput? {
+        if (json.isBlank()) return null
+        return runCatching { inputAdapter.fromJson(json) }.getOrNull()
+    }
 
     suspend fun saveCatalog(catalog: LoanCatalog): Result<Unit> {
         if (catalog.categories.isEmpty()) {
@@ -126,6 +129,8 @@ class LoanRepository(private val context: Context, private val dao: LoanDao, pri
     suspend fun setUiScale(scale: Float) = prefsRepo.setUiScale(scale)
     suspend fun resetDisplayScale() = prefsRepo.resetDisplayScale()
     suspend fun setUseDynamicColor(enabled: Boolean) = prefsRepo.setUseDynamicColor(enabled)
+    suspend fun saveLastEmiInput(input: CalculationInput, tenureInYears: Boolean) =
+        prefsRepo.saveLastEmiInput(serializeInput(input), tenureInYears)
 
     suspend fun createBackupJson(): String {
         val prefs = prefsRepo.preferencesFlow.first()

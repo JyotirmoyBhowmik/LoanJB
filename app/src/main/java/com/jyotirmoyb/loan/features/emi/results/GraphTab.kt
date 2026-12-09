@@ -75,6 +75,26 @@ fun GraphTab(input: CalculationInput, result: CalculationResult, currency: Curre
             }
         }
 
+        item(key = "insight_milestones") {
+            CrossoverAndMilestonesCard(result = result)
+        }
+
+        item(key = "insight_effective_apr") {
+            EffectiveAprBreakdownCard(
+                input = input,
+                result = result,
+                currency = currency
+            )
+        }
+
+        item(key = "insight_rbi_stress") {
+            RbiRateHikeStressTestCard(
+                input = input,
+                result = result,
+                currency = currency
+            )
+        }
+
         insights.prepaymentImpact?.let { prep ->
             item(key = "insight_prepay") {
                 FintechCard(
