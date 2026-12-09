@@ -1,5 +1,9 @@
 # LoanJB R8 / ProGuard rules (Room, Moshi, Retrofit, OkHttp, WorkManager, Coroutines, DataStore, Navigation)
 
+# Keep full R8 shrinking, resource shrinking, and obfuscation while avoiding multi-minute
+# multi-pass bytecode optimization passes that trigger 504 gateway timeouts during AAB bundling.
+-dontoptimize
+
 -keepattributes Signature, InnerClasses, EnclosingMethod, RuntimeVisibleAnnotations, RuntimeInvisibleAnnotations, Exceptions
 
 # Moshi @JsonClass models, generated JsonAdapters, and custom JsonAdapters

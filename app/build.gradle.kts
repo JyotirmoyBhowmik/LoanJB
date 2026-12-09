@@ -74,6 +74,10 @@ android {
     }
 }
 
+composeCompiler {
+    includeSourceInformation.set(false)
+}
+
 ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
