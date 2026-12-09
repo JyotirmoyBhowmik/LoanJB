@@ -641,7 +641,7 @@
     <string name="about_web_links_hint">Hosted documentation pages (requires internet):</string>
 
     <!-- Disclaimer (Rule 8 verbatim) -->
-    <string name="disclaimer_text">Estimates for planning only. Not financial, tax or investment advice. Verify with your bank or a qualified professional.</string>
+    <string name="disclaimer_text">Estimates for planning only. Not financial, tax, or investment advice. LoanJB does not represent any government entity, RBI, or bank. Verify with official sources or a qualified professional.</string>
 
     <!-- Exporters, Notifications & Complete UI Localization -->
     <string name="all_items_count">All (%1$d)</string>
@@ -1225,4 +1225,7 @@
     <string name="myloans_fy_principal_label">FY Principal (80C)</string>
     <string name="myloans_fy_interest_label">FY Interest (24b/80E)</string>
     <string name="myloans_fy_total_label">FY Total EMI</string>
+    <string name="about_non_gov_title">Independent App — Not a Government Entity</string>
+    <string name="about_non_gov_body">LoanJB is an independent personal finance calculator. It does not represent, nor is it affiliated with, the Government of India, Reserve Bank of India (RBI), Income Tax Department (CBDT), CBIC/GST Council, India Post, EPFO, PFRDA, or any bank or lender. All tax, small-savings, and pension figures are educational estimates sourced from the official public portals linked below.</string>
+    <string name="about_open_official_source">Open Official Source</string>
 </resources>

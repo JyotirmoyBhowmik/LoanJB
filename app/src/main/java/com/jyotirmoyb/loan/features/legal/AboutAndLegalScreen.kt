@@ -62,7 +62,8 @@ data class DataSourceCredit(
     val authority: String,
     val asOfDate: String,
     val configArtifact: String,
-    val scopeDescription: String
+    val scopeDescription: String,
+    val officialUrl: String
 )
 
 val OFFICIAL_DATA_SOURCE_CREDITS = listOf(
@@ -72,7 +73,8 @@ val OFFICIAL_DATA_SOURCE_CREDITS = listOf(
         authority = "Reserve Bank of India (RBI)",
         asOfDate = "As of Dec 2026 MPC (Verified 2026-12-07)",
         configArtifact = "rates.json (schema v1)",
-        scopeDescription = "Policy Repo Rate (6.00%), SDF (5.75%), MSF (6.25%), CRR (3.00%), EBLR benchmark defaults, RBI KFS reducing-balance norms, and secured loan LTV caps."
+        scopeDescription = "Policy Repo Rate (6.00%), SDF (5.75%), MSF (6.25%), CRR (3.00%), EBLR benchmark defaults, RBI KFS reducing-balance norms, and secured loan LTV caps.",
+        officialUrl = AppLinks.GOV_SOURCE_RBI
     ),
     DataSourceCredit(
         id = "dea_small_savings",
@@ -80,7 +82,8 @@ val OFFICIAL_DATA_SOURCE_CREDITS = listOf(
         authority = "Dept. of Economic Affairs (MoF) & India Post",
         asOfDate = "As of Q3 FY 2026-27 (Oct–Dec 2026, Verified 2026-12-07)",
         configArtifact = "schemes.json (schema v1)",
-        scopeDescription = "PPF (7.1%), Sukanya Samriddhi (8.2%), SCSS (8.2%), NSC (7.7%), KVP (7.5%, 115m), Post Office MIS/TD/RD, EPF (8.25%), APY, PM-SYM, and PMVVY status."
+        scopeDescription = "PPF (7.1%), Sukanya Samriddhi (8.2%), SCSS (8.2%), NSC (7.7%), KVP (7.5%, 115m), Post Office MIS, TD, and RD rates.",
+        officialUrl = AppLinks.GOV_SOURCE_INDIA_POST
     ),
     DataSourceCredit(
         id = "cbdt_income_tax",
@@ -88,15 +91,53 @@ val OFFICIAL_DATA_SOURCE_CREDITS = listOf(
         authority = "Central Board of Direct Taxes (CBDT) / Income Tax Dept.",
         asOfDate = "As of FY 2026-27 (Income-tax Act, 2025) & prior FYs (Verified 2026-12-07)",
         configArtifact = "taxslabs.json (schema v1)",
-        scopeDescription = "New Regime default (Sec 202 / prev. 115BAC), Sec 156 (prev. 87A) rebate & marginal relief, standard deduction (₹75,000 New / ₹50,000 Old), Sec 22/123/126/124 caps, HRA, LTCG/STCG, and Sec 393 (prev. 194A) FD TDS thresholds."
+        scopeDescription = "New Regime default (Sec 202 / prev. 115BAC), Sec 156 (prev. 87A) rebate & marginal relief, standard deduction (₹75,000 New / ₹50,000 Old), Sec 22/123/126/124 caps, HRA, LTCG/STCG, and Sec 393 (prev. 194A) FD TDS thresholds.",
+        officialUrl = AppLinks.GOV_SOURCE_INCOME_TAX
     ),
     DataSourceCredit(
         id = "gst_council",
         title = "Goods and Services Tax (GST) Rates on Financial Services",
-        authority = "GST Council of India",
+        authority = "Central Board of Indirect Taxes & Customs (CBIC) / GST Council",
         asOfDate = "As of FY 2026-27 (Verified 2026-12-07)",
         configArtifact = "taxslabs.json & rates.json",
-        scopeDescription = "18% standard GST on loan processing fees, foreclosure charges, and credit card EMI interest; CGST/SGST/IGST slab calculator."
+        scopeDescription = "18% standard GST on loan processing fees, foreclosure charges, and credit card EMI interest; CGST/SGST/IGST slab calculator.",
+        officialUrl = AppLinks.GOV_SOURCE_GST
+    ),
+    DataSourceCredit(
+        id = "epfo_provident_fund",
+        title = "Employees' Provident Fund (EPF) & EPS-95 Norms",
+        authority = "Employees' Provident Fund Organisation (EPFO)",
+        asOfDate = "As of FY 2026-27 (Verified 2026-12-07)",
+        configArtifact = "schemes.json (schema v1)",
+        scopeDescription = "EPF declared interest rate (8.25%), 12% employee share, 3.67% EPF / 8.33% EPS-95 employer split, and ₹15,000 statutory wage ceiling.",
+        officialUrl = AppLinks.GOV_SOURCE_EPFO
+    ),
+    DataSourceCredit(
+        id = "pfrda_nps_apy",
+        title = "National Pension System (NPS) & Atal Pension Yojana (APY)",
+        authority = "Pension Fund Regulatory and Development Authority (PFRDA)",
+        asOfDate = "As of FY 2026-27 (Verified 2026-12-07)",
+        configArtifact = "schemes.json (schema v1)",
+        scopeDescription = "NPS retirement corpus/annuity rules and Atal Pension Yojana (APY) age-based monthly contribution slabs for ₹1,000–₹5,000 guaranteed pension.",
+        officialUrl = AppLinks.GOV_SOURCE_PFRDA
+    ),
+    DataSourceCredit(
+        id = "labour_pmsym",
+        title = "PM Shram Yogi Maan-Dhan (PM-SYM)",
+        authority = "Ministry of Labour & Employment, Govt. of India",
+        asOfDate = "As of FY 2026-27 (Verified 2026-12-07)",
+        configArtifact = "schemes.json (schema v1)",
+        scopeDescription = "Age-based monthly subscriber contribution chart, equal Government matching contribution, and ₹3,000/month assured pension eligibility.",
+        officialUrl = AppLinks.GOV_SOURCE_PMSYM
+    ),
+    DataSourceCredit(
+        id = "mohua_pmay",
+        title = "PMAY-U Interest Subsidy Guidelines",
+        authority = "Ministry of Housing & Urban Affairs (MoHUA)",
+        asOfDate = "As of FY 2026-27 (Verified 2026-12-07)",
+        configArtifact = "schemes.json (schema v1)",
+        scopeDescription = "Reference subsidy cap parameter used when PMAY-style interest subsidy illustration is optionally enabled in the EMI calculator.",
+        officialUrl = AppLinks.GOV_SOURCE_PMAY
     ),
     DataSourceCredit(
         id = "amfi_nav",
@@ -105,7 +146,8 @@ val OFFICIAL_DATA_SOURCE_CREDITS = listOf(
         asOfDate = "Live On-Demand / Last Cached NAV Date",
         configArtifact = "AMFI NAVAll.txt (Streamed to local Room DB)",
         scopeDescription = "Public daily Net Asset Value feed parsed via streaming reader " +
-            "for offline scheme search, favourites, and historical CAGR simulations."
+            "for offline scheme search, favourites, and historical CAGR simulations.",
+        officialUrl = AppLinks.GOV_SOURCE_AMFI
     )
 )
 
@@ -200,6 +242,28 @@ fun AboutAndLegalScreen(
 
         when (selectedSection) {
             0 -> {
+                item(key = "non_gov_disclaimer_card") {
+                    FintechCard(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.40f),
+                        borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
+                        modifier = Modifier.testTag("about_non_gov_disclaimer_card")
+                    ) {
+                        Text(
+                            text = stringResource(R.string.about_non_gov_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.semantics { heading() }
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            text = stringResource(R.string.about_non_gov_body),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+
                 item(key = "about_overview") {
                     FintechCard {
                         Text(
@@ -281,6 +345,32 @@ fun AboutAndLegalScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = credit.officialUrl,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        OutlinedButton(
+                            onClick = { openWebPage(credit.officialUrl) },
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .minimumInteractiveComponentSize()
+                                .testTag("credit_open_url_${credit.id}")
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                text = stringResource(R.string.about_open_official_source),
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
                     }
                 }
 
@@ -425,14 +515,22 @@ fun AboutAndLegalScreen(
                         }
                         Spacer(Modifier.height(LoanJBSpacing.sm))
                         LegalSectionBlock(
-                            heading = "1. Not a Financial, Investment, or Tax Advisor",
+                            heading = "1. Not Affiliated With Any Government Entity or Lender",
+                            body = "LoanJB does not represent a government entity. It is an independent personal " +
+                                "calculator tool and is NOT affiliated with the Government of India, RBI, Income Tax " +
+                                "Department (CBDT), CBIC/GST Council, India Post, EPFO, PFRDA, or any bank or NBFC. " +
+                                "LoanJB does not offer, arrange, or facilitate loans, banking, or investment products."
+                        )
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                        LegalSectionBlock(
+                            heading = "2. Not a Financial, Investment, or Tax Advisor",
                             body = "LoanJB is an educational and mathematical calculation tool. The app creator is NOT a " +
                                 "SEBI-registered Investment Adviser (RIA), RBI-regulated lender, or Chartered Accountant. " +
                                 "Nothing in this app constitutes financial, investment, legal, or tax advice."
                         )
                         HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                         LegalSectionBlock(
-                            heading = "2. Accuracy of Bank & Government Rates",
+                            heading = "3. Accuracy of Bank & Government Rates",
                             body = "Actual bank EMI schedules may vary slightly due to day-count conventions " +
                                 "(Actual/365 vs 30/360), broken-period interest, bank-specific rounding rules, or quarterly " +
                                 "government rate revisions. Always verify final sanction terms and Key Fact Statements (KFS) " +
@@ -440,14 +538,14 @@ fun AboutAndLegalScreen(
                         )
                         HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                         LegalSectionBlock(
-                            heading = "3. Mutual Fund & Market Risk Warning",
+                            heading = "4. Mutual Fund & Market Risk Warning",
                             body = "Mutual fund investments are subject to market risks. Past CAGR or NAV performance " +
                                 "does not guarantee future returns. Asset allocation guides in the app are strictly " +
                                 "educational illustrations."
                         )
                         HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                         LegalSectionBlock(
-                            heading = "4. User Responsibility for Encrypted Backups",
+                            heading = "5. User Responsibility for Encrypted Backups",
                             body = "Because LoanJB operates with zero servers, password-encrypted backups can only be " +
                                 "decrypted with the password you set. Keep your backup password safe."
                         )

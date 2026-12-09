@@ -61,6 +61,26 @@ class AppLinksAndConfigEvidenceTest {
     }
 
     @Test
+    fun `OFFICIAL_DATA_SOURCE_CREDITS includes clickable official government and regulatory URLs`() {
+        val credits = com.jyotirmoyb.loan.features.legal.OFFICIAL_DATA_SOURCE_CREDITS
+        assertTrue("Expected at least 8 official source credits", credits.size >= 8)
+        for (credit in credits) {
+            assertTrue("Credit ${credit.id} must use https", credit.officialUrl.startsWith("https://"))
+            val path = java.net.URI(credit.officialUrl).path.orEmpty()
+            assertTrue("Credit ${credit.id} must link to a specific page, not root '/'", path.length > 1)
+        }
+        val urls = credits.map { it.officialUrl }
+        assertTrue(urls.any { it.contains("incometax.gov.in") })
+        assertTrue(urls.any { it.contains("cbic-gst.gov.in") })
+        assertTrue(urls.any { it.contains("indiapost.gov.in") })
+        assertTrue(urls.any { it.contains("epfindia.gov.in") })
+        assertTrue(urls.any { it.contains("pfrda.org.in") })
+        assertTrue(urls.any { it.contains("maandhan.in") })
+        assertTrue(urls.any { it.contains("pmaymis.gov.in") })
+        assertTrue(urls.any { it.contains("rbi.org.in") })
+    }
+
+    @Test
     fun `docs privacy-policy_md and terms_md point to canonical website without stale copies or github_io`() {
         val privacyDoc = resolveRepoFile("docs/privacy-policy.md").readText()
         val termsDoc = resolveRepoFile("docs/terms.md").readText()

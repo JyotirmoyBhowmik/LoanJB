@@ -1,10 +1,12 @@
 package com.jyotirmoyb.loan.ui
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import com.jyotirmoyb.loan.features.legal.AboutAndLegalScreen
 import com.jyotirmoyb.loan.ui.designsystem.FinancialDisclaimerBanner
 import com.jyotirmoyb.loan.ui.designsystem.LoanJBEmptyState
@@ -39,9 +41,15 @@ class HubDataRatesAndLegalUiTest {
         }
 
         composeTestRule.onNodeWithTag("about_legal_screen").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("about_non_gov_disclaimer_card").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("about_legal_screen")
+            .performScrollToNode(hasTestTag("credit_card_rbi_monetary"))
         composeTestRule.onNodeWithTag("credit_card_rbi_monetary").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("credit_open_url_rbi_monetary").assertIsDisplayed()
 
-        // Switch to Privacy Policy tab (index 1)
+        // Scroll back to tab chips and switch to Privacy Policy tab (index 1)
+        composeTestRule.onNodeWithTag("about_legal_screen")
+            .performScrollToNode(hasTestTag("legal_tab_1"))
         composeTestRule.onNodeWithTag("legal_tab_1").performClick()
         composeTestRule.onNodeWithTag("legal_privacy_policy_card").assertIsDisplayed()
         composeTestRule.onNodeWithText("In-App Privacy Policy (Effective: November 2026)").assertIsDisplayed()
