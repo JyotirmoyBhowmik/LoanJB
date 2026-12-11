@@ -73,11 +73,10 @@ class AppLinksAndConfigEvidenceTest {
         assertTrue(urls.any { it.contains("incometax.gov.in") })
         assertTrue(urls.any { it.contains("cbic-gst.gov.in") })
         assertTrue(urls.any { it.contains("indiapost.gov.in") })
-        assertTrue(urls.any { it.contains("epfindia.gov.in") })
+        assertTrue(urls.any { it.contains("eshram.gov.in") })
         assertTrue(urls.any { it.contains("pfrda.org.in") })
-        assertTrue(urls.any { it.contains("maandhan.in") })
-        assertTrue(urls.any { it.contains("pmaymis.gov.in") })
         assertTrue(urls.any { it.contains("rbi.org.in") })
+        assertTrue(urls.any { it.contains("investor.sebi.gov.in") })
     }
 
     @Test

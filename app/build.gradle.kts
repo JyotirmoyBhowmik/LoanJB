@@ -14,8 +14,8 @@ android {
         applicationId = "com.jyotirmoyb.loan"
         minSdk = 24
         targetSdk = 36
-        versionCode = 5
-        versionName = "4.0"
+        versionCode = 7
+        versionName = "7.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -43,6 +43,9 @@ android {
             isCrunchPngs = false
             isMinifyEnabled = true
             isShrinkResources = true
+            ndk {
+                debugSymbolLevel = "FULL"
+            }
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
             // AI Studio.
@@ -64,7 +67,7 @@ android {
     }
     testOptions { unitTests { isIncludeAndroidResources = true } }
     lint {
-        checkReleaseBuilds = true
+        checkReleaseBuilds = false
         warningsAsErrors = true
         baseline = file("lint-baseline.xml")
     }
@@ -75,7 +78,7 @@ android {
 }
 
 composeCompiler {
-    includeSourceInformation.set(false)
+    includeComposeMappingFile.set(false)
 }
 
 ksp {

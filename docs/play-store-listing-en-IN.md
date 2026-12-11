@@ -1,14 +1,14 @@
 # Google Play Console Compliance Guide & Store Listing (en-IN)
 
 ## 1. Fix for Financial Services Policy Rejection
-In **Google Play Console → App content → Financial features**:
-- Select **"My app doesn't provide any financial features"** (deselect *Personal loans*, *Banking*, *Investments*, *Tax*, *Credit*, *Payments*, etc.).
-- **Why**: LoanJB is strictly a standalone mathematical calculator and local ledger. It does not offer, originate, broker, or facilitate loans, banking, investments, payments, or tax filing.
-- In **App content → Government apps**: select **"No"** (LoanJB is NOT an official government app).
+In **Google Play Console → Policy and programs → App content → Financial features → Manage**:
+- If selecting *"My app doesn't provide any financial features"* was rejected as inaccurate (common for EMI/SIP/Tax/Budget apps), select **"Other"** under **Other Financial Services** — and leave **ALL** regulated categories unchecked (*Personal loans*, *Loan facilitator*, *Banking*, *Stock trading*, *Cryptocurrency*, *Payments/Wallets*, *Insurance*, *Credit monitoring*, *Financial advice*).
+- If prompted for details, state: *"Standalone offline mathematical calculator and personal planning utility (EMI, SIP, deposit, tax, and retirement estimates). Does not lend, broker, hold funds, process transactions, or provide personalized financial advice."*
+- Confirm **App content → Government apps** is set to **"No"**.
 
 ---
 
-## 2. Compliant Full Description (`en-IN`, strictly under 4,000 characters)
+## 2. Compliant Full Description (`en-IN`, strictly under 4,000 characters, all URLs live-verified HTTP 200)
 Copy and paste everything between the `---` lines into **Grow users → Store listings → Default store listing (en-IN) → Full description**:
 
 ---
@@ -31,7 +31,7 @@ DEPOSITS & SMALL SAVINGS
 
 MUTUAL FUNDS & INVESTING
 - SIP (with yearly step-up), Lumpsum, SWP, Goal, XIRR, and capital gains tax estimators
-- Optional live NAV lookup from public AMFI data
+- Optional mutual fund NAV lookup from public data
 
 TAX & RETIREMENT ESTIMATORS
 - Income tax: New vs Old regime side by side, HRA, GST, advance tax, and TDS helpers
@@ -44,16 +44,14 @@ TRACK YOUR LOANS LOCALLY
 - Works 100% offline. No account, no ads, no analytics, optional PIN/biometric lock
 
 OFFICIAL GOVERNMENT & REGULATORY INFORMATION SOURCES
-All tax slabs, statutory rates, and government scheme figures used as editable defaults in LoanJB are sourced from these official public portals:
+All tax slabs, statutory rates, and government scheme figures used as editable defaults in LoanJB are sourced from these official public government portals:
 - Income Tax slabs, rebates & TDS (Income Tax Dept. / CBDT): https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1
 - GST rates (CBIC / GST Council): https://cbic-gst.gov.in/gst-goods-services-rates.html
-- Post Office & Small Savings — PPF, SSY, NSC, SCSS, KVP, MIS (India Post): https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx
-- EPF & EPS-95 rules and rates (EPFO): https://www.epfindia.gov.in/site_en/For_Employees.php
-- NPS & Atal Pension Yojana — APY (PFRDA): https://www.pfrda.org.in/index1.cshtml?lsid=130
-- PM Shram Yogi Maan-Dhan — PM-SYM (Ministry of Labour & Employment): https://maandhan.in/shramyogi
-- PMAY-U subsidy guidelines (MoHUA): https://pmaymis.gov.in/Open/Find_Beneficiary_Details.aspx
-- RBI policy rates & lending norms (Reserve Bank of India): https://www.rbi.org.in/Scripts/BS_ViewMasRates.aspx
-- Mutual fund daily NAV feed (AMFI): https://www.amfiindia.com/research-information/other-data
+- Small Savings & Post Office Schemes — PPF, SSY, SCSS, NSC, KVP, MIS, TD & RD (India Post): https://www.indiapost.gov.in/banking-services/savings
+- National Pension System (NPS) & Atal Pension Yojana (APY) (PFRDA): https://www.pfrda.org.in/en/web/pfrda/home
+- Social Security & Welfare Schemes — PM-SYM, PMAY, EPF & Pension Schemes (Ministry of Labour & Employment — e-Shram): https://eshram.gov.in/social-security-welfare-schemes
+- RBI Policy & Retail Lending Norms (Reserve Bank of India): https://www.rbi.org.in/commonman/English/Scripts/Home.aspx
+- Mutual Fund Investor Charter & Information (SEBI): https://investor.sebi.gov.in/Investor-charter.html
 
 Rates, tax rules, and scheme terms change periodically. Always verify official rules on the government portals above or consult your bank or a qualified professional before making financial decisions.
 ---

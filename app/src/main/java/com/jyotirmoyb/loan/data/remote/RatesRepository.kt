@@ -134,7 +134,7 @@ class RatesRepository(
             publishedOn = publishedOn,
             asOfDateFormatted = DataSourceResolver.formatIsoToIndiaDate(publishedOn),
             sourceName = sampleItem?.sourceName ?: "Income Tax Act & Finance Act India",
-            sourceUrl = sampleItem?.sourceUrl ?: "https://www.incometax.gov.in",
+            sourceUrl = sampleItem?.sourceUrl ?: "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
             lastVerified = sampleItem?.lastVerified ?: UNVERIFIED_MARKER,
             source = baseSource
         )

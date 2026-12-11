@@ -1,9 +1,5 @@
 # LoanJB R8 / ProGuard rules (Room, Moshi, Retrofit, OkHttp, WorkManager, Coroutines, DataStore, Navigation)
 
-# Keep full R8 shrinking, resource shrinking, and obfuscation while avoiding multi-minute
-# multi-pass bytecode optimization passes that trigger 504 gateway timeouts during AAB bundling.
--dontoptimize
-
 -keepattributes Signature, InnerClasses, EnclosingMethod, RuntimeVisibleAnnotations, RuntimeInvisibleAnnotations, Exceptions
 
 # Moshi @JsonClass models, generated JsonAdapters, and custom JsonAdapters
@@ -18,9 +14,9 @@
 -keep class * extends com.squareup.moshi.JsonAdapter { *; }
 
 # Keep sealed scalar model, domain/remote/backup Moshi models, and enums serialized by Moshi by name
--keep class com.jyotirmoyb.loan.data.remote.** { *; }
--keep class com.jyotirmoyb.loan.domain.** { *; }
--keep class com.jyotirmoyb.loan.data.security.EncryptedBackupEnvelope { *; }
+-keep,allowoptimization class com.jyotirmoyb.loan.data.remote.** { *; }
+-keep,allowoptimization class com.jyotirmoyb.loan.domain.** { *; }
+-keep,allowoptimization class com.jyotirmoyb.loan.data.security.EncryptedBackupEnvelope { *; }
 -keep enum com.jyotirmoyb.loan.domain.RegionCode { *; }
 -keep enum com.jyotirmoyb.loan.domain.CurrencyCode { *; }
 -keep enum com.jyotirmoyb.loan.domain.PrepaymentMode { *; }

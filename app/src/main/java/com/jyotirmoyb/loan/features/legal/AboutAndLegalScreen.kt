@@ -141,11 +141,11 @@ val OFFICIAL_DATA_SOURCE_CREDITS = listOf(
     ),
     DataSourceCredit(
         id = "amfi_nav",
-        title = "Mutual Fund Daily Scheme NAV Feed",
-        authority = "Association of Mutual Funds in India (AMFI)",
+        title = "Mutual Fund Regulatory Info & Daily NAV Feed",
+        authority = "SEBI & Association of Mutual Funds in India (AMFI)",
         asOfDate = "Live On-Demand / Last Cached NAV Date",
         configArtifact = "AMFI NAVAll.txt (Streamed to local Room DB)",
-        scopeDescription = "Public daily Net Asset Value feed parsed via streaming reader " +
+        scopeDescription = "SEBI mutual fund investor guidelines and public daily Net Asset Value feed parsed via streaming reader " +
             "for offline scheme search, favourites, and historical CAGR simulations.",
         officialUrl = AppLinks.GOV_SOURCE_AMFI
     )
